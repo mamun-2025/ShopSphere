@@ -474,7 +474,7 @@ signals just because a signal exists.
 - [✅] pgAdmin4 Desktop Setup
 - [✅] Database Registration and Creation
 - [✅] Database Users and Roles
-- [ ] Database Privileges
+- [✅] Database Privileges
 - [ ] PostgreSQL Shell (psql)
 - [ ] Basic SQL Commands
 - [ ] Tables, Rows, and Columns
