@@ -471,7 +471,8 @@ signals just because a signal exists.
 - [✅] PostgreSQL vs SQLite
 - [✅] PostgreSQL Installation
 - [✅] PostgreSQL Service Management
-- [✅] Database Creation
+- [✅] pgAdmin4 Desktop Setup
+- [✅] Database Registration and Creation
 - [✅] Database Users and Roles
 - [ ] Database Privileges
 - [ ] PostgreSQL Shell (psql)
