@@ -475,7 +475,7 @@ signals just because a signal exists.
 - [✅] Database Registration and Creation
 - [✅] Database Users and Roles
 - [✅] Database Privileges
-- [ ] PostgreSQL Shell (psql)
+- [✅] PostgreSQL Shell (psql)
 - [ ] Basic SQL Commands
 - [ ] Tables, Rows, and Columns
 2. Django PostgreSQL Integration
