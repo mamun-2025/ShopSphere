@@ -480,7 +480,7 @@ signals just because a signal exists.
 - [✅] Tables, Rows, and Columns
 - [✅] Data Types Deep Dive
 2. Django PostgreSQL Integration
-- [ ] Install PostgreSQL Driver (psycopg)
+- [✅] Install PostgreSQL Driver (psycopg)
 - [ ] Configure Database Credentials
 - [ ] Environment Variables
 - [ ] Django PostgreSQL Settings
