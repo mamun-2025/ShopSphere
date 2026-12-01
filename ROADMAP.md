@@ -490,8 +490,8 @@ signals just because a signal exists.
 - [✅] Apply Django Migrations
 - [✅] Migration Conflicts
 - [✅] Migration Rollback
-- [ ] Data Migration
-- [ ] Verify Migrated Data
+- [✅] Data Migration
+- [✅] Verify Migrated Data
 3. SQL Fundamentals for Backend Developers
 - [ ] SELECT
 - [ ] INSERT
@@ -540,12 +540,12 @@ signals just because a signal exists.
 - [ ] Practical Query Optimization
 - [ ] Measure Before and After Optimization
 7. Database Administration
-- [ ] pg_dump
-- [ ] pg_restore
-- [ ] Plain SQL Backup
-- [ ] Custom Format Backup
-- [ ] Database Restore
-- [ ] Backup Verification
+- [✅] pg_dump
+- [✅] pg_restore
+- [✅] Plain SQL Backup
+- [✅] Custom Format Backup
+- [✅] Database Restore
+- [✅] Backup Verification
 - [ ] Database Monitoring Fundamentals
 - [ ] Connection Management
 - [ ] Database Maintenance Basics

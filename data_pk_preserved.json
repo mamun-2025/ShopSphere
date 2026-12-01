@@ -1,0 +1,3846 @@
+[
+{
+  "model": "auth.group",
+  "pk": 1,
+  "fields": {
+    "name": "Managers",
+    "permissions": [
+      [
+        "add_category",
+        "categories",
+        "category"
+      ],
+      [
+        "change_category",
+        "categories",
+        "category"
+      ],
+      [
+        "delete_category",
+        "categories",
+        "category"
+      ],
+      [
+        "view_category",
+        "categories",
+        "category"
+      ],
+      [
+        "add_coupon",
+        "coupons",
+        "coupon"
+      ],
+      [
+        "change_coupon",
+        "coupons",
+        "coupon"
+      ],
+      [
+        "view_coupon",
+        "coupons",
+        "coupon"
+      ],
+      [
+        "view_couponusage",
+        "coupons",
+        "couponusage"
+      ],
+      [
+        "adjust_stock",
+        "inventory",
+        "inventory"
+      ],
+      [
+        "change_inventory",
+        "inventory",
+        "inventory"
+      ],
+      [
+        "view_inventory",
+        "inventory",
+        "inventory"
+      ],
+      [
+        "process_order",
+        "orders",
+        "order"
+      ],
+      [
+        "update_delivery_status",
+        "orders",
+        "order"
+      ],
+      [
+        "view_order",
+        "orders",
+        "order"
+      ],
+      [
+        "view_orderitem",
+        "orders",
+        "orderitem"
+      ],
+      [
+        "add_product",
+        "products",
+        "product"
+      ],
+      [
+        "change_product",
+        "products",
+        "product"
+      ],
+      [
+        "delete_product",
+        "products",
+        "product"
+      ],
+      [
+        "view_product",
+        "products",
+        "product"
+      ],
+      [
+        "add_productimage",
+        "products",
+        "productimage"
+      ],
+      [
+        "change_productimage",
+        "products",
+        "productimage"
+      ],
+      [
+        "delete_productimage",
+        "products",
+        "productimage"
+      ],
+      [
+        "view_productimage",
+        "products",
+        "productimage"
+      ],
+      [
+        "change_review",
+        "reviews",
+        "review"
+      ],
+      [
+        "delete_review",
+        "reviews",
+        "review"
+      ],
+      [
+        "view_review",
+        "reviews",
+        "review"
+      ],
+      [
+        "add_shippingmethod",
+        "shipping",
+        "shippingmethod"
+      ],
+      [
+        "change_shippingmethod",
+        "shipping",
+        "shippingmethod"
+      ],
+      [
+        "view_shippingmethod",
+        "shipping",
+        "shippingmethod"
+      ],
+      [
+        "view_shippingzone",
+        "shipping",
+        "shippingzone"
+      ]
+    ]
+  }
+},
+{
+  "model": "auth.group",
+  "pk": 2,
+  "fields": {
+    "name": "Customers",
+    "permissions": [
+      [
+        "view_product",
+        "products",
+        "product"
+      ],
+      [
+        "view_productimage",
+        "products",
+        "productimage"
+      ],
+      [
+        "add_review",
+        "reviews",
+        "review"
+      ],
+      [
+        "change_review",
+        "reviews",
+        "review"
+      ],
+      [
+        "delete_review",
+        "reviews",
+        "review"
+      ],
+      [
+        "view_review",
+        "reviews",
+        "review"
+      ]
+    ]
+  }
+},
+{
+  "model": "auth.group",
+  "pk": 3,
+  "fields": {
+    "name": "Staff",
+    "permissions": [
+      [
+        "adjust_stock",
+        "inventory",
+        "inventory"
+      ],
+      [
+        "view_inventory",
+        "inventory",
+        "inventory"
+      ],
+      [
+        "view_invoice",
+        "invoices",
+        "invoice"
+      ],
+      [
+        "view_invoiceitem",
+        "invoices",
+        "invoiceitem"
+      ],
+      [
+        "process_order",
+        "orders",
+        "order"
+      ],
+      [
+        "update_delivery_status",
+        "orders",
+        "order"
+      ],
+      [
+        "view_order",
+        "orders",
+        "order"
+      ],
+      [
+        "view_orderitem",
+        "orders",
+        "orderitem"
+      ]
+    ]
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$qLDSeeMBYVQG4zIRVHClr6$nYfXKcc1Rfcq0xSCql/BSgXpIsnGMDtsy89jO9eVAUY=",
+    "last_login": "2026-11-14T18:47:34.854Z",
+    "is_superuser": false,
+    "username": "mamunbepari",
+    "first_name": "mamun",
+    "last_name": "bepari",
+    "email": "beparimamun708@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-07-31T16:31:59.170Z",
+    "phone": "01964766244",
+    "profile_picture": "profiles/profile.jpeg",
+    "date_of_birth": "1999-07-10",
+    "address": "Block-L, Road-12, House-2443(THE NOOK)",
+    "groups": [
+      [
+        "Managers"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$1KE874QdE8oRq20ST0QZby$oozCy8bsk5ah/LLZVrdk+GpIAwzLdh0zq0Q/PWYC5X8=",
+    "last_login": "2026-11-25T08:23:52.516Z",
+    "is_superuser": false,
+    "username": "habibmamun",
+    "first_name": "Habib",
+    "last_name": "Mamun",
+    "email": "habib@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-01T14:31:57.333Z",
+    "phone": "01964766299",
+    "profile_picture": "profiles/suit2.jpg",
+    "date_of_birth": "1999-07-10",
+    "address": "Block-L, Road-12, House-2443(THE NOOK)",
+    "groups": [
+      [
+        "Customers"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$PRYLvnak1DlrtQ1rERe7uC$PHkmT5kNq19nvpqBeqf/QB5tBu7EFJNd2KoS/O5KNqA=",
+    "last_login": "2026-11-25T12:36:45.585Z",
+    "is_superuser": true,
+    "username": "shopsphere_admin",
+    "first_name": "ShopSphere",
+    "last_name": "Admin",
+    "email": "admin@shopsphere.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-10-01T08:04:03.704Z",
+    "phone": "01964766200",
+    "profile_picture": "profiles/Shopsphere_admin.avif",
+    "date_of_birth": "1999-07-10",
+    "address": "Bashundhara Resendential Area, Dhaka-Bangladesh.",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$jGY51gw85hCZdQOPzPzdir$/PVMQWYCxNEq9VbkB1ioCN39AFBYikEV1PwQ1GGJsYQ=",
+    "last_login": "2026-11-14T19:11:25.656Z",
+    "is_superuser": false,
+    "username": "RudroAhamed",
+    "first_name": "Rudro",
+    "last_name": "Ahamed",
+    "email": "staff01@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-14T17:36:25.602Z",
+    "phone": "01964766200",
+    "profile_picture": "",
+    "date_of_birth": "1999-07-11",
+    "address": "B-Block, Road-05, Bashundhara Resendential Area, Dhaka.",
+    "groups": [
+      [
+        "Staff"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "categories.category",
+  "pk": 1,
+  "fields": {
+    "name": "Electronics",
+    "description": "Smartphones, laptops, headphones, chargers, and other electronic devices.",
+    "is_active": true,
+    "created_at": "2026-09-17T06:37:38.478Z",
+    "updated_at": "2026-09-30T07:16:47.742Z"
+  }
+},
+{
+  "model": "categories.category",
+  "pk": 2,
+  "fields": {
+    "name": "Clothing",
+    "description": "Men’s, women’s, and children’s clothing for everyday and special occasions.",
+    "is_active": true,
+    "created_at": "2026-09-17T06:38:07.348Z",
+    "updated_at": "2026-09-17T06:57:26.111Z"
+  }
+},
+{
+  "model": "categories.category",
+  "pk": 3,
+  "fields": {
+    "name": "Footwear",
+    "description": "Sneakers, formal shoes, sandals, boots, and other types of footwear.",
+    "is_active": true,
+    "created_at": "2026-09-17T06:38:36.639Z",
+    "updated_at": "2026-09-17T06:38:36.639Z"
+  }
+},
+{
+  "model": "categories.category",
+  "pk": 4,
+  "fields": {
+    "name": "Home & Living",
+    "description": "Furniture, home decor, kitchen items, and useful household products.",
+    "is_active": false,
+    "created_at": "2026-09-17T06:39:05.465Z",
+    "updated_at": "2026-09-17T06:39:05.465Z"
+  }
+},
+{
+  "model": "categories.category",
+  "pk": 5,
+  "fields": {
+    "name": "Books",
+    "description": "Fiction, non-fiction, educational books, novels, and other reading materials.",
+    "is_active": true,
+    "created_at": "2026-09-17T06:39:38.332Z",
+    "updated_at": "2026-09-17T06:39:38.332Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 1,
+  "fields": {
+    "name": "HP Laptop",
+    "slug": "hp-laptop",
+    "category": 1,
+    "brand": "HP",
+    "description": "A versatile laptop designed for professional work, programming, study, online learning, web browsing, documentation, and everyday productivity. It is suitable for students, office professionals, developers, and users who need a reliable computer for regular work and learning activities. The laptop can support common productivity applications, programming tools, internet browsing, video meetings, document preparation, and general multitasking. Its practical design makes it suitable for both professional and educational environments, providing a convenient computing solution for users who need a dependable laptop for daily tasks.",
+    "sku": "HP-INS-001",
+    "price": "75000.00",
+    "stock": 19,
+    "image": "products/Hp.jpg",
+    "manual": "",
+    "is_active": true,
+    "is_taxable": true,
+    "created_at": "2026-09-18T16:08:41.225Z",
+    "updated_at": "2026-09-26T04:48:15.526Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 2,
+  "fields": {
+    "name": "Dell Inspiron 15",
+    "slug": "dell-inspiron-15",
+    "category": 1,
+    "brand": "DELL",
+    "description": "A reliable 15-inch laptop designed for office work, programming, study, web browsing, content consumption, and everyday computing tasks. Its practical design makes it suitable for students, professionals, developers, and general users who need a dependable computer for daily activities. The laptop can be used for programming environments, documentation, online meetings, productivity applications, browsing, and multitasking. With its larger display and comfortable form factor, it provides a practical workspace for both professional and educational purposes. A versatile option for users looking for a laptop suitable for work, learning, and everyday computing.",
+    "sku": "DELL-INS-001",
+    "price": "75000.00",
+    "stock": 14,
+    "image": "products/dell_laptop.avif",
+    "manual": "",
+    "is_active": true,
+    "is_taxable": true,
+    "created_at": "2026-09-19T14:53:09.538Z",
+    "updated_at": "2026-09-26T04:47:55.225Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 4,
+  "fields": {
+    "name": "Clean Code",
+    "slug": "clean-code",
+    "category": 5,
+    "brand": "ProgrammingPress",
+    "description": "Clean Code is a practical programming book focused on writing clean, readable, understandable, and maintainable software. It introduces important principles and practices that help developers improve the quality of their code and develop better programming habits. The book discusses meaningful naming, functions, classes, formatting, error handling, code structure, and techniques for reducing unnecessary complexity. It is particularly useful for programmers who want to move beyond simply making code work and learn how to write software that other developers can easily understand, maintain, test, and maintain.",
+    "sku": "BOOK-CC-001",
+    "price": "1200.00",
+    "stock": 13,
+    "image": "products/clean_code_bokk.jpg",
+    "manual": "",
+    "is_active": true,
+    "is_taxable": true,
+    "created_at": "2026-09-19T14:55:27.399Z",
+    "updated_at": "2026-09-26T04:47:33.469Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 5,
+  "fields": {
+    "name": "Premium Cotton T-Shirt",
+    "slug": "premium-cotton-t-shirt",
+    "category": 2,
+    "brand": "UrbanWear",
+    "description": "A premium-quality cotton T-shirt designed for comfortable everyday wear. Made with a soft and breathable fabric, it provides a relaxed and comfortable feeling throughout the day. The simple and versatile design makes it suitable for casual outings, regular home use, travel, shopping, and everyday activities. Its lightweight construction makes it easy to wear in warm weather, while the durable fabric is designed to maintain its shape and comfort after regular washing and use. A practical addition to any casual wardrobe.",
+    "sku": "CLO-TS-001",
+    "price": "700.00",
+    "stock": 25,
+    "image": "products/t-shirt.jpg",
+    "manual": "",
+    "is_active": true,
+    "is_taxable": true,
+    "created_at": "2026-09-19T14:56:10.674Z",
+    "updated_at": "2026-09-26T04:47:15.914Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 6,
+  "fields": {
+    "name": "Old Dell Laptop",
+    "slug": "old-dell-laptop",
+    "category": 1,
+    "brand": "Dell",
+    "description": "An older laptop model that is currently unavailable for sale.",
+    "sku": "OLD-DELL-001",
+    "price": "50000.00",
+    "stock": 0,
+    "image": "",
+    "manual": "",
+    "is_active": false,
+    "is_taxable": true,
+    "created_at": "2026-09-19T14:58:13.610Z",
+    "updated_at": "2026-09-21T14:36:49.486Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 7,
+  "fields": {
+    "name": "Running Sports Shoes",
+    "slug": "running-sports-shoes",
+    "category": 3,
+    "brand": "Running Sports Shoes",
+    "description": "Lightweight and comfortable sports shoes designed for running, walking, exercise, jogging, and everyday outdoor activities. The shoes provide a comfortable fit and flexible movement, making them suitable for both casual users and people who regularly participate in fitness activities. The breathable design helps provide better comfort during extended use, while the durable sole offers reliable grip on different everyday surfaces. A practical choice for workouts, morning walks, outdoor activities, and casual daily wear.",
+    "sku": "Lightweight sports shoes designed for running, walking, exercise, and everyday outdoor activities.",
+    "price": "2800.00",
+    "stock": 4,
+    "image": "products/Shoes.webp",
+    "manual": "",
+    "is_active": true,
+    "is_taxable": true,
+    "created_at": "2026-09-19T14:59:42.054Z",
+    "updated_at": "2026-09-26T04:46:53.300Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 9,
+  "fields": {
+    "name": "Wireless Bluetooth Headphones",
+    "slug": "wireless-bluetooth-headphones",
+    "category": 1,
+    "brand": "SoundMax",
+    "description": "Comfortable wireless Bluetooth headphones designed for music, online meetings, video streaming, and everyday entertainment. The headphones provide clear audio quality with a comfortable over-ear design suitable for extended use. The rechargeable battery supports convenient daily use, while Bluetooth connectivity makes it easy to connect with smartphones, laptops, and other compatible devices. A practical choice for students, office users, and casual listeners.",
+    "sku": "SM-BH-2001",
+    "price": "1850.00",
+    "stock": 13,
+    "image": "products/blutooth.avif",
+    "manual": "",
+    "is_active": true,
+    "is_taxable": true,
+    "created_at": "2026-09-26T04:59:25.762Z",
+    "updated_at": "2026-09-26T04:59:25.762Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 10,
+  "fields": {
+    "name": "Classic Leather Casual Backpack",
+    "slug": "classic-leather-casual-backpack",
+    "category": 4,
+    "brand": "TravelMate",
+    "description": "A stylish and practical backpack designed for daily commuting, travel, study, and outdoor activities. The spacious main compartment provides enough room for books, documents, accessories, and personal belongings. Multiple storage sections help keep everyday items organized. The durable construction and comfortable shoulder straps make it suitable for students, office users, and travelers.",
+    "sku": "TM-BP-4001",
+    "price": "2450.00",
+    "stock": 15,
+    "image": "products/leather-backpack-brunelleschi.jpg",
+    "manual": "",
+    "is_active": true,
+    "is_taxable": true,
+    "created_at": "2026-09-26T05:01:54.040Z",
+    "updated_at": "2026-09-26T05:01:54.040Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 11,
+  "fields": {
+    "name": "Python Programming Fundamentals",
+    "slug": "python-programming-fundamentals",
+    "category": 5,
+    "brand": "TechLearn",
+    "description": "A beginner-friendly programming book designed to introduce the fundamental concepts of Python programming. It covers variables, data types, conditional statements, loops, functions, lists, dictionaries, and basic problem-solving techniques. The book uses practical examples and simple explanations to help beginners develop a strong programming foundation. Suitable for students and self-learners who are starting their programming journey.",
+    "sku": "TL-PY-7001",
+    "price": "980.00",
+    "stock": 19,
+    "image": "products/python_book.jpg",
+    "manual": "",
+    "is_active": true,
+    "is_taxable": true,
+    "created_at": "2026-09-26T05:06:10.561Z",
+    "updated_at": "2026-09-26T05:06:10.561Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 12,
+  "fields": {
+    "name": "RGB Mechanical Gaming Keyboard",
+    "slug": "rgb-mechanical-gaming-keyboard",
+    "category": 1,
+    "brand": "KeyMaster",
+    "description": "A responsive mechanical keyboard designed for gaming, programming, office work, and everyday computer use. The keyboard provides tactile key feedback and a comfortable typing experience. Its durable construction is suitable for regular use, while the customizable RGB lighting gives the keyboard a modern appearance. Suitable for programmers, gamers, students, and desktop users.",
+    "sku": "KM-MK-9001",
+    "price": "3500.00",
+    "stock": 22,
+    "image": "products/keyboard.jpg",
+    "manual": "",
+    "is_active": true,
+    "is_taxable": true,
+    "created_at": "2026-09-26T05:09:46.750Z",
+    "updated_at": "2026-10-03T16:40:18.955Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 9,
+  "fields": {
+    "product": 12,
+    "image": "products/gallery/keyboard_back.jpg",
+    "alt_text": "back",
+    "created_at": "2026-09-26T05:39:53.069Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 10,
+  "fields": {
+    "product": 12,
+    "image": "products/gallery/keyboard_front.jpg",
+    "alt_text": "front",
+    "created_at": "2026-09-26T05:40:07.239Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 11,
+  "fields": {
+    "product": 12,
+    "image": "products/gallery/keyboard_display.jpg",
+    "alt_text": "display",
+    "created_at": "2026-09-26T05:40:19.207Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 12,
+  "fields": {
+    "product": 10,
+    "image": "products/gallery/leather_back.jpg",
+    "alt_text": "back",
+    "created_at": "2026-09-26T05:42:46.701Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 13,
+  "fields": {
+    "product": 10,
+    "image": "products/gallery/leather_front.jpg",
+    "alt_text": "front",
+    "created_at": "2026-09-26T05:43:01.216Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 14,
+  "fields": {
+    "product": 10,
+    "image": "products/gallery/leather_side.jpg",
+    "alt_text": "side",
+    "created_at": "2026-09-26T05:43:12.868Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 15,
+  "fields": {
+    "product": 10,
+    "image": "products/gallery/leather_display.jpg",
+    "alt_text": "display",
+    "created_at": "2026-09-26T05:43:24.851Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 16,
+  "fields": {
+    "product": 7,
+    "image": "products/gallery/shoes_back.jpg",
+    "alt_text": "back",
+    "created_at": "2026-09-26T05:44:42.564Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 17,
+  "fields": {
+    "product": 7,
+    "image": "products/gallery/shoes_front.jpg",
+    "alt_text": "front",
+    "created_at": "2026-09-26T05:45:30.065Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 18,
+  "fields": {
+    "product": 7,
+    "image": "products/gallery/shoes_side.jpg",
+    "alt_text": "Side",
+    "created_at": "2026-09-26T05:46:11.763Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 19,
+  "fields": {
+    "product": 7,
+    "image": "products/gallery/shoes_display.jpg",
+    "alt_text": "display",
+    "created_at": "2026-09-26T05:46:59.320Z"
+  }
+},
+{
+  "model": "reviews.review",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "mamunbepari"
+    ],
+    "product": 7,
+    "rating": 5,
+    "comment": "Very Comfortable and lightweight shoes.",
+    "is_active": true,
+    "created_at": "2026-09-27T06:22:36.542Z",
+    "updated_at": "2026-09-27T06:22:36.543Z"
+  }
+},
+{
+  "model": "reviews.review",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "mamunbepari"
+    ],
+    "product": 10,
+    "rating": 2,
+    "comment": "Not bad.",
+    "is_active": true,
+    "created_at": "2026-09-27T10:14:20.444Z",
+    "updated_at": "2026-09-28T06:01:53.243Z"
+  }
+},
+{
+  "model": "reviews.review",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "mamunbepari"
+    ],
+    "product": 12,
+    "rating": 5,
+    "comment": "Great Machanical Keyboard",
+    "is_active": true,
+    "created_at": "2026-09-28T04:41:29.486Z",
+    "updated_at": "2026-09-28T08:48:12.826Z"
+  }
+},
+{
+  "model": "reviews.review",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "mamunbepari"
+    ],
+    "product": 2,
+    "rating": 5,
+    "comment": "Excellent and Gorgeous Laptop",
+    "is_active": true,
+    "created_at": "2026-09-28T06:02:39.256Z",
+    "updated_at": "2026-09-28T06:02:39.256Z"
+  }
+},
+{
+  "model": "reviews.review",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "habibmamun"
+    ],
+    "product": 12,
+    "rating": 3,
+    "comment": "Good sounds keyboard",
+    "is_active": true,
+    "created_at": "2026-09-28T06:14:08.086Z",
+    "updated_at": "2026-09-28T06:14:08.086Z"
+  }
+},
+{
+  "model": "reviews.review",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "product": 9,
+    "rating": 5,
+    "comment": "Nice Headphone",
+    "is_active": true,
+    "created_at": "2026-10-25T03:26:09.305Z",
+    "updated_at": "2026-10-25T03:26:09.305Z"
+  }
+},
+{
+  "model": "inventory.inventory",
+  "pk": 1,
+  "fields": {
+    "product": 12,
+    "low_stock_threshold": 5,
+    "created_at": "2026-10-02T16:41:13.195Z",
+    "updated_at": "2026-10-02T16:41:13.195Z"
+  }
+},
+{
+  "model": "carts.cart",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "created_at": "2026-10-06T15:41:14.444Z",
+    "updated_at": "2026-10-06T15:41:14.444Z"
+  }
+},
+{
+  "model": "carts.cart",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "mamunbepari"
+    ],
+    "created_at": "2026-10-17T19:43:48.461Z",
+    "updated_at": "2026-10-17T19:43:48.463Z"
+  }
+},
+{
+  "model": "carts.cart",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "habibmamun"
+    ],
+    "created_at": "2026-10-19T16:23:52.392Z",
+    "updated_at": "2026-10-19T16:23:52.392Z"
+  }
+},
+{
+  "model": "carts.cartitem",
+  "pk": 34,
+  "fields": {
+    "cart": 1,
+    "product": 5,
+    "quantity": 2,
+    "created_at": "2026-11-16T18:33:58.218Z"
+  }
+},
+{
+  "model": "wishlist.wishlistitem",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "habibmamun"
+    ],
+    "product": 11,
+    "created_at": "2026-10-21T13:45:23.125Z"
+  }
+},
+{
+  "model": "taxes.taxrate",
+  "pk": 1,
+  "fields": {
+    "name": "Default Tax",
+    "rate": "0.00",
+    "is_active": true,
+    "is_default": true,
+    "created_at": "2026-10-24T05:02:58.003Z",
+    "updated_at": "2026-10-24T05:54:25.592Z"
+  }
+},
+{
+  "model": "shipping.shippingzone",
+  "pk": 1,
+  "fields": {
+    "name": "Inside-Dhaka",
+    "code": "inside-dhaka",
+    "description": "Delivery within Dhaka city area. Standard delivery charge: BDT 70.",
+    "is_active": true,
+    "created_at": "2026-10-29T09:19:10.088Z",
+    "updated_at": "2026-10-29T09:19:10.088Z"
+  }
+},
+{
+  "model": "shipping.shippingzone",
+  "pk": 2,
+  "fields": {
+    "name": "Outside-Dhaka",
+    "code": "outside-dhaka",
+    "description": "Delivery outside Dhaka city area. Standard delivery charge: BDT 120.",
+    "is_active": true,
+    "created_at": "2026-10-29T09:19:34.650Z",
+    "updated_at": "2026-10-29T09:19:34.650Z"
+  }
+},
+{
+  "model": "shipping.shippingmethod",
+  "pk": 1,
+  "fields": {
+    "name": "Dhaka Standard Delivery",
+    "zone": 1,
+    "description": "",
+    "cost": "70.00",
+    "free_shipping_threshold": null,
+    "estimated_delivery_days": 2,
+    "is_active": true,
+    "created_at": "2026-10-25T05:26:14.185Z",
+    "updated_at": "2026-10-30T15:48:20.007Z"
+  }
+},
+{
+  "model": "shipping.shippingmethod",
+  "pk": 3,
+  "fields": {
+    "name": "Outside Dhaka Standard Delivery",
+    "zone": 2,
+    "description": "",
+    "cost": "120.00",
+    "free_shipping_threshold": null,
+    "estimated_delivery_days": 4,
+    "is_active": true,
+    "created_at": "2026-10-30T15:48:07.021Z",
+    "updated_at": "2026-10-30T15:48:07.021Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 8,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-10-30T15:43:56.380Z",
+    "updated_at": "2026-10-30T15:43:56.380Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 17,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-01T14:21:50.726Z",
+    "updated_at": "2026-11-01T14:21:50.726Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 18,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-02T15:27:50.561Z",
+    "updated_at": "2026-11-02T15:27:50.561Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 19,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-02T15:54:25.752Z",
+    "updated_at": "2026-11-02T15:54:25.752Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 20,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-02T15:56:33.683Z",
+    "updated_at": "2026-11-02T15:56:33.683Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 21,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 2,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-02T16:03:29.552Z",
+    "updated_at": "2026-11-02T16:03:29.552Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 22,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 2,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-02T16:05:23.647Z",
+    "updated_at": "2026-11-02T16:05:23.647Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 23,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-02T18:04:42.232Z",
+    "updated_at": "2026-11-02T18:04:42.232Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 24,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-03T13:26:58.336Z",
+    "updated_at": "2026-11-03T13:26:58.336Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 25,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 2,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-03T14:38:19.256Z",
+    "updated_at": "2026-11-03T14:38:19.256Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 26,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-04T15:02:28.042Z",
+    "updated_at": "2026-11-04T15:02:28.042Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 27,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 2,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-04T15:05:04.695Z",
+    "updated_at": "2026-11-04T15:05:04.695Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 28,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-05T15:27:17.902Z",
+    "updated_at": "2026-11-05T15:27:17.902Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 29,
+  "fields": {
+    "user": [
+      "habibmamun"
+    ],
+    "zone": 2,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-05T15:30:02.172Z",
+    "updated_at": "2026-11-05T15:30:02.172Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 30,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-05T17:26:21.449Z",
+    "updated_at": "2026-11-05T17:26:21.449Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 31,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-09T09:57:09.261Z",
+    "updated_at": "2026-11-09T09:57:09.261Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 32,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 2,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-09T10:35:54.512Z",
+    "updated_at": "2026-11-09T10:35:54.512Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 33,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-09T11:25:57.883Z",
+    "updated_at": "2026-11-09T11:25:57.883Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 34,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-09T11:43:40.512Z",
+    "updated_at": "2026-11-09T11:43:40.512Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 35,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-09T11:53:23.248Z",
+    "updated_at": "2026-11-09T11:53:23.248Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 36,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-09T12:00:32.520Z",
+    "updated_at": "2026-11-09T12:00:32.520Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 37,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-09T12:12:25.318Z",
+    "updated_at": "2026-11-09T12:12:25.318Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 38,
+  "fields": {
+    "user": [
+      "habibmamun"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-09T13:17:48.097Z",
+    "updated_at": "2026-11-09T13:17:48.097Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 39,
+  "fields": {
+    "user": [
+      "habibmamun"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-09T13:18:45.582Z",
+    "updated_at": "2026-11-09T13:18:45.583Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 40,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-10T02:25:13.122Z",
+    "updated_at": "2026-11-10T02:25:13.122Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 41,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-10T02:26:08.969Z",
+    "updated_at": "2026-11-10T02:26:08.969Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 42,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-10T02:44:26.030Z",
+    "updated_at": "2026-11-10T02:44:26.030Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 43,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 2,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-10T03:01:07.025Z",
+    "updated_at": "2026-11-10T03:01:07.025Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 44,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-10T03:15:49.013Z",
+    "updated_at": "2026-11-10T03:15:49.013Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 45,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-10T03:37:21.184Z",
+    "updated_at": "2026-11-10T03:37:21.184Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 46,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-11T07:49:35.903Z",
+    "updated_at": "2026-11-11T07:49:35.903Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 47,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-13T03:59:12.041Z",
+    "updated_at": "2026-11-13T03:59:12.041Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 48,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-13T04:00:13.531Z",
+    "updated_at": "2026-11-13T04:00:13.531Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 49,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-13T06:14:28.386Z",
+    "updated_at": "2026-11-13T06:14:28.386Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 50,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-13T06:45:22.595Z",
+    "updated_at": "2026-11-13T06:45:22.595Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 51,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-13T18:22:45.279Z",
+    "updated_at": "2026-11-13T18:22:45.279Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 52,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-13T18:55:16.433Z",
+    "updated_at": "2026-11-13T18:55:16.433Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 53,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-14T14:21:16.658Z",
+    "updated_at": "2026-11-14T14:21:16.658Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 54,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-16T18:34:39.115Z",
+    "updated_at": "2026-11-16T18:34:39.115Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 55,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-16T18:40:52.860Z",
+    "updated_at": "2026-11-16T18:40:52.860Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 56,
+  "fields": {
+    "user": [
+      "shopsphere_admin"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-16T18:42:12.239Z",
+    "updated_at": "2026-11-16T18:42:12.239Z"
+  }
+},
+{
+  "model": "shipping.shippingaddress",
+  "pk": 57,
+  "fields": {
+    "user": [
+      "habibmamun"
+    ],
+    "zone": 1,
+    "full_name": "Mamun Bepari",
+    "phone": "01964766244",
+    "address_line": "Block-L, Road-12, House -2443",
+    "area": "Bashundhara Residential Area",
+    "city_or_district": "Dhaka",
+    "postal_code": "1229",
+    "delivery_instructions": "",
+    "is_default": false,
+    "created_at": "2026-11-25T09:57:17.574Z",
+    "updated_at": "2026-11-25T09:57:17.574Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 18,
+  "fields": {
+    "order_number": "30a47d5b-4bd1-48d8-af3a-fa5a1c68ab7f",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "3500.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "3570.00",
+    "created_at": "2026-11-04T15:02:36.605Z",
+    "updated_at": "2026-11-04T15:02:36.605Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 19,
+  "fields": {
+    "order_number": "a4cef6e3-90db-409a-9dbc-f783f7063e39",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "cancelled",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Outside-Dhaka",
+    "shipping_method_name": "Outside Dhaka Standard Delivery",
+    "estimated_delivery_days": 4,
+    "subtotal": "5600.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "120.00",
+    "service_fee": "0.00",
+    "total": "5720.00",
+    "created_at": "2026-11-04T15:05:43.164Z",
+    "updated_at": "2026-11-04T15:06:44.836Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 20,
+  "fields": {
+    "order_number": "7a99095a-d6c0-40a4-96c3-5c19b7e5bb6e",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "cancelled",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "2800.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "2870.00",
+    "created_at": "2026-11-05T15:27:27.688Z",
+    "updated_at": "2026-11-05T15:27:54.776Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 21,
+  "fields": {
+    "order_number": "261f8ffe-ff21-4226-9ca2-82a5c90dfcfb",
+    "user": [
+      "habibmamun"
+    ],
+    "status": "cancelled",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Outside-Dhaka",
+    "shipping_method_name": "Outside Dhaka Standard Delivery",
+    "estimated_delivery_days": 4,
+    "subtotal": "1850.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "120.00",
+    "service_fee": "0.00",
+    "total": "1970.00",
+    "created_at": "2026-11-05T15:30:07.711Z",
+    "updated_at": "2026-11-05T15:30:17.265Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 22,
+  "fields": {
+    "order_number": "87e48563-cdde-4bf6-92d2-97c085c0605e",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "2450.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "2520.00",
+    "created_at": "2026-11-05T17:26:25.384Z",
+    "updated_at": "2026-11-05T17:26:25.384Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 23,
+  "fields": {
+    "order_number": "1c37e499-ff06-4bc4-9c09-21882f4eab5a",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "1850.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "1920.00",
+    "created_at": "2026-11-09T09:57:13.086Z",
+    "updated_at": "2026-11-09T09:57:13.086Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 24,
+  "fields": {
+    "order_number": "64a82ac6-c774-457f-be97-b907f35195b3",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "sslcommerz",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Outside-Dhaka",
+    "shipping_method_name": "Outside Dhaka Standard Delivery",
+    "estimated_delivery_days": 4,
+    "subtotal": "75000.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "120.00",
+    "service_fee": "0.00",
+    "total": "75120.00",
+    "created_at": "2026-11-09T10:56:29.504Z",
+    "updated_at": "2026-11-09T10:56:29.548Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 25,
+  "fields": {
+    "order_number": "3638390c-0b40-48ed-8d0c-b30858707cc5",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "sslcommerz",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "3500.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "3570.00",
+    "created_at": "2026-11-09T11:34:58.428Z",
+    "updated_at": "2026-11-09T11:34:58.473Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 26,
+  "fields": {
+    "order_number": "ce5cb23f-317a-4014-8594-898c3592553a",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "sslcommerz",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "3500.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "3570.00",
+    "created_at": "2026-11-09T11:43:47.101Z",
+    "updated_at": "2026-11-09T11:43:47.146Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 27,
+  "fields": {
+    "order_number": "4024d672-6577-4dda-ae34-a838246c5c9c",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "sslcommerz",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "2800.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "2870.00",
+    "created_at": "2026-11-09T11:53:28.631Z",
+    "updated_at": "2026-11-09T11:53:28.673Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 28,
+  "fields": {
+    "order_number": "a03d0dc2-be98-4634-961e-fdec8cf6e729",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "delivered",
+    "payment_method": "sslcommerz",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "2800.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "2870.00",
+    "created_at": "2026-11-09T11:57:44.628Z",
+    "updated_at": "2026-11-16T18:27:55.956Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 29,
+  "fields": {
+    "order_number": "7f0b8554-3ade-4534-b772-7c0c9290dd8a",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "sslcommerz",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "2800.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "2870.00",
+    "created_at": "2026-11-09T12:00:36.534Z",
+    "updated_at": "2026-11-09T12:00:36.584Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 30,
+  "fields": {
+    "order_number": "0fda51ef-ea77-4055-9835-37b28d2bc8e5",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "sslcommerz",
+    "payment_status": "paid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "700.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "770.00",
+    "created_at": "2026-11-09T12:12:38.165Z",
+    "updated_at": "2026-11-09T12:25:06.775Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 31,
+  "fields": {
+    "order_number": "643891ee-fc53-4384-98d8-e62faaf3be7c",
+    "user": [
+      "habibmamun"
+    ],
+    "status": "pending",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "2800.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "2870.00",
+    "created_at": "2026-11-09T13:17:57.245Z",
+    "updated_at": "2026-11-09T13:17:57.245Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 32,
+  "fields": {
+    "order_number": "538f3fe3-593e-4465-a116-44d9ef8f4945",
+    "user": [
+      "habibmamun"
+    ],
+    "status": "pending",
+    "payment_method": "sslcommerz",
+    "payment_status": "paid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "2450.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "2520.00",
+    "created_at": "2026-11-09T13:18:49.504Z",
+    "updated_at": "2026-11-09T13:22:07.992Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 33,
+  "fields": {
+    "order_number": "b36d7004-8b14-4ebd-bdb7-d0fd21301dda",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "980.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "1050.00",
+    "created_at": "2026-11-10T02:25:23.511Z",
+    "updated_at": "2026-11-10T02:25:23.511Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 34,
+  "fields": {
+    "order_number": "6764adf6-f9bf-45c8-8309-2a34e11c3579",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "sslcommerz",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "75000.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "75070.00",
+    "created_at": "2026-11-10T02:26:14.005Z",
+    "updated_at": "2026-11-10T02:26:14.054Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 35,
+  "fields": {
+    "order_number": "a018ed24-4040-4171-819a-370abdf2a52e",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "sslcommerz",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "1200.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "1270.00",
+    "created_at": "2026-11-10T02:44:32.368Z",
+    "updated_at": "2026-11-10T02:44:32.413Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 36,
+  "fields": {
+    "order_number": "e7354645-2aa3-4938-a1fe-ba29a7f9f1e6",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "sslcommerz",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Outside-Dhaka",
+    "shipping_method_name": "Outside Dhaka Standard Delivery",
+    "estimated_delivery_days": 4,
+    "subtotal": "700.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "120.00",
+    "service_fee": "0.00",
+    "total": "820.00",
+    "created_at": "2026-11-10T03:01:43.390Z",
+    "updated_at": "2026-11-10T03:01:43.437Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 37,
+  "fields": {
+    "order_number": "17427b83-7a0e-4d92-b05d-7033f60d479d",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "sslcommerz",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "700.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "770.00",
+    "created_at": "2026-11-10T03:15:53.827Z",
+    "updated_at": "2026-11-10T03:15:53.877Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 38,
+  "fields": {
+    "order_number": "848dc29a-3e83-4262-a58b-ec831aad524f",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "sslcommerz",
+    "payment_status": "paid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "2800.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "2870.00",
+    "created_at": "2026-11-10T03:37:32.223Z",
+    "updated_at": "2026-11-10T03:39:47.994Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 39,
+  "fields": {
+    "order_number": "74d39777-ce10-41e4-8f20-50a2f5ed7a28",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "confirmed",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "3500.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "3570.00",
+    "created_at": "2026-11-11T07:49:41.263Z",
+    "updated_at": "2026-11-11T11:18:42.540Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 40,
+  "fields": {
+    "order_number": "72273f97-2b54-461d-87db-c3fff21d0c46",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "3500.00",
+    "coupon_code": "WELCOME10",
+    "discount_amount": "350.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "3220.00",
+    "created_at": "2026-11-13T06:02:05.128Z",
+    "updated_at": "2026-11-13T06:02:05.128Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 41,
+  "fields": {
+    "order_number": "48528426-c126-4fbf-ae73-2c3017f6e7ae",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "980.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "1050.00",
+    "created_at": "2026-11-13T18:22:53.597Z",
+    "updated_at": "2026-11-13T18:22:53.597Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 42,
+  "fields": {
+    "order_number": "910e782c-eaa7-4062-80d9-a0c11e797cb1",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "980.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "1050.00",
+    "created_at": "2026-11-13T18:55:26.735Z",
+    "updated_at": "2026-11-13T18:55:26.735Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 43,
+  "fields": {
+    "order_number": "4f14b674-3051-4998-8d7b-517d8be82d48",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "2800.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "2870.00",
+    "created_at": "2026-11-14T14:21:44.331Z",
+    "updated_at": "2026-11-14T14:21:44.331Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 44,
+  "fields": {
+    "order_number": "78e66af2-a040-47e1-a182-773128888bdc",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "pending",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "700.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "770.00",
+    "created_at": "2026-11-16T18:35:54.695Z",
+    "updated_at": "2026-11-16T18:35:54.695Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 45,
+  "fields": {
+    "order_number": "f330d2a0-d690-41fb-b018-3b27eab8a80c",
+    "user": [
+      "shopsphere_admin"
+    ],
+    "status": "cancelled",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "3600.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "3670.00",
+    "created_at": "2026-11-16T18:42:23.373Z",
+    "updated_at": "2026-11-16T18:56:10.932Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 46,
+  "fields": {
+    "order_number": "cc9e5736-527f-4b9c-a211-91020f85bc69",
+    "user": [
+      "habibmamun"
+    ],
+    "status": "pending",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "shipping_full_name": "Mamun Bepari",
+    "shipping_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_instructions": "",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "estimated_delivery_days": 2,
+    "subtotal": "980.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "total": "1050.00",
+    "created_at": "2026-11-25T09:58:01.517Z",
+    "updated_at": "2026-11-25T09:58:01.517Z"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 18,
+  "fields": {
+    "order": 18,
+    "product": 12,
+    "product_name": "RGB Mechanical Gaming Keyboard",
+    "unit_price": "3500.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "3500.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 19,
+  "fields": {
+    "order": 19,
+    "product": 7,
+    "product_name": "Running Sports Shoes",
+    "unit_price": "2800.00",
+    "quantity": 2,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "5600.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 20,
+  "fields": {
+    "order": 20,
+    "product": 7,
+    "product_name": "Running Sports Shoes",
+    "unit_price": "2800.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "2800.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 21,
+  "fields": {
+    "order": 21,
+    "product": 9,
+    "product_name": "Wireless Bluetooth Headphones",
+    "unit_price": "1850.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "1850.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 22,
+  "fields": {
+    "order": 22,
+    "product": 10,
+    "product_name": "Classic Leather Casual Backpack",
+    "unit_price": "2450.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "2450.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 23,
+  "fields": {
+    "order": 23,
+    "product": 9,
+    "product_name": "Wireless Bluetooth Headphones",
+    "unit_price": "1850.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "1850.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 24,
+  "fields": {
+    "order": 24,
+    "product": 2,
+    "product_name": "Dell Inspiron 15",
+    "unit_price": "75000.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "75000.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 25,
+  "fields": {
+    "order": 25,
+    "product": 12,
+    "product_name": "RGB Mechanical Gaming Keyboard",
+    "unit_price": "3500.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "3500.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 26,
+  "fields": {
+    "order": 26,
+    "product": 12,
+    "product_name": "RGB Mechanical Gaming Keyboard",
+    "unit_price": "3500.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "3500.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 27,
+  "fields": {
+    "order": 27,
+    "product": 7,
+    "product_name": "Running Sports Shoes",
+    "unit_price": "2800.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "2800.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 28,
+  "fields": {
+    "order": 28,
+    "product": 7,
+    "product_name": "Running Sports Shoes",
+    "unit_price": "2800.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "2800.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 29,
+  "fields": {
+    "order": 29,
+    "product": 7,
+    "product_name": "Running Sports Shoes",
+    "unit_price": "2800.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "2800.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 30,
+  "fields": {
+    "order": 30,
+    "product": 5,
+    "product_name": "Premium Cotton T-Shirt",
+    "unit_price": "700.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "700.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 31,
+  "fields": {
+    "order": 31,
+    "product": 7,
+    "product_name": "Running Sports Shoes",
+    "unit_price": "2800.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "2800.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 32,
+  "fields": {
+    "order": 32,
+    "product": 10,
+    "product_name": "Classic Leather Casual Backpack",
+    "unit_price": "2450.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "2450.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 33,
+  "fields": {
+    "order": 33,
+    "product": 11,
+    "product_name": "Python Programming Fundamentals",
+    "unit_price": "980.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "980.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 34,
+  "fields": {
+    "order": 34,
+    "product": 1,
+    "product_name": "HP Laptop",
+    "unit_price": "75000.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "75000.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 35,
+  "fields": {
+    "order": 35,
+    "product": 4,
+    "product_name": "Clean Code",
+    "unit_price": "1200.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "1200.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 36,
+  "fields": {
+    "order": 36,
+    "product": 5,
+    "product_name": "Premium Cotton T-Shirt",
+    "unit_price": "700.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "700.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 37,
+  "fields": {
+    "order": 37,
+    "product": 5,
+    "product_name": "Premium Cotton T-Shirt",
+    "unit_price": "700.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "700.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 38,
+  "fields": {
+    "order": 38,
+    "product": 7,
+    "product_name": "Running Sports Shoes",
+    "unit_price": "2800.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "2800.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 39,
+  "fields": {
+    "order": 39,
+    "product": 12,
+    "product_name": "RGB Mechanical Gaming Keyboard",
+    "unit_price": "3500.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "3500.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 40,
+  "fields": {
+    "order": 40,
+    "product": 12,
+    "product_name": "RGB Mechanical Gaming Keyboard",
+    "unit_price": "3500.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "3500.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 41,
+  "fields": {
+    "order": 41,
+    "product": 11,
+    "product_name": "Python Programming Fundamentals",
+    "unit_price": "980.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "980.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 42,
+  "fields": {
+    "order": 42,
+    "product": 11,
+    "product_name": "Python Programming Fundamentals",
+    "unit_price": "980.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "980.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 43,
+  "fields": {
+    "order": 43,
+    "product": 7,
+    "product_name": "Running Sports Shoes",
+    "unit_price": "2800.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "2800.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 44,
+  "fields": {
+    "order": 44,
+    "product": 5,
+    "product_name": "Premium Cotton T-Shirt",
+    "unit_price": "700.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "700.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 45,
+  "fields": {
+    "order": 45,
+    "product": 4,
+    "product_name": "Clean Code",
+    "unit_price": "1200.00",
+    "quantity": 3,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "3600.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 46,
+  "fields": {
+    "order": 46,
+    "product": 11,
+    "product_name": "Python Programming Fundamentals",
+    "unit_price": "980.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "980.00"
+  }
+},
+{
+  "model": "orders.ordercancellation",
+  "pk": 1,
+  "fields": {
+    "order": 45,
+    "source": "CUSTOMER_REQUEST",
+    "status": "APPROVED",
+    "initiated_by": [
+      "shopsphere_admin"
+    ],
+    "reason": "I ordered the wrong product.",
+    "reviewed_by": [
+      "shopsphere_admin"
+    ],
+    "reviewed_at": "2026-11-16T18:56:10.934Z",
+    "admin_note": "",
+    "created_at": "2026-11-16T18:44:55.081Z",
+    "updated_at": "2026-11-16T18:56:10.934Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 1,
+  "fields": {
+    "payment_reference": "5940f5b6-e7a8-4dfa-870a-65753194a573",
+    "order": 22,
+    "user": [
+      "shopsphere_admin"
+    ],
+    "amount": "2520.00",
+    "currency": "BDT",
+    "method": "sslcommerz",
+    "status": "failed",
+    "gateway_transaction_id": null,
+    "gateway_session_key": null,
+    "gateway_validation_id": null,
+    "gateway_bank_transaction_id": null,
+    "gateway_risk_level": null,
+    "created_at": "2026-11-05T17:56:12.833Z",
+    "updated_at": "2026-11-05T18:02:41.345Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 2,
+  "fields": {
+    "payment_reference": "1d5692e6-fe81-40bd-82b5-82fd61e64dbc",
+    "order": 22,
+    "user": [
+      "shopsphere_admin"
+    ],
+    "amount": "2520.00",
+    "currency": "BDT",
+    "method": "bkash",
+    "status": "pending",
+    "gateway_transaction_id": null,
+    "gateway_session_key": null,
+    "gateway_validation_id": null,
+    "gateway_bank_transaction_id": null,
+    "gateway_risk_level": null,
+    "created_at": "2026-11-05T18:03:34.296Z",
+    "updated_at": "2026-11-05T18:03:34.296Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 3,
+  "fields": {
+    "payment_reference": "4c1842d4-0431-41ff-b71f-4402e48e6072",
+    "order": 24,
+    "user": [
+      "shopsphere_admin"
+    ],
+    "amount": "75120.00",
+    "currency": "BDT",
+    "method": "sslcommerz",
+    "status": "failed",
+    "gateway_transaction_id": "SHOP-4c1842d4043141ffb71f4402e",
+    "gateway_session_key": null,
+    "gateway_validation_id": null,
+    "gateway_bank_transaction_id": null,
+    "gateway_risk_level": null,
+    "created_at": "2026-11-09T10:56:29.536Z",
+    "updated_at": "2026-11-09T10:56:29.550Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 4,
+  "fields": {
+    "payment_reference": "a29ea50b-83d4-4500-a92b-2e1d9142896c",
+    "order": 25,
+    "user": [
+      "shopsphere_admin"
+    ],
+    "amount": "3570.00",
+    "currency": "BDT",
+    "method": "sslcommerz",
+    "status": "pending",
+    "gateway_transaction_id": "SHOP-a29ea50b83d44500a92b2e1d9",
+    "gateway_session_key": "4BCAB39CDA2489A57D96DC168C9EEBA1",
+    "gateway_validation_id": null,
+    "gateway_bank_transaction_id": null,
+    "gateway_risk_level": null,
+    "created_at": "2026-11-09T11:34:58.461Z",
+    "updated_at": "2026-11-09T11:34:58.475Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 5,
+  "fields": {
+    "payment_reference": "36b9f894-f18b-4ebb-bdcd-7644823bd288",
+    "order": 26,
+    "user": [
+      "shopsphere_admin"
+    ],
+    "amount": "3570.00",
+    "currency": "BDT",
+    "method": "sslcommerz",
+    "status": "pending",
+    "gateway_transaction_id": "SHOP-36b9f894f18b4ebbbdcd76448",
+    "gateway_session_key": "702D3CF1916B348B20238A7ECF40FDF8",
+    "gateway_validation_id": null,
+    "gateway_bank_transaction_id": null,
+    "gateway_risk_level": null,
+    "created_at": "2026-11-09T11:43:47.135Z",
+    "updated_at": "2026-11-09T11:43:47.149Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 6,
+  "fields": {
+    "payment_reference": "6613774f-6f51-485f-98e1-53adcba849f4",
+    "order": 27,
+    "user": [
+      "shopsphere_admin"
+    ],
+    "amount": "2870.00",
+    "currency": "BDT",
+    "method": "sslcommerz",
+    "status": "pending",
+    "gateway_transaction_id": "SHOP-6613774f6f51485f98e153adc",
+    "gateway_session_key": "FAD70F19490C8A3CD6421DFA6F4793F5",
+    "gateway_validation_id": null,
+    "gateway_bank_transaction_id": null,
+    "gateway_risk_level": null,
+    "created_at": "2026-11-09T11:53:28.662Z",
+    "updated_at": "2026-11-09T11:53:28.676Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 7,
+  "fields": {
+    "payment_reference": "7972d3e5-6a81-4b97-8d42-92a770d19d56",
+    "order": 28,
+    "user": [
+      "shopsphere_admin"
+    ],
+    "amount": "2870.00",
+    "currency": "BDT",
+    "method": "sslcommerz",
+    "status": "pending",
+    "gateway_transaction_id": "SHOP-7972d3e56a814b978d4292a77",
+    "gateway_session_key": "A8943428783D6B2544B666D6C27A7961",
+    "gateway_validation_id": null,
+    "gateway_bank_transaction_id": null,
+    "gateway_risk_level": null,
+    "created_at": "2026-11-09T11:57:44.668Z",
+    "updated_at": "2026-11-09T11:57:44.680Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 8,
+  "fields": {
+    "payment_reference": "8689cb0d-cb85-4675-b1cc-ae2a57ec206d",
+    "order": 29,
+    "user": [
+      "shopsphere_admin"
+    ],
+    "amount": "2870.00",
+    "currency": "BDT",
+    "method": "sslcommerz",
+    "status": "pending",
+    "gateway_transaction_id": "SHOP-8689cb0dcb854675b1ccae2a5",
+    "gateway_session_key": "EB33BD0EBB767985859734FDF62AA1CE",
+    "gateway_validation_id": null,
+    "gateway_bank_transaction_id": null,
+    "gateway_risk_level": null,
+    "created_at": "2026-11-09T12:00:36.572Z",
+    "updated_at": "2026-11-09T12:00:36.586Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 9,
+  "fields": {
+    "payment_reference": "7c4370de-8404-46e1-ac8a-e6ac348eae44",
+    "order": 30,
+    "user": [
+      "shopsphere_admin"
+    ],
+    "amount": "770.00",
+    "currency": "BDT",
+    "method": "sslcommerz",
+    "status": "success",
+    "gateway_transaction_id": "SHOP-7c4370de840446e1ac8ae6ac3",
+    "gateway_session_key": "886208DDF5A350F1B5F655EA2162FD9B",
+    "gateway_validation_id": "261109182506sdtYcnvVa2ewVuC",
+    "gateway_bank_transaction_id": "2611091825062CVuFVKYjexsclH",
+    "gateway_risk_level": 0,
+    "created_at": "2026-11-09T12:12:38.199Z",
+    "updated_at": "2026-11-09T12:25:06.765Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 10,
+  "fields": {
+    "payment_reference": "af5d6c69-ece5-482a-bcd1-7d8f9827c1d2",
+    "order": 32,
+    "user": [
+      "habibmamun"
+    ],
+    "amount": "2520.00",
+    "currency": "BDT",
+    "method": "sslcommerz",
+    "status": "success",
+    "gateway_transaction_id": "SHOP-af5d6c69ece5482abcd17d8f9",
+    "gateway_session_key": "445C4D070152943533AA5F6551FF1EBD",
+    "gateway_validation_id": "261109192207c3WuOSDavYTknf0",
+    "gateway_bank_transaction_id": "261109192207gAz1FvMtGBDwiD1",
+    "gateway_risk_level": 0,
+    "created_at": "2026-11-09T13:18:49.537Z",
+    "updated_at": "2026-11-09T13:22:07.985Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 11,
+  "fields": {
+    "payment_reference": "21b1d41e-4f4c-4a65-b1f9-344bcf7b2218",
+    "order": 34,
+    "user": [
+      "shopsphere_admin"
+    ],
+    "amount": "75070.00",
+    "currency": "BDT",
+    "method": "sslcommerz",
+    "status": "pending",
+    "gateway_transaction_id": "SHOP-21b1d41e4f4c4a65b1f9344bc",
+    "gateway_session_key": "82A2F4602303E6550B7572379FFC1467",
+    "gateway_validation_id": null,
+    "gateway_bank_transaction_id": null,
+    "gateway_risk_level": null,
+    "created_at": "2026-11-10T02:26:14.043Z",
+    "updated_at": "2026-11-10T02:26:14.057Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 12,
+  "fields": {
+    "payment_reference": "cf58c62f-d9d5-45f7-b9c0-cf5fa3fcd879",
+    "order": 35,
+    "user": [
+      "shopsphere_admin"
+    ],
+    "amount": "1270.00",
+    "currency": "BDT",
+    "method": "sslcommerz",
+    "status": "pending",
+    "gateway_transaction_id": "SHOP-cf58c62fd9d545f7b9c0cf5fa",
+    "gateway_session_key": "6A22323109E134D5EF7EB5210A6D2B0A",
+    "gateway_validation_id": null,
+    "gateway_bank_transaction_id": null,
+    "gateway_risk_level": null,
+    "created_at": "2026-11-10T02:44:32.400Z",
+    "updated_at": "2026-11-10T02:44:32.414Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 13,
+  "fields": {
+    "payment_reference": "bb443664-d3f1-44cd-8b40-b8309ee5f7d9",
+    "order": 36,
+    "user": [
+      "shopsphere_admin"
+    ],
+    "amount": "820.00",
+    "currency": "BDT",
+    "method": "sslcommerz",
+    "status": "pending",
+    "gateway_transaction_id": "SHOP-bb443664d3f144cd8b40b8309",
+    "gateway_session_key": "2E6C541B48614DC2F87AF8098279AF13",
+    "gateway_validation_id": null,
+    "gateway_bank_transaction_id": null,
+    "gateway_risk_level": null,
+    "created_at": "2026-11-10T03:01:43.424Z",
+    "updated_at": "2026-11-10T03:01:43.438Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 14,
+  "fields": {
+    "payment_reference": "04bc4a9e-e362-4300-b482-f40a54c35114",
+    "order": 37,
+    "user": [
+      "shopsphere_admin"
+    ],
+    "amount": "770.00",
+    "currency": "BDT",
+    "method": "sslcommerz",
+    "status": "pending",
+    "gateway_transaction_id": "SHOP-04bc4a9ee3624300b482f40a5",
+    "gateway_session_key": "A79B755E8738DE60011B5594D932E63D",
+    "gateway_validation_id": null,
+    "gateway_bank_transaction_id": null,
+    "gateway_risk_level": null,
+    "created_at": "2026-11-10T03:15:53.865Z",
+    "updated_at": "2026-11-10T03:15:53.879Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 15,
+  "fields": {
+    "payment_reference": "961bedd1-45f7-4fc2-b624-4fd39a1be925",
+    "order": 38,
+    "user": [
+      "shopsphere_admin"
+    ],
+    "amount": "2870.00",
+    "currency": "BDT",
+    "method": "sslcommerz",
+    "status": "success",
+    "gateway_transaction_id": "SHOP-961bedd145f74fc2b6244fd39",
+    "gateway_session_key": "7429D50DCE61E9BBEDEF1E4FBB468A6F",
+    "gateway_validation_id": "26111093947sAxwvUckXwh91r4",
+    "gateway_bank_transaction_id": "26111093947E7kGaVQF2H2BXX0",
+    "gateway_risk_level": 0,
+    "created_at": "2026-11-10T03:37:32.262Z",
+    "updated_at": "2026-11-10T03:39:47.987Z"
+  }
+},
+{
+  "model": "coupons.coupon",
+  "pk": 2,
+  "fields": {
+    "code": "WELCOME10",
+    "discount_type": "percentage",
+    "discount_value": "10.00",
+    "minimum_order_amount": "1000.00",
+    "maximum_discount": "500.00",
+    "start_at": "2026-11-12T08:33:58Z",
+    "end_at": "2027-01-01T08:34:10Z",
+    "usage_limit": 100,
+    "used_count": 1,
+    "per_user_limit": 1,
+    "is_active": true,
+    "created_at": "2026-11-12T08:34:19.198Z",
+    "updated_at": "2026-11-13T06:02:05.153Z"
+  }
+},
+{
+  "model": "coupons.coupon",
+  "pk": 3,
+  "fields": {
+    "code": "COUPON_NIN",
+    "discount_type": "percentage",
+    "discount_value": "15.00",
+    "minimum_order_amount": "2000.00",
+    "maximum_discount": "500.00",
+    "start_at": "2026-11-13T06:28:23Z",
+    "end_at": "2027-01-05T06:28:29Z",
+    "usage_limit": 100,
+    "used_count": 0,
+    "per_user_limit": 1,
+    "is_active": true,
+    "created_at": "2026-11-13T06:28:41.847Z",
+    "updated_at": "2026-11-13T06:28:41.847Z"
+  }
+},
+{
+  "model": "coupons.couponusage",
+  "pk": 1,
+  "fields": {
+    "coupon": 2,
+    "user": [
+      "shopsphere_admin"
+    ],
+    "order": 40,
+    "used_at": "2026-11-13T06:02:05.147Z"
+  }
+},
+{
+  "model": "invoices.invoice",
+  "pk": 1,
+  "fields": {
+    "order": 40,
+    "invoice_number": "INV-2026-000001",
+    "issued_at": "2026-11-13T17:43:20.453Z",
+    "customer_name": "Mamun Bepari",
+    "customer_email": "admin@shopsphere.com",
+    "customer_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "subtotal": "3500.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "coupon_code": "WELCOME10",
+    "discount_amount": "350.00",
+    "total": "3220.00",
+    "created_at": "2026-11-13T17:43:20.453Z"
+  }
+},
+{
+  "model": "invoices.invoice",
+  "pk": 2,
+  "fields": {
+    "order": 41,
+    "invoice_number": "INV-2026-000002",
+    "issued_at": "2026-11-13T18:22:53.622Z",
+    "customer_name": "Mamun Bepari",
+    "customer_email": "admin@shopsphere.com",
+    "customer_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "subtotal": "980.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "total": "1050.00",
+    "created_at": "2026-11-13T18:22:53.622Z"
+  }
+},
+{
+  "model": "invoices.invoice",
+  "pk": 3,
+  "fields": {
+    "order": 42,
+    "invoice_number": "INV-2026-000003",
+    "issued_at": "2026-11-13T18:55:26.762Z",
+    "customer_name": "Mamun Bepari",
+    "customer_email": "admin@shopsphere.com",
+    "customer_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "subtotal": "980.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "total": "1050.00",
+    "created_at": "2026-11-13T18:55:26.762Z"
+  }
+},
+{
+  "model": "invoices.invoice",
+  "pk": 4,
+  "fields": {
+    "order": 43,
+    "invoice_number": "INV-2026-000004",
+    "issued_at": "2026-11-14T14:21:44.376Z",
+    "customer_name": "Mamun Bepari",
+    "customer_email": "admin@shopsphere.com",
+    "customer_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "subtotal": "2800.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "total": "2870.00",
+    "created_at": "2026-11-14T14:21:44.377Z"
+  }
+},
+{
+  "model": "invoices.invoice",
+  "pk": 5,
+  "fields": {
+    "order": 44,
+    "invoice_number": "INV-2026-000005",
+    "issued_at": "2026-11-16T18:35:54.738Z",
+    "customer_name": "Mamun Bepari",
+    "customer_email": "admin@shopsphere.com",
+    "customer_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "subtotal": "700.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "total": "770.00",
+    "created_at": "2026-11-16T18:35:54.738Z"
+  }
+},
+{
+  "model": "invoices.invoice",
+  "pk": 6,
+  "fields": {
+    "order": 45,
+    "invoice_number": "INV-2026-000006",
+    "issued_at": "2026-11-16T18:42:23.402Z",
+    "customer_name": "Mamun Bepari",
+    "customer_email": "admin@shopsphere.com",
+    "customer_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "subtotal": "3600.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "total": "3670.00",
+    "created_at": "2026-11-16T18:42:23.402Z"
+  }
+},
+{
+  "model": "invoices.invoice",
+  "pk": 7,
+  "fields": {
+    "order": 46,
+    "invoice_number": "INV-2026-000007",
+    "issued_at": "2026-11-25T09:58:01.556Z",
+    "customer_name": "Mamun Bepari",
+    "customer_email": "habib@gmail.com",
+    "customer_phone": "01964766244",
+    "shipping_address_line": "Block-L, Road-12, House -2443",
+    "shipping_area": "Bashundhara Residential Area",
+    "shipping_city_or_district": "Dhaka",
+    "shipping_postal_code": "1229",
+    "shipping_zone_name": "Inside-Dhaka",
+    "shipping_method_name": "Dhaka Standard Delivery",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "subtotal": "980.00",
+    "tax_amount": "0.00",
+    "shipping_fee": "70.00",
+    "service_fee": "0.00",
+    "coupon_code": "",
+    "discount_amount": "0.00",
+    "total": "1050.00",
+    "created_at": "2026-11-25T09:58:01.556Z"
+  }
+},
+{
+  "model": "invoices.invoiceitem",
+  "pk": 1,
+  "fields": {
+    "invoice": 1,
+    "product": 12,
+    "product_name": "RGB Mechanical Gaming Keyboard",
+    "unit_price": "3500.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "3500.00"
+  }
+},
+{
+  "model": "invoices.invoiceitem",
+  "pk": 2,
+  "fields": {
+    "invoice": 2,
+    "product": 11,
+    "product_name": "Python Programming Fundamentals",
+    "unit_price": "980.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "980.00"
+  }
+},
+{
+  "model": "invoices.invoiceitem",
+  "pk": 3,
+  "fields": {
+    "invoice": 3,
+    "product": 11,
+    "product_name": "Python Programming Fundamentals",
+    "unit_price": "980.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "980.00"
+  }
+},
+{
+  "model": "invoices.invoiceitem",
+  "pk": 4,
+  "fields": {
+    "invoice": 4,
+    "product": 7,
+    "product_name": "Running Sports Shoes",
+    "unit_price": "2800.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "2800.00"
+  }
+},
+{
+  "model": "invoices.invoiceitem",
+  "pk": 5,
+  "fields": {
+    "invoice": 5,
+    "product": 5,
+    "product_name": "Premium Cotton T-Shirt",
+    "unit_price": "700.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "700.00"
+  }
+},
+{
+  "model": "invoices.invoiceitem",
+  "pk": 6,
+  "fields": {
+    "invoice": 6,
+    "product": 4,
+    "product_name": "Clean Code",
+    "unit_price": "1200.00",
+    "quantity": 3,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "3600.00"
+  }
+},
+{
+  "model": "invoices.invoiceitem",
+  "pk": 7,
+  "fields": {
+    "invoice": 7,
+    "product": 11,
+    "product_name": "Python Programming Fundamentals",
+    "unit_price": "980.00",
+    "quantity": 1,
+    "is_taxable": true,
+    "tax_rate": "0.00",
+    "tax_amount": "0.00",
+    "line_total": "980.00"
+  }
+},
+{
+  "model": "invoices.invoicenumbersequence",
+  "pk": 1,
+  "fields": {
+    "year": 2026,
+    "last_number": 7
+  }
+}
+]
