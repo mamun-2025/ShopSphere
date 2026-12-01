@@ -486,8 +486,8 @@ signals just because a signal exists.
 - [✅] Django PostgreSQL Settings
 - [✅] Connect Django to PostgreSQL
 - [✅] Verify Database Connection
-- [ ] SQLite to PostgreSQL Migration
-- [ ] Apply Django Migrations
+- [✅] SQLite to PostgreSQL Migration
+- [✅] Apply Django Migrations
 - [ ] Migration Conflicts
 - [ ] Migration Rollback
 - [ ] Data Migration
