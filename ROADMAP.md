@@ -488,8 +488,8 @@ signals just because a signal exists.
 - [✅] Verify Database Connection
 - [✅] SQLite to PostgreSQL Migration
 - [✅] Apply Django Migrations
-- [ ] Migration Conflicts
-- [ ] Migration Rollback
+- [✅] Migration Conflicts
+- [✅] Migration Rollback
 - [ ] Data Migration
 - [ ] Verify Migrated Data
 3. SQL Fundamentals for Backend Developers

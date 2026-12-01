@@ -12,8 +12,12 @@ def create_product_inventory(
    sender,
    instance,
    created,
+   raw=False,
    **kwargs,
 ):
+   if raw:
+      return 
+   
    if created:
       Inventory.objects.get_or_create(
          product=instance,

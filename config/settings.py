@@ -98,7 +98,14 @@ DATABASES = {
       'PASSWORD': config("DB_PASSWORD"),
       'HOST': config("DB_HOST"),
       'PORT': config("DB_PORT", default="5432"),      
-   }
+   },
+
+   # Temporary SQLite source database for testing purposes
+   "sqlite_source": {
+      "ENGINE": "django.db.backends.sqlite3",
+      "NAME": BASE_DIR / "db.sqlite3",
+   },
+
 }
 
 
