@@ -565,10 +565,10 @@ Output
 ### Topics
 
 1. API & HTTP Fundamentals
-- [ ] What Is an API?
-- [ ] What Is REST?
-- [ ] REST Constraints (Overview)
-- [ ] HTTP Request and Response
+- [✅] What Is an API?
+- [✅] What Is REST?
+- [✅] REST Constraints (Overview)
+- [✅] HTTP Request and Response
 - [ ] HTTP Methods
 - [ ] HTTP Status Codes
 - [ ] Headers
