@@ -1,5 +1,645 @@
 
 
+Day 01 — API, REST, HTTP & Client-Server Architecture
+
+Part 01 — What is an API?
+1.1 প্রথমে একটি বাস্তব উদাহরণ বোঝো
+মনে করো, তুমি একটি Restaurant-এ গিয়েছ।
+
+তুমি Restaurant-এর Table-এ বসে Waiter-কে বললে:
+
+"আমি একটি Chicken Burger অর্ডার করতে চাই।"
+
+এরপর কী হয়?
+
+
+
+
+1. তুমি Waiter-কে Order দিলে।
+2. Waiter তোমার Order Kitchen-এ পৌঁছে দিল।
+3. Kitchen খাবার প্রস্তুত করল।
+4. Waiter খাবার তোমার Table-এ নিয়ে এল।
+এখানে:
+Restaurant	Web Application
+Customer	Client
+Waiter	API
+Kitchen	Server / Backend
+Food Order	HTTP Request
+Prepared Food	HTTP Response
+
+এটি API বোঝার একটি সহজ Analogy।
+1.2 API-এর Definition
+API = Application Programming Interface
+
+API হলো এমন একটি Interface বা Communication Mechanism, যার মাধ্যমে দুটি Software System নির্দিষ্ট নিয়ম অনুসরণ করে একে অপরের সঙ্গে Data আদান-প্রদান করতে পারে।
+
+সহজ বাংলায়:
+
+একটি Software অন্য একটি Software-এর কাছে কোনো তথ্য চাইতে পারে অথবা কোনো কাজ করার Request পাঠাতে পারে। API সেই Communication-এর নির্দিষ্ট পদ্ধতি সরবরাহ করে।
+
+English Definition (Interview):
+
+"An API, or Application Programming Interface, is a set of rules and protocols that allows different software applications to communicate and exchange data."
+
+এই Definition-টি বুঝে রাখবে, শুধু মুখস্থ করবে না।
+1.3 বাস্তব জীবনে API কোথায় ব্যবহার হয়?
+
+
+
+
+
+
+
+
+
+
+Mobile Banking API
+
+তুমি কাউকে টাকা পাঠালে Mobile App Backend API-তে Request পাঠায়। Backend Transaction Process করে Response দেয়।
+
+
+
+
+
+
+
+
+
+
+
+
+
+E-commerce API
+
+Product List, Cart, Order, Payment, Customer Profile ইত্যাদি পরিচালনা করে।
+
+
+
+
+
+
+
+
+
+
+
+
+
+Weather API
+
+একটি Weather App কোনো Weather Service থেকে Temperature, Humidity এবং Forecast সংগ্রহ করে।
+
+
+
+
+
+
+
+
+
+
+
+
+
+Map API
+
+কোনো Application Location, Distance এবং Route-এর তথ্য পেতে Map Service-এর সঙ্গে যোগাযোগ করে।
+
+
+
+1.4 API কেন প্রয়োজন?
+ধরো, ShopSphere-এ তুমি Product দেখাতে চাও।
+
+তোমার Backend-এ Product Database আছে।
+
+কিন্তু তোমার ভবিষ্যতের Mobile Application-ও একই Product ব্যবহার করতে চায়।
+
+API না থাকলে আলাদা Application-এর জন্য আলাদা Data Access System তৈরি করতে হতে পারে।
+
+API থাকলে:
+- Website একই API ব্যবহার করতে পারে।
+- Android App একই API ব্যবহার করতে পারে।
+- iOS App একই API ব্যবহার করতে পারে।
+- অন্য অনুমোদিত Software-ও API ব্যবহার করতে পারে।
+
+
+
+
+
+
+
+
+medium.com
+
+
+একজন Backend Developer হিসেবে API তৈরি করার মূল উদ্দেশ্য হলো অন্য Software-এর জন্য Backend Functionality এবং Data ব্যবহারের একটি নির্দিষ্ট Interface তৈরি করা।
+
+Part 02 — Client-Server Architecture
+2.1 What is a Client?
+Client হলো এমন একটি Application বা Software, যা Server-এর কাছে Request পাঠায় এবং Response গ্রহণ করে।
+
+উদাহরণ:
+- Web Browser
+- Android Application
+- iOS Application
+- Desktop Application
+- Postman
+2.2 What is a Server?
+Server হলো এমন একটি Computer বা Software System, যা Client-এর Request গ্রহণ করে, প্রয়োজন অনুযায়ী Processing করে এবং Response পাঠায়।
+
+Backend Server সাধারণত:
+- Business Logic Execute করে।
+- Database থেকে Data সংগ্রহ করে।
+- User Authentication করে।
+- Permission যাচাই করে।
+- Data Create, Update এবং Delete করে।
+- Client-কে Response দেয়।
+2.3 Client এবং Server কীভাবে কাজ করে?
+
+
+
+
+
+
+
+
+sudhamsr.medium.com
+
+
+ধরো, তুমি ShopSphere Website-এ গিয়ে Product List দেখতে চাও।
+
+ধাপে ধাপে:
+1. তুমি Browser-এ ShopSphere Open করলে।
+2. Browser Client হিসেবে কাজ করবে।
+3. Browser Server-এর কাছে Request পাঠাবে।
+4. Django Backend Request গ্রহণ করবে।
+5. Django প্রয়োজন অনুযায়ী Database Query করবে।
+6. Database Product Data ফেরত দেবে।
+7. Django Response তৈরি করবে।
+8. Browser সেই Response ব্যবহার করে Product দেখাবে।
+এটাই Client-Server Communication-এর একটি সাধারণ উদাহরণ।
+2.4 Backend Developer হিসেবে তোমার দায়িত্ব
+ShopSphere-এর ক্ষেত্রে:
+Component	Responsibility
+Client	Request পাঠাবে
+API Endpoint	Request গ্রহণের নির্দিষ্ট Address
+Django View	Request Process করবে
+Serializer	Data Validate ও Represent করবে
+Django ORM	Database-এর সঙ্গে কাজ করবে
+PostgreSQL	Data সংরক্ষণ করবে
+Response	Client-কে ফলাফল পাঠাবে
+
+মনে রাখবে, API নিজে Database নয়, আবার API নিজে Django View-ও নয়। এগুলো একটি বৃহত্তর Backend Communication System-এর বিভিন্ন অংশ।
+
+Part 03 — What is HTTP?
+3.1 HTTP-এর পূর্ণরূপ
+HTTP = Hypertext Transfer Protocol
+
+HTTP হলো একটি Application Layer Protocol, যার মাধ্যমে Client এবং Server Request ও Response আদান-প্রদান করে।
+
+সহজভাবে:
+
+তোমার Browser যখন কোনো Website বা API Server-এর সঙ্গে যোগাযোগ করে, তখন সাধারণত HTTP অথবা HTTPS ব্যবহার করে।
+3.2 HTTP কীভাবে কাজ করে?
+HTTP একটি Request-Response Protocol।
+CLIENT
+
+Browser / Mobile App / Postman
+
+HTTP Request
+
+DJANGO BACKEND SERVER
+
+URL → View → Business Logic → ORM
+
+Database Query
+
+DATABASE
+
+Product / Category / User
+
+HTTP Response
+
+CLIENT RECEIVES DATA
+
+JSON / HTML / Other Response Format
+
+
+HTTP Communication-এর সাধারণ বৈশিষ্ট্য:
+- Client Request পাঠায়।
+- Server Request Process করে।
+- Server Response পাঠায়।
+- Response-এ Status Code থাকে।
+- প্রয়োজন অনুযায়ী Headers এবং Body থাকে।
+3.3 HTTP এবং HTTPS-এর পার্থক্য
+HTTP	HTTPS
+Hypertext Transfer Protocol	Hypertext Transfer Protocol Secure
+Communication encrypted নয়	TLS-এর মাধ্যমে encrypted
+Sensitive Data-এর জন্য অনিরাপদ	Network Communication অধিক সুরক্ষিত
+সাধারণত Port 80	সাধারণত Port 443
+
+গুরুত্বপূর্ণ: HTTPS ব্যবহার করলেই পুরো Application নিরাপদ হয়ে যায় না। Authentication, Authorization, Input Validation এবং অন্যান্য Security Control-ও প্রয়োজন।
+
+Part 04 — HTTP Request কী?
+HTTP Request হলো Client থেকে Server-এর কাছে পাঠানো একটি Message।
+
+ধরো, ShopSphere থেকে তুমি সব Active Product দেখতে চাও।
+
+তোমার Request:
+GET /api/products/ HTTP/1.1
+Host: localhost:8000
+Accept: application/json
+
+
+এখানে প্রতিটি অংশ বোঝো।
+অংশ	অর্থ
+GET	HTTP Method
+/api/products/	Request Path
+HTTP/1.1	HTTP Version
+Host	Server Host
+Accept	Client কোন Response Format গ্রহণ করতে পারবে
+
+HTTP Request-এর প্রধান অংশ
+1. HTTP Method
+2. URL / Request Target
+3. Headers
+4. Body (যখন প্রয়োজন হয়)
+এখন একটি POST Request দেখো:
+POST /api/products/ HTTP/1.1
+Host: localhost:8000
+Content-Type: application/json
+
+
+Request Body:
+{
+    "name": "Mechanical Keyboard",
+    "price": "2500.00",
+    "stock": 20
+}
+
+
+এখানে Client Server-কে একটি নতুন Product তৈরি করার তথ্য পাঠাচ্ছে।
+
+তবে মনে রাখবে, Request পাঠালেই Product তৈরি হবে এমন নয়। Authentication, Permission, Validation এবং Business Rules পাস করতে হবে।
+
+Part 05 — HTTP Response কী?
+HTTP Response হলো Server থেকে Client-এর কাছে ফেরত পাঠানো Message।
+
+ধরো, ShopSphere সফলভাবে Product তৈরি করেছে।
+
+Server Response:
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+
+Response Body:
+{
+    "id": 101,
+    "name": "Mechanical Keyboard",
+    "price": "2500.00",
+    "stock": 20
+}
+
+
+এখানে:
+- 201 হলো HTTP Status Code।
+- Content-Type হলো Response Header।
+- JSON হলো Response Body।
+Request এবং Response-এর পার্থক্য
+Request	Response
+Client পাঠায়	Server পাঠায়
+Server-এর কাছে যায়	Client-এর কাছে ফিরে আসে
+Method থাকতে পারে	Status Code থাকে
+Request Headers থাকে	Response Headers থাকে
+Request Body থাকতে পারে	Response Body থাকতে পারে
+
+একটি গুরুত্বপূর্ণ বিষয়
+HTTP Status Code দেখে Client বুঝতে পারে Request-এর ফলাফল কী হয়েছে।
+
+যেমন:
+- 200 OK — Request সফল।
+- 201 Created — নতুন Resource তৈরি হয়েছে।
+- 400 Bad Request — Request-এ সমস্যা।
+- 401 Unauthorized — Authentication প্রয়োজন বা ব্যর্থ।
+- 403 Forbidden — Access অনুমোদিত নয়।
+- 404 Not Found — Resource পাওয়া যায়নি।
+- 500 Internal Server Error — Server-এর অভ্যন্তরীণ সমস্যা।
+এগুলো আগামী Day 02-তে বিস্তারিত শিখব।
+
+Part 06 — What is REST?
+এখন আসি Backend Development-এর অত্যন্ত গুরুত্বপূর্ণ একটি বিষয়ে।
+6.1 REST-এর পূর্ণরূপ
+REST = Representational State Transfer
+
+REST হলো একটি Architectural Style, যা Distributed System-এ Web API ডিজাইনের জন্য কিছু Architectural Constraint নির্ধারণ করে।
+
+সহজ ভাষায়:
+
+REST আমাদের শেখায় কীভাবে API-গুলোকে একটি নির্দিষ্ট Architecture ও Design Principle অনুসরণ করে তৈরি করতে হয়।
+
+English Definition (Interview):
+
+"REST is an architectural style for designing network-based applications, particularly web services, using a set of architectural constraints."
+6.2 REST API কী?
+REST Architectural Style অনুসরণ করে তৈরি API-কে RESTful API বলা হয়।
+
+উদাহরণ হিসেবে ShopSphere:
+Endpoint	কাজ
+/api/products/	Product List
+/api/products/101/	Specific Product
+/api/categories/	Category List
+/api/orders/	Order List
+/api/cart/	Shopping Cart
+
+এগুলো Resource-oriented URL-এর উদাহরণ।
+6.3 REST-এর প্রধান Architectural Constraints
+REST-এর ছয়টি প্রধান Constraint রয়েছে।
+1. Client-Server
+
+Client এবং Server-এর দায়িত্ব আলাদা থাকবে।
+
+2. Stateless
+
+প্রতিটি Request প্রয়োজনীয় Context বহন করবে। Server Client-এর Session State ধরে রাখার ওপর নির্ভর করবে না।
+
+3. Cacheable
+
+Response Cache করা যাবে কি না, তা স্পষ্টভাবে নির্ধারিত থাকতে হবে।
+
+4. Uniform Interface
+
+Client এবং Server-এর মধ্যে একটি Consistent Interface থাকবে।
+
+5. Layered System
+
+Client জানতেই হবে না তার Request সরাসরি মূল Server-এ যাচ্ছে, নাকি মাঝখানে Proxy বা Gateway রয়েছে।
+
+6. Code on Demand (Optional)
+
+Server প্রয়োজন হলে Client-কে Executable Code পাঠাতে পারে। এটি REST-এর Optional Constraint।
+
+এই ছয়টি Constraint সম্পর্কে তোমাকে ভালোভাবে জানতে হবে। বিশেষ করে Stateless, Client-Server এবং Uniform Interface।
+6.4 Stateless কী?
+এটি Interview-এর জন্য অত্যন্ত গুরুত্বপূর্ণ।
+
+ধরো, একজন Customer ShopSphere-এ Login করেছে।
+
+সে তার Profile দেখতে চায়।
+
+Client Request পাঠাবে:
+GET /api/profile/
+Authorization: Bearer <access_token>
+
+
+Server Token যাচাই করে User-এর Profile Response দেবে।
+
+REST Stateless Architecture-এ প্রতিটি Request নিজে প্রয়োজনীয় Authentication Context বহন করে। Server আগের Request-এর Application Session State-এর ওপর নির্ভর করে না।
+
+একটি গুরুত্বপূর্ণ পার্থক্য:
+
+Stateless মানে Server-এর কোনো Data থাকবে না, এমন নয়।
+
+Server-এর Database থাকবে, User Data থাকবে, Order থাকবে। Stateless বলতে Client-এর Session State ধরে রেখে পরবর্তী Request বুঝতে হবে না—এটি বোঝায়।
+
+Part 07 — REST API বনাম সাধারণ Web Application
+তুমি Django দিয়ে আগে HTML Template ভিত্তিক Website তৈরি করেছ। এখন DRF শিখবে।
+
+তাই এই পার্থক্য বোঝা জরুরি।
+
+
+
+
+
+
+
+
+
+
+Traditional Django
+
+Server HTML Template Render করে Browser-এ পাঠায়।
+
+
+
+
+
+
+
+
+
+
+
+Django REST Framework
+
+Server সাধারণত JSON Data পাঠায়, Client নিজস্ব UI তৈরি করে।
+
+
+Traditional Django	DRF API
+HTML Response	JSON Response হতে পারে
+Template ব্যবহৃত হয়	Serializer ব্যবহৃত হয়
+Template-based UI	বিভিন্ন Client ব্যবহার করতে পারে
+Django Views	API Views / ViewSets
+Form Submission	API Request Body
+
+মনে রাখবে, DRF শুধু JSON তৈরির Library নয়। এটি Authentication, Permissions, Serialization, Validation, Browsable API এবং আরও অনেক API Development Feature সরবরাহ করে।
+
+Part 08 — ShopSphere Real-World Example
+এখন আজকের সবচেয়ে গুরুত্বপূর্ণ Practical Architecture দেখি।
+
+ধরো, ShopSphere-এর Product API তৈরি করেছ।
+
+একজন Customer Product List দেখতে চায়।
+
+তার Request:
+GET /api/products/
+
+
+Backend-এ সম্ভাব্য Processing:
+1. Client Request
+   
+   Browser বা Postman থেকে /api/products/ Request পাঠানো হলো।
+2. URL Routing
+   
+   Django URL Resolver সঠিক API View নির্বাচন করল।
+3. API View
+   
+   Request গ্রহণ করে প্রয়োজনীয় Logic চালানো হলো।
+4. Django ORM
+   
+   Database থেকে Active Products সংগ্রহ করা হলো।
+5. Serializer
+   
+   Django Model Instance-গুলোকে JSON-compatible Data-তে রূপান্তর করা হলো।
+6. HTTP Response
+   
+   Client-কে Product Data ফেরত পাঠানো হলো।
+
+এখানে একটি গুরুত্বপূর্ণ বিষয়:
+
+আজ আমরা শুধু Architecture বুঝছি। URL, API View, ModelSerializer এবং JSON Response-এর বাস্তব Code আগামী Lesson-গুলোতে তৈরি করব।
+
+Part 10 — Interview Preparation
+আজকের Lesson থেকে সম্ভাব্য Interview Questions।
+Basic Questions
+Q1. What is an API?
+
+Answer: API হলো একটি Interface, যার মাধ্যমে দুটি Software Application নির্দিষ্ট Rules অনুসরণ করে Communication করতে পারে।
+
+Q2. What is HTTP?
+
+Answer: HTTP হলো একটি Application Layer Protocol, যার মাধ্যমে Client এবং Server Request-Response Communication করে।
+
+Q3. What is a Client?
+
+Answer: Client হলো এমন একটি Application, যা Server-এর কাছে Request পাঠায় এবং Response গ্রহণ করে।
+
+Q4. What is a Server?
+
+Answer: Server হলো এমন একটি System, যা Client-এর Request গ্রহণ করে Process করে এবং Response প্রদান করে।
+
+Q5. What is REST?
+
+Answer: REST হলো একটি Architectural Style, যার নির্দিষ্ট Constraints অনুসরণ করে Web API Design করা হয়।
+Intermediate Questions
+Q6. What is the difference between API and REST API?
+
+API একটি সাধারণ Communication Interface। REST API হলো REST Architectural Constraints অনুসরণ করে তৈরি API।
+
+Q7. What is Request-Response Architecture?
+
+এটি এমন একটি Communication Pattern যেখানে Client Request পাঠায় এবং Server সেটি Process করে Response ফেরত দেয়।
+
+Q8. What is Statelessness in REST?
+
+প্রতিটি Request নিজে প্রয়োজনীয় Context বহন করবে। Server আগের Client Session State-এর ওপর নির্ভর করবে না।
+
+Q9. Can multiple clients use the same API?
+
+হ্যাঁ। Website, Android App, iOS App এবং অন্যান্য অনুমোদিত Client একই Backend API ব্যবহার করতে পারে।
+
+Q10. Is every API a REST API?
+
+না। REST ছাড়াও SOAP, GraphQL এবং অন্যান্য API Architecture বা Communication Style রয়েছে।
+
+Part 11 — Teacher Mode: অন্যকে কীভাবে শেখাবে?
+এটি তোমার জন্য বিশেষভাবে গুরুত্বপূর্ণ।
+
+ধরো, তোমার সামনে একজন Beginner বসে আছে। তাকে এভাবে বোঝাবে:
+
+তুমি বলবে:
+
+"মনে করো, তুমি একটি Restaurant-এ গেলে। তুমি Waiter-কে Food Order দিলে। Waiter তোমার Order Kitchen-এ নিয়ে গেল। Kitchen Food Prepare করল এবং Waiter তোমার কাছে নিয়ে এল।
+
+Software Development-এও একই ধরনের Communication হয়।
+
+একটি Application অন্য Application-এর কাছে তথ্য চাইতে পারে। এই Communication-এর জন্য API ব্যবহার করা হয়।
+
+যখন Browser কোনো Django Server-এর কাছে Product List চায়, তখন Browser হলো Client এবং Django Backend হলো Server।
+
+Client HTTP Request পাঠায়। Server সেটি Process করে HTTP Response পাঠায়।
+
+আর REST হলো API Design করার একটি Architectural Style, যা API-কে আরও Consistent এবং Structured করতে সাহায্য করে।"
+
+এভাবে বোঝাতে পারলে তুমি শুধু বিষয়টি জানো না, বিষয়টি শেখাতেও পারো।
+
+তোমাকে একটি বাস্তব উদাহরণ দিয়ে বোঝাই।
+১. প্রথমে Login করলে কী হয়?
+ধরো, তুমি ShopSphere-এ Login করলে।
+
+Request 01 — Login
+
+Client (Browser) Server-এ পাঠাবে:
+POST /api/login/
+
+
+{
+    "email": "user@gmail.com",
+    "password": "123456"
+}
+
+
+Server:
+1. Database থেকে User খুঁজবে।
+2. Password যাচাই করবে।
+3. সঠিক হলে JWT Access Token এবং Refresh Token দিতে পারে।
+Response:
+{
+    "access": "abc123xyz",
+    "refresh": "refresh456"
+}
+
+
+এখন Client এই Token সংরক্ষণ করবে।
+২. এবার Profile দেখতে চাইলে?
+Request 02 — Profile
+GET /api/profile/
+Authorization: Bearer abc123xyz
+
+
+Server কী করবে?
+1. Request থেকে Token সংগ্রহ করবে।
+2. Token যাচাই করবে।
+3. Token থেকে User-এর পরিচয় বুঝবে।
+4. Database থেকে User-এর Profile Data নিয়ে Response পাঠাবে।
+তোমাকে আবার Login করতে হবে না।
+৩. এবার Order দেখতে চাইলে?
+Request 03 — Orders
+GET /api/orders/
+Authorization: Bearer abc123xyz
+
+
+Server আবার Token যাচাই করবে এবং সেই User-এর Orders Database থেকে বের করবে।
+৪. Stateless বলতে আসলে কী বোঝায়?
+Client (Browser)
+JWT Token সংরক্ষণ করে
+
+প্রতিটি Protected Request-এর সঙ্গে Token পাঠায়।
+
+প্রতিটি Request আলাদাভাবে
+
+Server (Django REST Framework)
+- Token যাচাই করে
+- User Identify করে
+- Request Process করে
+- Response পাঠায়
+  
+  আগের Request-এর Session State মনে রাখার প্রয়োজন নেই।
+
+
+Database (PostgreSQL)
+- User Data
+- Profile Data
+- Orders
+- Products
+
+
+৫. তাহলে প্রতিটি Request-এ কী হবে?
+Request	আবার Login লাগবে?	Token লাগবে?
+Login	হ্যাঁ, প্রথমবার	না
+Profile	না	হ্যাঁ
+Orders	না	হ্যাঁ
+Products	না (Public API হলে)	প্রয়োজন অনুযায়ী
+Update Profile	না	হ্যাঁ
+Logout	না	হ্যাঁ
+
+৬. একটি গুরুত্বপূর্ণ বিষয়
+Stateless মানে Server কোনো Data সংরক্ষণ করবে না, তা নয়।
+
+Server অবশ্যই Database-এ User, Order, Product ইত্যাদি সংরক্ষণ করবে।
+
+Stateless-এর অর্থ:
+- Server আগের Request-এর Session State-এর ওপর নির্ভর করবে না।
+- প্রতিটি Request নিজের Authentication Information বহন করবে।
+- Server প্রতিটি Request স্বাধীনভাবে Process করতে পারবে।
+মনে রাখবে:
+
+Login একবার করবে। এরপর Token Valid থাকা পর্যন্ত Profile, Orders, Cart ইত্যাদি ব্যবহার করতে পারবে। Access Token Expire হলে Refresh Token দিয়ে নতুন Access Token নিতে পারবে। আবার Login করার প্রয়োজন সাধারণত হবে না।
+
+এটাই JWT Authentication-এর Stateless Architecture-এর মূল ধারণা।
+
+##################################################################################################################
+
+
 
 
 
