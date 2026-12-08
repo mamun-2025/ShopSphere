@@ -40,6 +40,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    # Thirt-Party apps
+    "rest_framework",
+
     # Local App
     'accounts',
     'categories',
