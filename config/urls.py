@@ -18,6 +18,8 @@ urlpatterns = [
     path("payments/", include("payments.urls")),
     path("coupons/", include("coupons.urls")),
     path("invoices/", include("invoices.urls")),
+
+    path("api/", include("config.api_urls")),
     
 ]
 if settings.DEBUG:
