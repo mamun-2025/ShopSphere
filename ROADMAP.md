@@ -569,21 +569,21 @@ Output
 - [✅] What Is REST?
 - [✅] REST Constraints (Overview)
 - [✅] HTTP Request and Response
-- [ ] HTTP Methods
-- [ ] HTTP Status Codes
-- [ ] Headers
-- [ ] JSON
-- [ ] Query Parameters
-- [ ] Request Body
-- [ ] Idempotent HTTP Methods
-- [ ] API Error Response Design
+- [✅] HTTP Methods
+- [✅] HTTP Status Codes
+- [✅] Headers
+- [✅] JSON
+- [✅] Query Parameters
+- [✅] Request Body
+- [✅] Idempotent HTTP Methods
+- [✅] API Error Response Design
 2. DRF Setup
-- [ ] Install Django REST Framework
-- [ ] Configure DRF
-- [ ] API URL Structure
-- [ ] API Root
-- [ ] Browsable API
-- [ ] Default Renderer and Parser Concepts
+- [✅] Install Django REST Framework
+- [✅] Configure DRF
+- [✅] API URL Structure
+- [✅] API Root
+- [✅] Browsable API
+- [✅] Default Renderer and Parser Concepts
 3. Serializers & Validation
 - [ ] Serializer Fundamentals
 - [ ] Serializer
