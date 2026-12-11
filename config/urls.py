@@ -19,7 +19,8 @@ urlpatterns = [
     path("coupons/", include("coupons.urls")),
     path("invoices/", include("invoices.urls")),
 
-    path("api/", include("config.api_urls")),
+    # DRF API URLS  
+    path("api/products/", include("products.api_urls")),
     
 ]
 if settings.DEBUG:

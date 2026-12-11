@@ -1,0 +1,902 @@
+
+
+আজ আমরা ShopSphere-এর সবচেয়ে গুরুত্বপূর্ণ DRF concept-গুলোর একটি শিখব: Serializers & Data Conversion।
+
+আমি তোমাকে একজন Backend Engineering Teacher-এর মতো শেখাব, যাতে তুমি শুধু Serializer লিখতে না পারো, বরং অন্য কাউকেও এর কাজ বুঝিয়ে শেখাতে পারো এবং Interview-এ confidently explain করতে পারো।
+Day 02 — Serializers & Data Conversion
+Practical Development
+ShopSphere
+
+ProductSerializer
+Today's objective: Existing Product Model থেকে JSON তৈরি এবং JSON data validate করে Product তৈরি করার প্রক্রিয়া শেখা।
+Python
+Django Models
+DRF Serializers
+JSON
+
+
+Part 01 — What is a Serializer?
+প্রথমে একটি বাস্তব উদাহরণ দিয়ে বুঝি।
+
+ধরো, তোমার ShopSphere PostgreSQL Database-এ একটি Product আছে।
+
+Product Model Object:
+product = Product.objects.get(id=1)print(product.name)print(product.price)print(product.stock)
+
+
+
+Output:
+Wireless Mouse
+850.00
+25
+
+
+এখানে product হলো একটি Django Model Instance।
+
+কিন্তু একজন API Client সরাসরি Django Model Instance বুঝতে পারে না।
+
+সে সাধারণত JSON format-এ data গ্রহণ করতে চায়।
+
+যেমন:
+{
+    "id": 1,
+    "name": "Wireless Mouse",
+    "price": "850.00",
+    "stock": 25
+}
+
+
+এখন প্রশ্ন:
+
+Django Model Instance-কে কীভাবে JSON-compatible data-তে রূপান্তর করবে?
+
+উত্তর: Serializer।
+
+Definition:
+
+A Serializer is a component in Django REST Framework that converts complex data types, such as Django model instances, into Python-native representations that can be rendered into formats like JSON. It also validates incoming data and can convert it into model instances.
+
+বাংলা অর্থ:
+
+Serializer হলো এমন একটি component, যা Django Model-এর data-কে API-এর উপযোগী format-এ রূপান্তর করে এবং Client থেকে আসা data validate করে।
+Serializer-এর প্রধান দুটি কাজ
+1. Serialization — Model to JSON
+Django Model Instance
+
+Product Object
+
+Serializer
+
+Python Dictionary
+
+JSON-compatible representation
+
+
+2. Deserialization — Incoming Data to Validated Data
+Incoming JSON
+
+Client Request
+
+Serializer Validation
+
+Validated Python Data
+
+validated_data
+
+
+Django Model Instance
+
+serializer.save() — with create/update implementation
+
+
+মনে রাখবে:
+- Serialization: Python Object → Python Dictionary → JSON Response।
+- Deserialization: Incoming JSON → Python Data → Validation → Save।
+একটি গুরুত্বপূর্ণ পার্থক্য: Serializer নিজে সরাসরি JSON text তৈরি করে না। প্রথমে Python-native representation তৈরি করে। JSON Renderer সেটিকে JSON response-এ রূপান্তর করে।
+Part 02 — Why Do We Need Serializers?
+ধরো, তোমার Product Model-এ ১৫টি Field আছে।
+class Product(models.Model):    name = models.CharField(max_length=100)    slug = models.SlugField(max_length=220, unique=True)    category = models.ForeignKey(Category, on_delete=models.PROTECT)    brand = models.CharField(max_length=100, blank=True, null=True)    description = models.TextField(blank=True)    sku = models.CharField(max_length=100, unique=True)    price = models.DecimalField(max_digits=10, decimal_places=2)    stock = models.PositiveIntegerField(default=0)    image = models.ImageField(upload_to="products/")    manual = models.FileField(upload_to="products/manuals/")    is_active = models.BooleanField(default=True)    is_taxable = models.BooleanField(default=True)
+
+
+
+এখন তুমি যদি API তৈরি করো, তাহলে কয়েকটি সমস্যা আসবে।
+
+Problem 1 — Data Conversion
+
+Django Model Instance-কে API-friendly data-তে রূপান্তর করতে হবে।
+
+Problem 2 — Validation
+
+Customer যদি price হিসেবে negative value পাঠায়, তাহলে সেটি গ্রহণ করা যাবে না।
+
+Problem 3 — Security
+
+Customer যেন নিজের ইচ্ছামতো stock, SKU, অথবা is_active পরিবর্তন করতে না পারে।
+
+Problem 4 — Database Operations
+
+Valid data কীভাবে Product Model-এ save বা update হবে সেটি নিয়ন্ত্রণ করতে হবে।
+
+Serializer এই কাজগুলোর একটি গুরুত্বপূর্ণ অংশ সমাধান করে।
+Part 03 — Serializer vs ModelSerializer
+DRF-এ প্রধানত দুটি Serializer class নিয়ে আমরা কাজ করব।
+01. Serializer
+Manual Field Definition
+serializers.Serializer ব্যবহার করে প্রতিটি Field এবং প্রয়োজনীয় create/update logic নিজে define করতে হয়।
+from rest_framework import serializersclass ProductSerializer(serializers.Serializer):    name = serializers.CharField(max_length=100)    price = serializers.DecimalField(        max_digits=10,        decimal_places=2    )    stock = serializers.IntegerField()
+
+
+
+
+02. ModelSerializer
+Model-based
+serializers.ModelSerializer ব্যবহার করলে Django Model থেকে Field definitions স্বয়ংক্রিয়ভাবে তৈরি করা যায়।
+from rest_framework import serializersfrom .models import Productclass ProductSerializer(serializers.ModelSerializer):    class Meta:        model = Product        fields = "__all__"
+
+
+
+
+Comparison
+বিষয়	Serializer	ModelSerializer
+Field Definition	Manual	Model থেকে automatic
+Model Connection	নিজে করতে হয়	Meta model
+Validation	Manual/custom	Model-based defaults + custom
+Create Logic	নিজে implement	Default create
+Update Logic	নিজে implement	Default update
+Reusability	বেশি flexible	Model CRUD-এর জন্য convenient
+
+কোনটি ব্যবহার করবে?
+
+ShopSphere-এর Product CRUD-এর জন্য আমরা ModelSerializer ব্যবহার করব।
+
+তবে Interview-এর জন্য সাধারণ Serializer কীভাবে কাজ করে সেটিও বুঝতে হবে।
+Part 04 — Create Your First ProductSerializer
+এখন বাস্তব Development শুরু করি।
+
+তোমার existing products app-এর মধ্যে নতুন file তৈরি করো:
+products/
+│
+├── models.py
+├── serializers.py    ← New File
+├── api_views.py
+├── api_urls.py
+└── ...
+
+
+products/serializers.py:
+from rest_framework import serializersfrom .models import Productclass ProductSerializer(serializers.ModelSerializer):    class Meta:        model = Product        fields = [            "id",            "name",            "slug",            "category",            "brand",            "description",            "sku",            "price",            "stock",            "image",            "manual",            "is_active",            "is_taxable",            "created_at",            "updated_at",        ]        read_only_fields = [            "id",            "created_at",            "updated_at",        ]
+
+
+
+প্রতিটি অংশ বুঝে নাও
+1. Import Serializer
+from rest_framework import serializers
+
+
+
+DRF-এর Serializer classes import করছি।
+
+2. Import Product Model
+from .models import Product
+
+
+
+তোমার existing Product Model ব্যবহার করছি।
+
+3. Inherit ModelSerializer
+class ProductSerializer(serializers.ModelSerializer):
+
+
+
+আমরা DRF-এর ModelSerializer class inherit করছি।
+
+4. Meta Class
+class Meta:    model = Product
+
+
+
+এখানে বলছি, এই Serializer কোন Django Model-এর সঙ্গে কাজ করবে।
+
+5. Fields
+fields = [    "id",    "name",    "price",    "stock",]
+
+
+
+এখানে API-তে কোন কোন Field প্রকাশ পাবে সেটি নির্ধারণ করা হয়।
+
+আমরা explicit fields list ব্যবহার করছি, যাতে API response-এ কী থাকবে তা নিয়ন্ত্রণ করতে পারি।
+
+6. Read Only Fields
+read_only_fields = [    "id",    "created_at",    "updated_at",]
+
+
+
+এই Field-গুলো Client-এর কাছ থেকে writable input হিসেবে গ্রহণ করা হবে না।
+
+মনে রাখবে, read_only_fields শুধু input modification নিয়ন্ত্রণ করে। এটি authentication বা permission system-এর বিকল্প নয়।
+Part 05 — Understanding serializer.data
+এখন Serialization বুঝি।
+
+Django Shell খোলো:
+python manage.py shell
+
+
+তারপর:
+from products.models import Productfrom products.serializers import ProductSerializerproduct = Product.objects.first()serializer = ProductSerializer(product)print(serializer.data)
+
+
+
+সম্ভাব্য output:
+{    'id': 1,    'name': 'Wireless Mouse',    'slug': 'wireless-mouse',    'category': 1,    'brand': 'Logitech',    'description': 'Wireless mouse',    'sku': 'WM-001',    'price': '850.00',    'stock': 25,    'image': 'http://127.0.0.1:8000/media/products/mouse.jpg',    'manual': None,    'is_active': True,    'is_taxable': True,    'created_at': '2026-12-09T10:00:00Z',    'updated_at': '2026-12-09T10:00:00Z'}
+
+
+
+উপরের output কেবল উদাহরণ; তোমার Database-এর প্রকৃত data অনুযায়ী ফলাফল আলাদা হবে।
+
+এখন গুরুত্বপূর্ণ বিষয়:
+
+serializer.data কী?
+
+এটি হলো serialized representation, যা Python dictionary-এর মতো API-friendly data structure।
+
+Interview Answer:
+
+serializer.data returns the serialized representation of an object, which can be rendered into JSON by the configured renderer.
+Part 06 — Understanding is_valid()
+এবার উল্টো কাজ করব।
+
+ধরো, একজন Customer নতুন Product তৈরি করার জন্য API-তে data পাঠিয়েছে।
+data = {    "name": "Mechanical Keyboard",    "slug": "mechanical-keyboard",    "category": 1,    "brand": "Keychron",    "description": "Mechanical keyboard",    "sku": "KB-001",    "price": "3500.00",    "stock": 10,    "is_active": True,    "is_taxable": True}
+
+
+
+এখন Serializer দিয়ে validate করব:
+serializer = ProductSerializer(data=data)serializer.is_valid()print(serializer.errors)
+
+
+
+Valid data হলে:
+{}
+
+
+
+Invalid data হলে:
+{    'price': [        'Ensure this value is greater than or equal to 0.'    ]}
+
+
+
+এটি একটি সম্ভাব্য validation error-এর উদাহরণ।
+
+তবে গুরুত্বপূর্ণ বিষয় হলো: তোমার price-এ MinValueValidator(0) আছে। DRF ModelSerializer সাধারণত Model-এর এই validator-কে field validation-এ অন্তর্ভুক্ত করে।
+
+Production code-এ সাধারণত:
+serializer.is_valid(raise_exception=True)
+
+
+
+ব্যবহার করব।
+
+এর সুবিধা হলো validation fail করলে DRF ValidationError raise করবে এবং API-তে উপযুক্ত HTTP 400 response তৈরি করবে।
+Part 07 — Understanding validated_data
+এখন ধরে নাও:
+serializer = ProductSerializer(data=data)serializer.is_valid(raise_exception=True)
+
+
+
+Validation সফল হলে:
+print(serializer.validated_data)
+
+
+
+এটি কী?
+
+validated_data হলো incoming data-এর validated ও converted Python representation।
+
+উদাহরণ:
+{    'name': 'Mechanical Keyboard',    'slug': 'mechanical-keyboard',    'category': <Category: Electronics>,    'brand': 'Keychron',    'description': 'Mechanical keyboard',    'sku': 'KB-001',    'price': Decimal('3500.00'),    'stock': 10,    'is_active': True,    'is_taxable': True}
+
+
+
+লক্ষ্য করো:
+- category শুধু integer ID নয়, এটি সম্পর্কিত Category instance-এ resolve হয়েছে।
+- price string থেকে Decimal-এ convert হয়েছে।
+- Data validation সম্পন্ন হয়েছে।
+serializer.data vs validated_data
+বিষয়	serializer.data	validated_data
+Purpose	Serialized output	Validated input
+Used for	Response	Create/Update
+Data	Representation	Python-native values
+Validation required	Object serialization-এ নয়	Yes
+
+এই পার্থক্য Interview-এ খুব গুরুত্বপূর্ণ।
+Part 08 — Understanding serializer.save()
+এখন প্রশ্ন: Validated data কীভাবে Database-এ save হবে?
+serializer.is_valid(raise_exception=True)product = serializer.save()
+
+
+
+ModelSerializer-এর default create() method নতুন Product তৈরি করে।
+Product.objects.create(**validated_data)
+
+
+
+এটি ধারণাগতভাবে default create operation-এর মতো।
+
+Update করার সময়:
+product = Product.objects.get(id=1)serializer = ProductSerializer(    product,    data=data,    partial=True)serializer.is_valid(raise_exception=True)updated_product = serializer.save()
+
+
+
+এখানে partial=True ব্যবহারের কারণে সব writable fields পাঠানো বাধ্যতামূলক নয়।
+
+খুব গুরুত্বপূর্ণ: serializer.save() করার আগে অবশ্যই is_valid() সফল হতে হবে।
+Part 09 — ValidationError & Custom Validation
+তোমার Product Model-এ ইতোমধ্যে কিছু validation আছে।
+
+যেমন:
+price = models.DecimalField(    max_digits=10,    decimal_places=2,    validators=[        MinValueValidator(0)    ],)
+
+
+
+কিন্তু ধরো, তুমি চাইছ Product Name-এ শুধু whitespace থাকলে সেটি reject হবে।
+
+তাহলে Serializer-এ custom validation লিখতে পারো।
+
+products/serializers.py:
+from rest_framework import serializersfrom .models import Productclass ProductSerializer(serializers.ModelSerializer):    class Meta:        model = Product        fields = "__all__"    def validate_name(self, value):        if not value.strip():            raise serializers.ValidationError(                "Product name cannot be empty."            )        return value
+
+
+
+এখানে:
+- validate_name() হলো field-level validation।
+- value হলো incoming Product Name।
+- ValidationError invalid data reject করে।
+- return value valid data ফেরত দেয়।
+আরেকটি উদাহরণ:
+def validate_price(self, value):    if value <= 0:        raise serializers.ValidationError(            "Product price must be greater than zero."        )    return value
+
+
+
+তোমার বর্তমান Model-এ price zero গ্রহণযোগ্য। এই নতুন নিয়মটি ব্যবহার করলে business requirement পরিবর্তন হবে। তাই এখনই এটি যোগ করবে না। শুধু উদাহরণ হিসেবে বুঝবে।
+Part 10 — ShopSphere Practical Implementation
+এখন তোমার জন্য একটি গুরুত্বপূর্ণ security-related design decision।
+
+তোমার Product Model-এ রয়েছে:
+- stock
+- is_active
+- is_taxable
+- sku
+আমরা চাই না Customer API request পাঠিয়ে এগুলো ইচ্ছামতো পরিবর্তন করুক।
+
+তাই ভবিষ্যতে আলাদা Serializer ব্যবহার করতে পারি:
+Serializer	Purpose
+ProductListSerializer	Product list response
+ProductDetailSerializer	Product details
+ProductCreateSerializer	Staff-authorized product creation
+ProductUpdateSerializer	Staff-authorized product update
+
+তবে এখনই চারটি Serializer তৈরি করব না। প্রথমে একটি সাধারণ ProductSerializer বুঝে ও পরীক্ষা করে নেব।
+
+এছাড়া তোমার Product Model-এর stock inventory logic-এর মাধ্যমে নিয়ন্ত্রিত হবে। শুধু Serializer-এ read-only করে রাখলেই সম্পূর্ণ security নিশ্চিত হয় না; API permissions এবং business logic-ও লাগবে।
+
+
+Part 12 — Deserialization: Incoming Data Validation
+এবার আমরা দ্বিতীয় গুরুত্বপূর্ণ বিষয় শিখব।
+
+এতক্ষণ আমরা Database থেকে Product নিয়ে JSON-compatible data তৈরি করেছি।
+
+এবার একজন Customer বা Admin API-তে নতুন Product পাঠালে কী হবে, সেটি শিখব।
+Serialization
+
+Product Model → API Response
+
+Deserialization
+
+API Request → Validation → Python Data → Database
+
+2. Incoming Product Data
+ধরো, একজন Staff নতুন Product তৈরি করতে চায়।
+
+Client থেকে এই data এসেছে:
+data = {    "name": "Wireless Gaming Mouse",    "slug": "wireless-gaming-mouse",    "category": 1,    "brand": "Logitech",    "description": "Wireless gaming mouse",    "sku": "LG-WM-1001",    "price": "1850.00",    "stock": 15,    "is_active": True,    "is_taxable": True}
+
+
+
+এখন Django Shell-এ পরীক্ষা করো।
+from products.serializers import ProductSerializerserializer = ProductSerializer(data=data)print(serializer.is_valid())
+
+
+
+Expected output:
+True
+
+
+
+কেন True?
+
+কারণ তোমার পাঠানো data Serializer-এর validation rules অনুসারে valid।
+3. Understanding is_valid()
+serializer.is_valid()
+
+
+
+এটি incoming data validate করে।
+
+এর কাজ:
+1. Required fields পরীক্ষা করা।
+2. Field data types পরীক্ষা করা।
+3. Maximum length পরীক্ষা করা।
+4. Decimal validation পরীক্ষা করা।
+5. Unique fields-এর validation পরীক্ষা করা।
+6. Model-defined validators পরীক্ষা করা।
+Interview Definition:
+
+is_valid() validates the incoming data against the serializer's field-level and object-level validation rules.
+
+বাংলা: Client থেকে আসা data গ্রহণযোগ্য কি না, সেটি পরীক্ষা করে।
+4. Understanding serializer.errors
+এবার ভুল data পাঠাই।
+invalid_data = {    "name": "Wireless Mouse",    "slug": "wireless-mouse",    "category": 1,    "brand": "Logitech",    "description": "Gaming mouse",    "sku": "LG-WM-1002",    "price": "-500.00",    "stock": 10,    "is_active": True,    "is_taxable": True}serializer = ProductSerializer(data=invalid_data)print(serializer.is_valid())print(serializer.errors)
+
+
+
+Expected output-এর ধরন:
+False{    'price': [        'Ensure this value is greater than or equal to 0.'    ]}
+
+
+
+এখানে তোমার Product Model-এর MinValueValidator(0) কাজ করছে।
+
+মনে রাখবে: serializer.errors হলো validation failure-এর বিস্তারিত তথ্য।
+Part 13 — Understanding validated_data
+এখন validation সফল হলে Serializer-এর ভেতরে কী data তৈরি হয়, সেটি দেখি।
+serializer = ProductSerializer(data=data)serializer.is_valid(raise_exception=True)print(serializer.validated_data)
+
+
+
+সম্ভাব্য output:
+{    'name': 'Wireless Gaming Mouse',    'slug': 'wireless-gaming-mouse',    'category': <Category: Electronics>,    'brand': 'Logitech',    'description': 'Wireless gaming mouse',    'sku': 'LG-WM-1001',    'price': Decimal('1850.00'),    'stock': 15,    'is_active': True,    'is_taxable': True}
+
+
+
+লক্ষ্য করো, এখানে তিনটি গুরুত্বপূর্ণ পরিবর্তন হয়েছে।
+Incoming Data	Validated Data
+"category": 1	Category Model Instance
+"price": "1850.00"	Decimal('1850.00')
+"stock": 15	Integer 15
+
+অর্থাৎ Serializer শুধু validation করে না, প্রয়োজন অনুযায়ী data type conversion-ও করে।
+
+Interview Definition:
+
+validated_data contains the converted and validated Python data after successful serializer validation.
+5. serializer.data vs validated_data
+এই দুটি কখন ব্যবহার করবে?
+Situation	Property
+Existing Product API response	serializer.data
+Incoming data validation-এর পর	serializer.validated_data
+Client-কে response পাঠানো	serializer.data
+Validated input নিয়ে business logic	serializer.validated_data
+
+সহজে মনে রাখো:
+- serializer.data = কী দেখাব?
+- serializer.validated_data = কী গ্রহণ করেছি?
+Part 14 — Understanding ValidationError
+এবার Custom Validation শিখি।
+
+ধরো, ShopSphere-এ Product Name-এর শুরুতে বা শেষে whitespace গ্রহণ করতে চাও না।
+
+products/serializers.py-তে নিচের method যোগ করো:
+def validate_name(self, value):    if not value.strip():        raise serializers.ValidationError(            "Product name cannot be empty."        )    return value
+
+
+
+এটি Field-level Validation।
+
+এখানে:
+- validate_name() → নির্দিষ্ট name field validate করে।
+- value → incoming name।
+- strip() → whitespace বাদ দিয়ে পরীক্ষা করে।
+- ValidationError → Invalid data reject করে।
+DRF-এর একটি নিয়ম মনে রাখবে:
+def validate_<field_name>(self, value):    return value
+
+
+
+উদাহরণ:
+def validate_sku(self, value):    if not value.startswith("KM-"):        raise serializers.ValidationError(            "SKU must start with KM-."        )    return value
+
+
+
+এটি কেবল শেখার উদাহরণ। ShopSphere-এর সব Product-এর SKU-তে KM- বাধ্যতামূলক করার প্রয়োজন নেই।
+Part 15 — Understanding serializer.save()
+এবার আসল Database Operation।
+
+আমরা valid data দিয়ে Product তৈরি করব।
+serializer = ProductSerializer(data=data)serializer.is_valid(raise_exception=True)product = serializer.save()print(product.id)print(product.name)print(product.price)
+
+
+
+এখানে কী হলো?
+1. Serializer তৈরি হলো।
+2. Incoming data validate হলো।
+3. save() call হলো।
+4. ModelSerializer-এর default create() method নতুন Product তৈরি করল।
+5. Database-এ Product save হলো।
+ধারণাগতভাবে default create implementation:
+def create(self, validated_data):    return Product.objects.create(**validated_data)
+
+
+
+তোমাকে সাধারণত ModelSerializer-এর ক্ষেত্রে এই method নিজে লিখতে হবে না।
+
+Important
+ serializer.save() করার আগে অবশ্যই is_valid() সফল হতে হবে।
+
+আর একটি সতর্কতা: Create operation-এ serializer.data আগে access করবে না। আগে validation, তারপর save, তারপর response data।
+Part 16 — Practical Task: Create a Real Product
+এখন তোমার Shell-এ নিচের কাজগুলো করো।
+
+প্রথমে Category ID 1 সত্যিই আছে কি না পরীক্ষা করো:
+from categories.models import CategoryCategory.objects.filter(pk=1).exists()
+
+
+
+Output True হলে পরবর্তী ধাপে যাও।
+
+Step 1 — Create Data
+data = {    "name": "Wireless Gaming Mouse",    "slug": "wireless-gaming-mouse",    "category": 1,    "brand": "Logitech",    "description": "Wireless gaming mouse",    "sku": "LG-WM-1001",    "price": "1850.00",    "stock": 15,    "is_active": True,    "is_taxable": True}
+
+
+
+Step 2 — Validate
+serializer = ProductSerializer(data=data)print(serializer.is_valid())print(serializer.errors)
+
+
+
+Step 3 — Inspect Validated Data
+print(serializer.validated_data)
+
+
+
+Step 4 — Save
+
+Validation সফল এবং SKU ও Slug আগে থেকে ব্যবহার করা হয়নি নিশ্চিত হলে:
+product = serializer.save()print(product.id)print(product.name)
+
+
+
+Step 5 — Serialize Saved Product
+print(serializer.data)
+
+
+
+এবার Database-এ নতুন Product তৈরি হয়েছে কি না:
+Product.objects.filter(    sku="LG-WM-1001").exists()
+
+
+
+Expected:
+True
+
+
+Day 02 — শেষ অংশ: Product Update, PUT vs PATCH, update() এবং validate()
+আজকের অংশে আমরা শিখব কীভাবে ShopSphere-এর একটি existing Product update করতে হয়, PUT ও PATCH-এর পার্থক্য কী এবং Serializer-এর update() ও validate() method কীভাবে কাজ করে।
+
+আজকের মূল লক্ষ্য:
+
+Existing Product → Incoming Data → Validation → Update → Database Save
+
+Part 01 — Product Update কী?
+ধরো, ShopSphere-এ একটি Product আছে:
+{    "id": 12,    "name": "RGB Mechanical Gaming Keyboard",    "price": "3500.00",    "stock": 22,    "brand": "KeyMaster"}
+
+
+
+এখন তুমি Product-এর দাম পরিবর্তন করে 3800.00 করতে চাও।
+
+এক্ষেত্রে নতুন Product তৈরি করবে না। বরং existing Product-টি update করবে।
+
+Django REST Framework-এ সাধারণত:
+- PUT — সম্পূর্ণ resource update করার জন্য।
+- PATCH — resource-এর নির্দিষ্ট কিছু field update করার জন্য।
+Part 02 — PUT vs PATCH
+PUT
+Full Update
+
+PUT-এ সাধারণত সব required writable fields পাঠাতে হয়। কোনো required field বাদ দিলে validation error হতে পারে।
+
+
+PATCH
+Partial Update
+
+PATCH-এ শুধু যেসব field পরিবর্তন করতে চাও, সেগুলো পাঠালেই হয়। বাকি field আগের মতো থাকে।
+
+
+ধরো Product-এর বর্তমান তথ্য:
+{    "name": "Gaming Mouse",    "slug": "gaming-mouse",    "sku": "GM-1001",    "price": "1500.00",    "stock": 20}
+
+
+
+PUT Example:
+data = {    "name": "Wireless Gaming Mouse",    "slug": "wireless-gaming-mouse",    "category": 1,    "brand": "Logitech",    "description": "Wireless gaming mouse",    "sku": "GM-1001",    "price": "1800.00",    "stock": 20,    "is_active": True,    "is_taxable": True}
+
+
+
+এখানে সম্পূর্ণ writable representation পাঠানো হয়েছে।
+
+PATCH Example:
+data = {    "price": "1800.00"}
+
+
+
+এখানে শুধু price পরিবর্তন হবে। অন্য field-গুলো আগের মতো থাকবে।
+
+মনে রাখবে: PUT মানেই প্রতিটি model field পাঠাতে হবে এমন নয়। Read-only, optional বা default-যুক্ত field-এর নিয়ম আলাদা। এখানে ধারণাটি হলো—PUT-এ required writable fields পূরণ করতে হয়।
+Part 03 — Serializer দিয়ে Update
+আমাদের existing ProductSerializer দিয়েই update করা যাবে।
+
+প্রথমে Django shell চালাও:
+python manage.py shell
+
+
+তারপর:
+from products.models import Productfrom products.serializers import ProductSerializerproduct = Product.objects.get(pk=12)
+
+
+
+এখন Product-এর বর্তমান তথ্য দেখো:
+print(product.name)print(product.price)print(product.stock)
+
+
+
+3.1 PATCH — একটি field update
+data = {    "price": "3800.00"}serializer = ProductSerializer(    instance=product,    data=data,    partial=True)print(serializer.is_valid())print(serializer.errors)
+
+
+
+partial=True দেওয়ার কারণে বাকি required fields পাঠাতে হচ্ছে না।
+
+Validation সফল হলে:
+updated_product = serializer.save()print(updated_product.price)
+
+
+
+Expected result:
+3800.00
+
+
+3.2 PATCH — একাধিক field update
+data = {    "price": "3900.00",    "stock": 30,    "brand": "KeyMaster Pro"}serializer = ProductSerializer(    product,    data=data,    partial=True)if serializer.is_valid():    updated_product = serializer.save()    print(updated_product.name)    print(updated_product.price)    print(updated_product.stock)else:    print(serializer.errors)
+
+
+
+এখানে শুধু তিনটি field update হবে।
+3.3 PUT — সম্পূর্ণ update
+PUT-এর ক্ষেত্রে:
+serializer = ProductSerializer(    instance=product,    data=data)
+
+
+
+এখানে partial=True নেই। তাই default হলো partial=False।
+
+data-তে required writable fields না থাকলে is_valid() ব্যর্থ হতে পারে।
+
+Part 04 — update() Method কী?
+এখন Serializer-এর ভেতরে কী ঘটে, সেটা বুঝি।
+
+যখন তুমি লেখো:
+serializer.save()
+
+
+
+DRF দেখে:
+- নতুন instance দেওয়া হয়নি → create() চালাবে।
+- Existing instance দেওয়া হয়েছে → update() চালাবে।
+অর্থাৎ:
+serializer.save()
+New Product?
+
+create(validated_data)
+
+Existing Product?
+
+update(instance, validated_data)
+
+
+ModelSerializer নিজে থেকেই সাধারণ create() এবং update() implementation দেয়।
+
+তবুও শেখার জন্য আমরা একটি custom update() বুঝব।
+4.1 Custom update implementation
+products/serializers.py-এ ProductSerializer class-এর ভেতরে:
+def update(self, instance, validated_data):    instance.name = validated_data.get(        "name",        instance.name    )    instance.price = validated_data.get(        "price",        instance.price    )    instance.stock = validated_data.get(        "stock",        instance.stock    )    instance.brand = validated_data.get(        "brand",        instance.brand    )    instance.save()    return instance
+
+
+
+কী হচ্ছে এখানে?
+
+ধরো PATCH request-এ শুধু এসেছে:
+{    "price": "4200.00"}
+
+
+
+তখন:
+validated_data.get("price", instance.price)
+
+
+
+নতুন price থাকায় সেটি ব্যবহার করবে।
+
+অন্যদিকে:
+validated_data.get("stock", instance.stock)
+
+
+
+নতুন stock না থাকায় আগের stock-ই ব্যবহার করবে।
+
+instance.save() database-এ পরিবর্তন সংরক্ষণ করে।
+
+গুরুত্বপূর্ণ: এটি শুধু শেখার demonstration। তোমার সম্পূর্ণ Product model-এর সব writable field, file handling এবং business rules বিবেচনা করে production implementation তৈরি করতে হবে। এই custom method বসালে ModelSerializer-এর default update method আর ব্যবহার হবে না। তাই এখনই এটি project-এ যোগ করার প্রয়োজন নেই।
+Part 05 — validate() Method কী?
+validate() হলো Serializer-এর Object-level Validation method। এটি একাধিক field-এর value একসঙ্গে পরীক্ষা করতে ব্যবহৃত হয়।
+
+আমরা আগে শিখেছি:
+def validate_name(self, value):    if not value.strip():        raise serializers.ValidationError(            "Product name cannot be empty."        )    return value
+
+
+
+এটি শুধু name field পরীক্ষা করে। কিন্তু validate() একাধিক field-এর মধ্যে সম্পর্ক পরীক্ষা করতে পারে।
+5.1 Field-level vs Object-level Validation
+বিষয়	Field-level	Object-level
+Method	validate_name()	validate()
+কাজ	একটি field পরীক্ষা	একাধিক field পরীক্ষা
+Input	value	attrs
+Return	Validated value	Validated dictionary
+
+5.2 বাস্তব উদাহরণ: Active Product-এর Stock
+ধরো, ShopSphere-এর একটি Business Rule হলো:
+
+কোনো Product-এর is_active=True হলে তার stock অন্তত 1 হতে হবে।
+
+এটি একটি উদাহরণ Business Rule—তোমার ShopSphere-এ out-of-stock product active রাখার অনুমতি থাকলে এই নিয়ম ব্যবহার করবে না।
+
+products/serializers.py-এ ProductSerializer class-এর ভেতরে যোগ করো:
+def validate(self, attrs):    stock = attrs.get(        "stock",        getattr(self.instance, "stock", 0)    )    is_active = attrs.get(        "is_active",        getattr(self.instance, "is_active", False)    )    if is_active and stock < 1:        raise serializers.ValidationError({            "stock": "An active product must have at least 1 item in stock."        })    return attrs
+
+
+
+কোডটি বুঝে নাও:
+1. attrs হলো field-level validation-এর পর পাওয়া validated data।
+2. attrs.get("stock", ...) নতুন stock দেওয়া থাকলে সেটি নেয়।
+3. PATCH-এ stock না থাকলে self.instance.stock থেকে আগের stock নেয়।
+4. একইভাবে is_active-এর নতুন বা আগের value নেয়।
+5. Business Rule ভঙ্গ হলে ValidationError দেয়।
+6. সব ঠিক থাকলে return attrs করে।
+PATCH-এ self.instance কেন গুরুত্বপূর্ণ?
+
+ধরো, existing Product-এর stock 10 এবং is_active=True।
+
+তুমি শুধু পাঠালে:
+data = {    "name": "Updated Gaming Keyboard"}
+
+
+
+এক্ষেত্রে attrs-এ stock থাকবে না। তাই শুধু attrs.get("stock") ব্যবহার করলে পুরোনো stock পাওয়া যাবে না। self.instance.stock ব্যবহার করে existing value নিতে হবে।
+
+মনে রাখবে: Object-level validation-এ return attrs করতে হয়। শুধু validation error না থাকলেই হবে না—validated dictionary ফিরিয়ে দিতে হবে।
+
+Part 06 — ValidationError কী?
+ValidationError ব্যবহার করা হয় যখন incoming data কোনো validation rule পূরণ করতে পারে না।
+
+উদাহরণ:
+raise serializers.ValidationError(    "Invalid product data.")
+
+
+
+Field-specific error:
+raise serializers.ValidationError({    "price": "Price must be valid."})
+
+
+
+DRF API request-এর সময় এই error সাধারণত HTTP 400 Bad Request হিসেবে response দেয়।
+
+উদাহরণ response:
+{
+    "stock": [
+        "An active product must have at least 1 item in stock."
+    ]
+}
+
+
+
+Part 07 — Serializer-এর সম্পূর্ণ Update Flow
+এখন পুরো প্রক্রিয়াটি একসঙ্গে দেখো:
+1. Existing Product
+
+Product.objects.get(pk=12)
+
+
+2. Incoming Data
+
+PUT অথবা PATCH data
+
+
+3. Serializer Validation
+
+is_valid() → Field-level validation → Object-level validate()
+
+
+4. Save
+
+serializer.save() → update(instance, validated_data)
+
+
+5. Database Updated
+
+Updated Product instance
+
+
+Part 08 — Hands-on Practical: ShopSphere Product Update
+এবার নিজের ShopSphere project-এ পরীক্ষা করো।
+Step 1: Django shell চালাও
+python manage.py shell
+
+
+Step 2: Existing Product select করো
+from products.models import Productfrom products.serializers import ProductSerializerfrom django.db import transactionproduct = Product.objects.first()print(product.id)print(product.name)print(product.price)
+
+
+
+Step 3: PATCH validation ও update পরীক্ষা করো
+এই পরীক্ষায় transaction rollback করব, যাতে database-এ তোমার আসল Product-এর পরিবর্তন স্থায়ী না হয়।
+with transaction.atomic():    data = {        "price": "3800.00"    }    serializer = ProductSerializer(        instance=product,        data=data,        partial=True    )    if serializer.is_valid():        updated_product = serializer.save()        print("Updated:", updated_product.name)        print("New Price:", updated_product.price)    else:        print(serializer.errors)    transaction.set_rollback(True)
+
+
+
+তারপর database থেকে আবার যাচাই করো:
+product.refresh_from_db()print("Database Price:", product.price)
+
+
+
+আগের price ফিরে পাওয়ার কথা, কারণ transaction rollback হয়েছে।
+Step 4: PUT ও PATCH-এর পার্থক্য নিজে পরীক্ষা করো
+একই existing Product ব্যবহার করে:
+# PATCHserializer = ProductSerializer(    product,    data={"price": "4000.00"},    partial=True)print(serializer.is_valid())print(serializer.errors)
+
+
+
+তারপর:
+# PUTserializer = ProductSerializer(    product,    data={"price": "4000.00"})print(serializer.is_valid())print(serializer.errors)
+
+
+
+PUT-এ required writable fields অনুপস্থিত থাকলে validation error দেখতে পাবে।
+
+এই shell exercise Serializer-এর update behavior পরীক্ষা করে। এখনো তোমার ShopSphere-এ PUT/PATCH HTTP API endpoint তৈরি হয়েছে—এমন নয়। সেটি Product CRUD lesson-এ করব।
+
+Part 09 — Interview Preparation
+Q1. What is the difference between PUT and PATCH?
+
+Answer: PUT is generally used for a full resource update, whereas PATCH is used for a partial resource update. PUT requires the required writable fields, while PATCH allows clients to send only the fields they want to change.
+
+Q2. What is the purpose of partial=True?
+
+Answer: The partial=True argument allows a serializer to validate incomplete data during a partial update. It is commonly used with PATCH requests.
+
+Q3. What does the update() method do?
+
+Answer: The update() method updates an existing model instance using validated data and saves the changes to the database.
+
+Q4. What is object-level validation?
+
+Answer: Object-level validation checks relationships or business rules involving multiple fields. In Django REST Framework, we implement it using the validate() method.
+
+Q5. What is the difference between validate_name() and validate()?
+
+Answer: validate_name() validates a specific field, while validate() validates the complete set of submitted attributes.
+
+
+
+########################################################################################################################
+
+

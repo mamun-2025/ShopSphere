@@ -33,3 +33,14 @@ class ProductSerializer(serializers.ModelSerializer):
       ]
 
 
+   def validate_name(self, value):
+      if not value.strip():
+         raise serializers.ValidationError(
+            "Product name cannot be empty"
+         )
+
+      return value
+
+   
+
+

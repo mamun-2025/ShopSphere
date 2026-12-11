@@ -6,7 +6,8 @@ from .views import (
    ProductDetailView,
    ProductCreateView,
    ProductUpdateView,
-   ProductDeleteView
+   ProductDeleteView,
+
 )
 
 app_name = "products"
