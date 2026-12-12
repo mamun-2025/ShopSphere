@@ -42,7 +42,7 @@ INSTALLED_APPS = [
 
     # Thirt-Party apps
     "rest_framework",
-    "django-filters",
+    "django_filters",
 
     # Local App
     'accounts',

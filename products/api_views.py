@@ -1,10 +1,15 @@
 
 
-from rest_framework import generics
+from rest_framework import generics, filters
+from django_filters.rest_framework import DjangoFilterBackend
+
 from rest_framework.permissions import BasePermission, SAFE_METHODS
 
 from .models import Product
 from .serializers import ProductSerializer
+from .filters import ProductFilter
+from .pagination import ProductPagination 
+
 
 
 class IsAdminUserOrReadOnly(BasePermission):
@@ -27,6 +32,33 @@ class ProductListCreateAPIView(generics.ListCreateAPIView):
    serializer_class = ProductSerializer
    permission_classes = [IsAdminUserOrReadOnly]
 
+   filter_backends = [
+      DjangoFilterBackend,
+      filters.SearchFilter,
+      filters.OrderingFilter,
+   ]
+
+   filterset_class = ProductFilter
+
+   search_fields = [
+      "name",
+      "brand",
+      "description",
+      "sku",
+   ]
+
+   ordering_fields = [
+      "name",
+      "price",
+      "stock",
+      "created_at",
+      "updated_at",
+   ]
+
+   ordering = ["-created_at"]
+
+   pagination_class = ProductPagination
+   
    def get_queryset(self):
       queryset = Product.objects.select_related("category")
 
