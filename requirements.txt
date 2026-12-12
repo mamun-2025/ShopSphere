@@ -5,6 +5,7 @@ cffi==2.1.1
 charset-normalizer==3.5.2
 cssselect2==0.10.1
 Django==6.0.7
+django-filter==26.2
 djangorestframework==3.18.3
 fonttools==4.68.0
 idna==3.20

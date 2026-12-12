@@ -1148,4 +1148,508 @@ Delete	DeleteView	DELETE
 
 একই Database ব্যবহার করায় Website থেকে তৈরি Product API-তেও দেখা যাবে, আবার API থেকে তৈরি Product Website-এও দেখা যাবে—যদি সেটি Website-এর queryset-এর filtering conditions পূরণ করে।
 
+##############################################################################################################################
+
+Day 03 — Product CRUD API: সম্পূর্ণ সমাপ্তি
+তোমার ShopSphere-এর Day 03-এর লক্ষ্য হলো DRF দিয়ে Product-এর Create, Read, Update এবং Delete operation বাস্তবায়ন করা। আমরা পুরো CRUD-এর implementation ও verification একসঙ্গে সাজিয়ে নিচ্ছি।
+CRUD Implementation Guide Complete
+একটি বিষয় পরিষ্কার: তোমার পক্ষ থেকে POST, PUT, PATCH ও DELETE-এর বাস্তব output এখনো পাওয়া যায়নি। তাই নিচের ধাপগুলো সম্পন্ন হলে CRUD-কে বাস্তবে tested বলা যাবে।
+1. Final API Architecture
+তোমার existing Django Website CRUD অপরিবর্তিত থাকবে।
+products/
+│
+├── models.py
+├── forms.py
+├── views.py              # Website CRUD
+├── urls.py               # Website URLs
+│
+├── serializers.py        # DRF Serializer
+├── api_views.py          # DRF API Views
+└── api_urls.py            # DRF API URLs
+
+
+2. Final CRUD Endpoint Reference
+Operation	HTTP Method	Endpoint	Expected
+Create	POST	/api/products/	201
+Read All	GET	/api/products/	200
+Read One	GET	/api/products/12/	200
+Full Update	PUT	/api/products/12/	200
+Partial Update	PATCH	/api/products/12/	200
+Delete	DELETE	/api/products/12/	204
+
+3. Final API Views
+products/api_views.py-এর জন্য এই version ব্যবহার করতে পারো। এটি public read এবং staff-only write access রাখে।
+from rest_framework import genericsfrom rest_framework.permissions import BasePermission, SAFE_METHODSfrom .models import Productfrom .serializers import ProductSerializerclass IsAdminUserOrReadOnly(BasePermission):    def has_permission(self, request, view):        if request.method in SAFE_METHODS:            return True        return bool(            request.user            and request.user.is_authenticated            and request.user.is_staff        )class ProductListCreateAPIView(generics.ListCreateAPIView):    serializer_class = ProductSerializer    permission_classes = [IsAdminUserOrReadOnly]    def get_queryset(self):        queryset = Product.objects.select_related("category")        if self.request.user.is_authenticated and self.request.user.is_staff:            return queryset        return queryset.filter(            is_active=True,            category__is_active=True,
+
+
+
+4. CRUD Operation-এর Internal Flow
+CREATE — POST
+Client → API View → Serializer is_valid() → create() → Database
+
+
+READ — GET
+Client → API View → QuerySet → Serializer → JSON Response
+
+
+UPDATE — PUT / PATCH
+Client → API View → Existing Instance → Serializer Validation → update() → Database
+
+
+DELETE — DELETE
+Client → API View → Find Product → delete() → Database
+
+
+5. Complete CRUD Verification
+প্রথমে একটি test Product তৈরি করো:
+{
+    "name": "ShopSphere CRUD Test Product",
+    "slug": "shopsphere-crud-test-product",
+    "category": 1,
+    "brand": "TestBrand",
+    "description": "Product created for CRUD testing.",
+    "sku": "SS-CRUD-TEST-001",
+    "price": "1000.00",
+    "stock": 10,
+    "is_active": true,
+    "is_taxable": true
+}
+
+
+তারপর নিচের verification sequence অনুসরণ করো।
+Step	পরীক্ষা	প্রত্যাশিত ফলাফল
+1	POST	Product তৈরি
+2	GET List	Product list-এ দেখা
+3	GET Detail	নির্দিষ্ট Product দেখা
+4	PATCH	Price / stock পরিবর্তন
+5	PUT	সম্পূর্ণ Product update
+6	GET Detail	Updated data দেখা
+7	DELETE	Test Product delete
+8	GET Detail	404 Not Found
+
+Database verification:
+from products.models import ProductProduct.objects.filter(    sku="SS-CRUD-TEST-001").exists()
+
+
+
+- POST-এর পর: True
+- DELETE-এর পর: False
+6. Important Production Engineering Improvements
+CRUD কাজ করলেও Production-oriented backend হিসেবে আরও কয়েকটি বিষয় গুরুত্বপূর্ণ:
+1. Serializer security: Customer যেন stock, is_active, is_taxable বা administrative fields পরিবর্তন করতে না পারে।
+2. File upload: Image ও PDF upload-এর ক্ষেত্রে multipart parser, file validation এবং file lifecycle পরীক্ষা করতে হবে।
+3. Pagination: Product list বড় হলে pagination ব্যবহার করতে হবে।
+4. Filtering & Search: Category, price, active status এবং product name দিয়ে filter করতে হবে।
+5. Delete strategy: Product-এর সঙ্গে order history বা invoice সম্পর্ক থাকলে permanent delete-এর বদলে archival/soft delete বিবেচনা করতে হবে।
+6. Automated tests: API-এর success, validation, authentication এবং permission cases পরীক্ষা করতে হবে।
+এগুলো পরবর্তী lessons-এ ধাপে ধাপে বাস্তবায়ন করব।
+
+###################################################################################################################
+
+
+Day 04 — API Testing, Postman, Authentication & Permissions
+ShopSphere Backend Development
+ Django REST Framework
+
+
+আজ আমরা ShopSphere-এর API-গুলো কীভাবে professionalভাবে test করতে হয়, Postman দিয়ে HTTP request পাঠাতে হয়, Authentication এবং Permission কীভাবে কাজ করে—সেগুলো শিখব।
+
+Day 03-এ আমরা Product CRUD API তৈরি করেছি। এখন শুধু API response দেখা যথেষ্ট নয়। আমাদের নিশ্চিত করতে হবে:
+- API সঠিক data গ্রহণ করছে কি না।
+- ভুল data পাঠালে validation error দিচ্ছে কি না।
+- Anonymous visitor কী করতে পারবে।
+- Customer কী করতে পারবে।
+- Staff user কী করতে পারবে।
+- Unauthorized user Product পরিবর্তন বা delete করতে পারছে কি না।
+- Automated test দিয়ে এই আচরণগুলো বারবার যাচাই করা যাচ্ছে কি না।
+আজকের Learning Roadmap
+Part	Topic	Practical outcome
+01	API Testing Fundamentals	Test-এর ধারণা
+02	Postman Basics	GET, POST, PUT, PATCH, DELETE
+03	Authentication	User identity যাচাই
+04	Permissions	কে কী করতে পারবে
+05	DRF APIClient	Automated API testing
+06	Test Cases	Success ও failure testing
+07	Interview Preparation	Technical explanations
+
+
+Part 01 — API Testing কী?
+Definition: API Testing is the process of verifying that an API behaves correctly, securely, and reliably according to its requirements.
+
+বাংলায়: API সঠিকভাবে কাজ করছে কি না, ভুল input কীভাবে handle করছে, permission ঠিক আছে কি না এবং প্রত্যাশিত response দিচ্ছে কি না—এসব যাচাই করাই API Testing।
+
+ধরো, ShopSphere-এ এই endpoint আছে:
+GET /api/products/
+
+
+আমাদের পরীক্ষা করতে হবে:
+1. Endpoint কি Product list ফেরত দিচ্ছে?
+2. Response status কি 200 OK?
+3. Response কি JSON?
+4. Inactive Product কি public response-এ লুকানো থাকছে?
+5. Database-এ কোনো পরিবর্তন হচ্ছে কি না?
+API Testing-এর গুরুত্বপূর্ণ ধরন
+Type	কী পরীক্ষা করে
+Functional Testing	API সঠিক কাজ করছে কি না
+Validation Testing	ভুল input reject করছে কি না
+Authentication Testing	User authenticated কি না
+Authorization Testing	User-এর permission আছে কি না
+Integration Testing	বিভিন্ন component একসঙ্গে কাজ করছে কি না
+Regression Testing	নতুন পরিবর্তনে পুরোনো functionality ভাঙছে কি না
+
+Part 02 — Postman কী?
+
+
+
+
+
+
+
+
+
+
+Postman
+
+Postman হলো API request পাঠানো, response দেখা, test লেখা এবং API workflow সংরক্ষণ করার একটি platform।
+
+Postman official website
+
+
+Postman দিয়ে আমরা browser-এর বাইরে থেকেও API test করতে পারি।
+2.1 Postman-এ প্রথম GET Request
+Django server চালাও:
+python manage.py runserver
+
+
+Postman খুলে:
+1. New HTTP Request তৈরি করো।
+2. Method নির্বাচন করো: GET
+3. URL দাও:
+http://127.0.0.1:8000/api/products/
+
+
+4. Send চাপো।
+
+Expected response:
+200 OK
+
+
+Response body-তে Product list দেখতে পাবে।
+2.2 POST Request
+Method নির্বাচন করো: POST
+
+URL:
+http://127.0.0.1:8000/api/products/
+
+
+তারপর Body → raw → JSON নির্বাচন করো।
+
+উদাহরণ:
+{
+    "name": "Postman Test Keyboard",
+    "slug": "postman-test-keyboard",
+    "category": 1,
+    "brand": "TestBrand",
+    "description": "A keyboard created through Postman.",
+    "sku": "SS-POSTMAN-001",
+    "price": "2500.00",
+    "stock": 10,
+    "is_active": true,
+    "is_taxable": true
+}
+
+
+Expected: 201 Created
+
+তবে তোমার বর্তমান permission class অনুযায়ী POST-এর জন্য authenticated staff user প্রয়োজন। Authentication সেটআপ না হওয়া পর্যন্ত 401 বা 403 পাওয়া স্বাভাবিক।
+
+2.3 PUT, PATCH এবং DELETE Request
+একটি test Product তৈরি হওয়ার পর তার ID ব্যবহার করে পরীক্ষা করো।
+Method	URL	Body
+GET	/api/products/ID/	প্রয়োজন নেই
+PUT	/api/products/ID/	সম্পূর্ণ writable data
+PATCH	/api/products/ID/	শুধু পরিবর্তিত field
+DELETE	/api/products/ID/	প্রয়োজন নেই
+
+উদাহরণ PATCH body:
+{
+    "price": "2800.00",
+    "stock": 15
+}
+
+
+Expected response: 200 OK।
+
+DELETE সফল হলে 204 No Content।
+
+Part 03 — Authentication কী?
+Definition: Authentication is the process of verifying the identity of a user or client.
+
+বাংলায়: যে request পাঠাচ্ছে, সে আসলে কে—তা যাচাই করার প্রক্রিয়াই Authentication।
+
+উদাহরণ:
+
+ShopSphere-এ তিন ধরনের visitor কল্পনা করো:
+1. Anonymous visitor — Login করেনি।
+2. Customer — সাধারণ account দিয়ে login করেছে।
+3. Staff — Staff account দিয়ে login করেছে।
+API-কে জানতে হবে request-টি কোন user থেকে এসেছে।
+3.1 Authentication বনাম Authorization
+এই দুটি বিষয় গুলিয়ে ফেলবে না।
+Authentication	Authorization
+তুমি কে?	তুমি কী করতে পারবে?
+Identity verification	Permission checking
+Login / credentials	Roles / permissions
+User identify করে	Access control করে
+
+উদাহরণ:
+- Customer login করেছে → Authentication সফল।
+- Customer Product delete করতে চায় → Authorization ব্যর্থ।
+অর্থাৎ Login করলেই সব permission পাওয়া যায় না।
+Part 04 — DRF Authentication Classes
+Django REST Framework-এ কয়েকটি পরিচিত Authentication Class রয়েছে।
+4.1 SessionAuthentication
+Browser-based session login ব্যবহার করে।
+
+উদাহরণ:
+- Django Admin login।
+- Browsable API-তে login।
+- Existing Django session ব্যবহার করে API request।
+4.2 BasicAuthentication
+HTTP Basic Authentication ব্যবহার করে।
+
+এখানে username এবং password request-এর Authorization header-এ পাঠানো হয়।
+
+Postman-এ:
+1. Authorization tab খুলবে।
+2. Type নির্বাচন করবে: Basic Auth।
+3. Username ও Password দেবে।
+4. Send করবে।
+Security note
+Basic Authentication production-এ শুধু HTTPS-এর মাধ্যমে ব্যবহার করবে। HTTP-তে credentials নিরাপদ থাকে না। Localhost testing-এর জন্য এটি ব্যবহার করা যেতে পারে।
+4.3 TokenAuthentication
+User-কে একটি token দেওয়া হয়। পরবর্তী API request-এ সেই token পাঠানো হয়।
+
+উদাহরণ:
+Authorization: Token your_token_here
+
+
+এটি mobile app বা পৃথক frontend-এর সঙ্গে API ব্যবহার করার একটি প্রচলিত পদ্ধতি।
+Authentication comparison
+Method	Credential
+Session	Session cookie
+Basic	Username + Password
+Token	API Token
+
+Part 05 — ShopSphere-এ Authentication Configure করা
+তোমার config/settings.py-তে REST_FRAMEWORK configuration আছে।
+
+সেখানে authentication classes যোগ করতে পারো:
+REST_FRAMEWORK = {    "DEFAULT_AUTHENTICATION_CLASSES": [        "rest_framework.authentication.SessionAuthentication",        "rest_framework.authentication.BasicAuthentication",    ],    "DEFAULT_RENDERER_CLASSES": [        "rest_framework.renderers.JSONRenderer",        "rest_framework.renderers.BrowsableAPIRenderer",    ],    "DEFAULT_PARSER_CLASSES": [        "rest_framework.parsers.JSONParser",        "rest_framework.parsers.FormParser",        "rest_framework.parsers.MultiPartParser",    ],}
+
+
+
+এখানে আমরা Session এবং Basic Authentication ব্যবহার করছি।
+
+সতর্কতা: তোমার existing REST_FRAMEWORK dictionary-তে অন্য settings থাকলে সেগুলো মুছে ফেলবে না; শুধু DEFAULT_AUTHENTICATION_CLASSES যোগ করবে।
+
+এখন:
+python manage.py check
+
+
+তারপর server restart করো।
+Postman দিয়ে Basic Authentication
+
+
+
+
+
+
+
+
+community.five9.com
+
+
+Postman-এর Authorization tab:
+- Type: Basic Auth
+- Username: তোমার Staff account-এর username
+- Password: তোমার Staff account-এর password
+এরপর POST request পাঠাও।
+
+সঠিক Staff account হলে write permission পাওয়া উচিত।
+
+Part 06 — Permissions কী?
+Definition: Permissions determine whether an authenticated or unauthenticated user is allowed to perform a particular action.
+
+বাংলায়: কোনো User নির্দিষ্ট API operation করতে পারবে কি না, তা নির্ধারণ করে Permission।
+
+DRF-এর কিছু built-in permission:
+Permission	কাজ
+AllowAny	সবাই access করতে পারে
+IsAuthenticated	Login করা user
+IsAdminUser	Staff user
+IsAuthenticatedOrReadOnly	সবাই read, login করা user write
+DjangoModelPermissions	Django model permissions
+
+6.1 ShopSphere-এর Permission Policy
+আমরা এখন এই policy অনুসরণ করব:
+User	GET	POST	PUT/PATCH	DELETE
+Anonymous	Allow	Deny	Deny	Deny
+Customer	Allow	Deny	Deny	Deny
+Staff	Allow	Allow	Allow	Allow
+
+তোমার api_views.py-তে আগে তৈরি করা IsAdminUserOrReadOnly permission class এই policy-র জন্যই।
+class IsAdminUserOrReadOnly(BasePermission):    def has_permission(self, request, view):        if request.method in SAFE_METHODS:            return True        return bool(            request.user            and request.user.is_authenticated            and request.user.is_staff        )
+
+
+
+এখানে is_staff=True মানে Django staff status আছে। এটি is_superuser=True হওয়ার সমান নয়।
+6.2 গুরুত্বপূর্ণ: Authentication ও Permission একসঙ্গে কাজ করে
+Request-এর flow:
+Incoming API Request
+Authentication
+
+User কে? Credentials valid?
+
+
+Permission
+
+এই User কি এই operation করতে পারবে?
+
+
+Allowed → API View executes
+
+
+Permission denied হলে সাধারণত 403 Forbidden পাওয়া যায়। Authentication scheme-এর ওপর নির্ভর করে unauthenticated request-এ 401 Unauthorized অথবা 403 Forbidden—দুটির যেকোনোটি হতে পারে।
+
+Part 07 — Automated API Testing with APIClient
+Postman দিয়ে manual testing শেখার পাশাপাশি আমাদের automated tests তৈরি করতে হবে।
+
+কারণ professional backend-এ প্রতিবার manually সব API পরীক্ষা করা সম্ভব নয়।
+
+DRF-এর APITestCase এবং APIClient দিয়ে এই কাজ করা যায়।
+7.1 APIClient কী?
+Definition: APIClient is a testing utility provided by Django REST Framework for sending HTTP requests to API views during automated tests.
+
+বাংলায়: Python code-এর মাধ্যমে GET, POST, PUT, PATCH এবং DELETE request পাঠিয়ে API পরীক্ষা করার tool।
+7.2 Test file তৈরি করো
+যদি products/tests.py আগে থেকেই থাকে, সেটি সরাসরি delete করবে না। নতুন test package তৈরি করতে পারো:
+products/
+│
+├── tests/
+│   ├── __init__.py
+│   └── test_api.py
+
+
+File: products/tests/test_api.py
+
+প্রথমে public GET ও anonymous write permission পরীক্ষা করি:
+from rest_framework import statusfrom rest_framework.test import APITestCasefrom django.urls import reverseclass ProductAPITestCase(APITestCase):    def setUp(self):        self.list_url = reverse(            "products_api:product-list-create"        )    def test_anonymous_user_can_view_products(self):        response = self.client.get(self.list_url)        self.assertEqual(            response.status_code,            status.HTTP_200_OK        )    def test_anonymous_user_cannot_create_product(self):        data = {            "name": "Unauthorized Product",            "slug": "unauthorized-product",            "category": 1,            "sku": "UNAUTH-001",            "price": "1000.00",            "stock": 10,        }        response = self.client.post(            self.list_url,            data,            format="json"        )        self.assertIn(            response.status_code,            [                status.HTTP_401_UNAUTHORIZED,                status.HTTP_403_FORBIDDEN,            ]        )
+
+
+
+এই test দুটি কী পরীক্ষা করে?
+
+Test 1: Anonymous visitor Product দেখতে পারে।
+
+Test 2: Anonymous visitor Product তৈরি করতে পারে না।
+
+category=1 তোমার test database-এ না থাকলে request অন্য কারণে fail করবে। তাই test database-এ Category তৈরি করে নেওয়া ভালো।
+7.3 Test চালাও
+python manage.py test products.tests.test_api
+
+
+Expected:
+- test_anonymous_user_can_view_products — PASS
+- test_anonymous_user_cannot_create_product — PASS
+এগুলো test code-এর প্রত্যাশিত ফলাফল। তোমার project-এ চালানোর আগে model ও URL namespace-এর সঙ্গে মিলিয়ে নেবে। এখনো actual test run হয়েছে বলে ধরে নিচ্ছি না।
+7.4 Staff Permission Test
+এবার Staff user Product create করতে পারছে কি না পরীক্ষা করব।
+
+তোমার categories/models.py অনুযায়ী Category তৈরি করা যায়:
+from types import SimpleNamespace        self.list_url = reverse(            "products_api:product-list-create"        )        self.staff_user = SimpleNamespace(            is_authenticated=True,            is_staff=True,        )        self.customer_user = SimpleNamespace(            is_authenticated=True,            is_staff=False,        )        self.product_data = {            "name": "Automated Test Product",            "slug": "automated-test-product",            "category": self.category.pk,            "brand": "TestBrand",            "description": "Created during automated API testing.",            "sku": "AUTO-TEST-001",            "price": "1500.00",            "stock": 10,            "is_active": True,            "is_taxable": True,        }    def test_staff_can_create_product(self):        self.client.force_authenticate(            user=self.staff_user        )        response = self.client.post(            self.list_url,            self.product_data,            format="json"        )        self.assertEqual(            response.status_code,            status.HTTP_201_CREATED        )        self.assertTrue(            Product.objects.filter(                sku="AUTO-TEST-001"            ).exists()        )    def test_customer_cannot_create_product(self):        self.client.force_authenticate(            user=self.customer_user        )        response = self.client.post(            self.list_url,            self.product_data,            format="json"        )        self.assertEqual(            response.status_code,            status.HTTP_403_FORBIDDEN        )
+
+
+
+এখানে SimpleNamespace ব্যবহার করেছি যাতে Authentication system-এর বাইরে থেকে test-এর জন্য staff/customer identity simulate করা যায়। এটি বাস্তব User account তৈরি করে না এবং এটি শুধু এই custom permission-এর automated test-এর জন্য।
+7.5 Test চালাও
+python manage.py test products.tests.test_api
+
+
+এই দুই test-এর উদ্দেশ্য:
+- Staff → Product create করতে পারবে।
+- Customer → Product create করতে পারবে না।
+Category.objects.create(name=...) তোমার Category model-এর বর্তমান structure অনুযায়ী করা হয়েছে। যদি তোমার model-এ অন্য required field থাকে, test setup-এ সেটিও দিতে হবে।
+7.6 API Test-এর আরও কিছু গুরুত্বপূর্ণ Cases
+একটি professional test suite-এ নিচের বিষয়গুলোও থাকবে:
+Test case	Expected result
+Valid Product POST	201
+Duplicate SKU	400
+Invalid Category	400
+Missing required field	400
+Anonymous POST	401 / 403
+Customer POST	403
+Staff POST	201
+Non-existing Product GET	404
+Staff PATCH	200
+Staff DELETE	204
+
+এগুলোই আমাদের পরবর্তী automated testing-এর target।
+
+Part 08 — Postman Test Scripts
+Postman-এ শুধু response দেখা নয়, response-এর status code-ও automatically verify করা যায়।
+
+Postman-এর Scripts → Post-response section-এ লিখতে পারো:
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+
+Response JSON পরীক্ষা:
+pm.test("Response is JSON", function () {
+    pm.response.to.be.json;
+});
+
+
+Product name পরীক্ষা:
+pm.test("Product has a name", function () {
+    const data = pm.response.json();
+
+    pm.expect(data).to.have.property("name");
+});
+
+
+Product List endpoint-এর response pagination চালু থাকলে response structure সরাসরি array না হয়ে results property-এর মধ্যে থাকতে পারে। সেই অনুযায়ী test লিখবে।
+Part 09 — Day 04 Interview Preparation
+Q1. What is API testing?
+
+Answer: API testing is the process of verifying an API's functionality, reliability, validation, and security by sending requests and checking responses.
+
+Q2. What is the difference between authentication and authorization?
+
+Answer: Authentication verifies the identity of a user, whereas authorization determines what that user is allowed to access or perform.
+
+Q3. What is Postman?
+
+Answer: Postman is an API development and testing platform used to send HTTP requests, inspect responses, and automate API tests.
+
+Q4. What is APIClient in DRF?
+
+Answer: APIClient is a testing utility that allows developers to send HTTP requests to API endpoints during automated tests.
+
+Q5. What is the difference between SessionAuthentication and BasicAuthentication?
+
+Answer: SessionAuthentication uses Django session cookies, while BasicAuthentication uses a username and password in the HTTP Authorization header.
+
+Q6. What is the purpose of permission classes in DRF?
+
+Answer: Permission classes control whether a user is allowed to access an API endpoint or perform a particular operation.
+
+Q7. What is force_authenticate()?
+
+Answer: force_authenticate() is a testing utility that simulates an authenticated user without performing the normal authentication process.
+
+
+########################################################################################################################
+
 
