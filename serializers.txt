@@ -1299,15 +1299,6 @@ Regression Testing	নতুন পরিবর্তনে পুরোনো f
 
 Part 02 — Postman কী?
 
-
-
-
-
-
-
-
-
-
 Postman
 
 Postman হলো API request পাঠানো, response দেখা, test লেখা এবং API workflow সংরক্ষণ করার একটি platform।
@@ -1652,4 +1643,417 @@ Answer: force_authenticate() is a testing utility that simulates an authenticate
 
 ########################################################################################################################
 
+Day 05 — API Filtering, Searching, Ordering & Pagination
+ShopSphere · Product API
+ Django REST Framework
+
+
+আজ আমরা ShopSphere-এর existing Product API-তে এমন কিছু feature যুক্ত করব, যাতে একজন customer সহজে পণ্য খুঁজে পায় এবং প্রয়োজন অনুযায়ী product list সাজাতে পারে।
+
+আজকের লক্ষ্য:
+1. Category Filtering — নির্দিষ্ট category-এর পণ্য দেখা।
+2. Price Range Filtering — সর্বনিম্ন ও সর্বোচ্চ দামের মধ্যে পণ্য দেখা।
+3. Searching — Product name, brand, SKU ইত্যাদি দিয়ে খোঁজা।
+4. Ordering — দাম, নাম বা তারিখ অনুযায়ী সাজানো।
+5. Pagination — একসঙ্গে সব product না দেখিয়ে page অনুযায়ী দেখানো।
+আমরা আপনার existing products/views.py, products/urls.py এবং HTML website CRUD পরিবর্তন করব না। API-এর কাজ হবে products/api_views.py এবং products/api_urls.py-এ।
+
+Part 01 — Filtering, Searching, Ordering ও Pagination কী?
+1. Filtering
+Definition: Filtering is the process of retrieving records that match specific conditions.
+
+বাংলা: নির্দিষ্ট শর্ত অনুযায়ী database থেকে তথ্য বের করাকে Filtering বলে।
+
+ধরা যাক ShopSphere-এ বিভিন্ন category-এর পণ্য রয়েছে:
+Electronics
+Clothing
+Books
+Furniture
+
+
+Customer শুধু Electronics category-এর পণ্য দেখতে চায়।
+
+তাহলে request:
+GET /api/products/?category=1
+
+
+এখানে category=1 হলো filtering condition।
+2. Price Range Filtering
+Customer ৫০০ থেকে ৫০০০ টাকার মধ্যে পণ্য দেখতে চায়।
+GET /api/products/?min_price=500&max_price=5000
+
+
+অর্থাৎ:
+price >= 500
+AND
+price <= 5000
+
+
+3. Searching
+Definition: Searching allows users to find records by matching a search term against selected fields.
+
+উদাহরণ:
+GET /api/products/?search=keyboard
+
+
+আমরা Product-এর নিচের field-গুলোতে search করতে পারি:
+- name
+- brand
+- description
+- sku
+4. Ordering
+Definition: Ordering is arranging records according to a specified field and direction.
+
+উদাহরণ:
+GET /api/products/?ordering=price
+
+
+কম দাম থেকে বেশি দাম।
+GET /api/products/?ordering=-price
+
+
+বেশি দাম থেকে কম দাম।
+
+মনে রাখবেন:
+Query	অর্থ
+ordering=price	Low to High
+ordering=-price	High to Low
+ordering=name	A to Z
+ordering=-created_at	Newest first
+
+5. Pagination
+Definition: Pagination divides a large collection of records into smaller pages.
+
+ধরা যাক ShopSphere-এ ১০০০টি product রয়েছে। এক request-এ সবগুলো পাঠানোর পরিবর্তে প্রতি page-এ ১০টি করে পাঠানো হবে।
+GET /api/products/?page=1
+
+
+GET /api/products/?page=2
+
+
+এতে response ছোট হবে এবং API ব্যবহার করা সহজ হবে।
+
+Part 02 — DRF-এর প্রয়োজনীয় package
+Django REST Framework-এ filtering-এর জন্য আমরা ব্যবহার করব:
+
+django-filter
+
+এটি আলাদা package। আপনার virtual environment সক্রিয় করে terminal-এ চালান:
+pip install django-filter
+
+
+তারপর requirements.txt update করুন:
+pip freeze > requirements.txt
+
+
+কেন django-filter?
+
+এটি Django ORM-এর query parameters-কে database filtering-এর সঙ্গে যুক্ত করতে সাহায্য করে।
+
+উদাহরণ:
+Product.objects.filter(category_id=1)
+
+
+
+এই ORM query-টি API request-এর মাধ্যমে ব্যবহার করা যাবে।
+Part 03 — Django settings configuration
+আপনার config/settings.py-এর INSTALLED_APPS-এ django_filters যোগ করুন:
+INSTALLED_APPS = [    # Django apps    # Your existing apps    "rest_framework",    "django_filters",]
+
+
+
+আপনার REST_FRAMEWORK configuration-এর অন্য settings মুছবেন না। শুধু নিশ্চিত করুন DEFAULT_FILTER_BACKENDS যোগ হয়েছে:
+REST_FRAMEWORK = {    # আপনার existing settings অপরিবর্তিত রাখুন    "DEFAULT_FILTER_BACKENDS": [        "django_filters.rest_framework.DjangoFilterBackend",        "rest_framework.filters.SearchFilter",        "rest_framework.filters.OrderingFilter",    ],}
+
+
+
+গুরুত্বপূর্ণ: এখানে backend-গুলো global configuration-এ দেওয়া হয়েছে। তবে আমরা filtering, searching ও ordering শুধু Product List API-তে সক্রিয় করব। তাই api_views.py-তে view-level configuration-ও দেব।
+
+Part 04 — Product Filter তৈরি করা
+নতুন ফাইল তৈরি করুন:
+products/
+    filters.py
+
+
+products/filters.py:
+import django_filtersfrom .models import Productclass ProductFilter(django_filters.FilterSet):    category = django_filters.NumberFilter(        field_name="category_id",        lookup_expr="exact",    )    min_price = django_filters.NumberFilter(        field_name="price",        lookup_expr="gte",    )    max_price = django_filters.NumberFilter(        field_name="price",        lookup_expr="lte",    )    class Meta:        model = Product        fields = []
+
+
+
+কোড ব্যাখ্যা
+১. category
+category = django_filters.NumberFilter(    field_name="category_id",    lookup_expr="exact",)
+
+
+
+এটি URL-এর category parameter গ্রহণ করে এবং database-এর category_id field-এর সঙ্গে মিলিয়ে দেখে।
+/api/products/?category=1
+
+
+২. min_price
+min_price = django_filters.NumberFilter(    field_name="price",    lookup_expr="gte",)
+
+
+
+gte অর্থ Greater Than or Equal To (বড় অথবা সমান)।
+/api/products/?min_price=500
+
+
+SQL-এর ধারণাগত শর্ত:
+WHERE price >= 500
+
+
+৩. max_price
+max_price = django_filters.NumberFilter(    field_name="price",    lookup_expr="lte",)
+
+
+
+lte অর্থ Less Than or Equal To (ছোট অথবা সমান)।
+/api/products/?max_price=5000
+
+
+৪. দুটি filter একসঙ্গে
+/api/products/?min_price=500&max_price=5000
+
+
+এখানে দুটি শর্তই পূরণ করতে হবে। অর্থাৎ database-এ তাদের মধ্যে AND সম্পর্ক তৈরি হবে।
+
+Part 05 — Search ও Ordering যুক্ত করা
+এখন products/api_views.py খুলুন।
+
+আপনার existing permission class এবং get_queryset() logic অপরিবর্তিত রেখে imports ও ProductListCreateAPIView-কে নিচের মতো করুন।
+        if request.method in SAFE_METHODS:            return True        return bool(            request.user            and request.user.is_authenticated            and request.user.is_staff        )class ProductListCreateAPIView(generics.ListCreateAPIView):    serializer_class = ProductSerializer    permission_classes = [IsAdminUserOrReadOnly]    filter_backends = [        DjangoFilterBackend,        filters.SearchFilter,        filters.OrderingFilter,    ]    filterset_class = ProductFilter    search_fields = [        "name",        "brand",        "description",        "sku",    ]    ordering_fields = [        "name",        "price",        "stock",        "created_at",        "updated_at",    ]    ordering = ["-created_at"]    pagination_class = ProductPagination    def get_queryset(self):        queryset = Product.objects.select_related("category")        if self.request.user.is_authenticated and self.request.user.is_staff:            return queryset        return queryset.filter(            is_active=True,            category__is_active=True,        )class ProductDetailAPIView(generics.RetrieveUpdateDestroyAPIView):    serializer_class = ProductSerializer    permission_classes = [IsAdminUserOrReadOnly]    def get_queryset(self):        queryset = Product.objects.select_related("category")        if self.request.user.is_authenticated and self.request.user.is_staff:            return queryset        return queryset.filter(            is_active=True,            category__is_active=True,        )
+
+
+
+একটি বিষয় খেয়াল করুন: উপরের code-এ BasePermission ও SAFE_METHODS import-ও থাকতে হবে। আপনার আগের permission imports বাদ না দিয়ে নিচের imports ব্যবহার করুন:
+from rest_framework.permissions import BasePermission, SAFE_METHODS
+
+
+
+Search কীভাবে কাজ করছে?
+search_fields = [    "name",    "brand",    "description",    "sku",]
+
+
+
+এখন:
+GET /api/products/?search=samsung
+
+
+Product-এর এই চারটি field-এ samsung শব্দটি খোঁজা হবে।
+
+DRF-এর SearchFilter সাধারণত text fields-এ case-insensitive partial matching করে। অর্থাৎ সম্পূর্ণ নাম লিখতে হবে না।
+Ordering কীভাবে কাজ করছে?
+ordering_fields = [    "name",    "price",    "stock",    "created_at",    "updated_at",]
+
+
+
+শুধু এই অনুমোদিত field-গুলো দিয়েই customer ordering করতে পারবে।
+
+এটি একটি গুরুত্বপূর্ণ engineering practice: API-তে নির্বিচারে database-এর সব field ordering-এর জন্য উন্মুক্ত না করা।
+
+Part 06 — Pagination তৈরি করা
+নতুন ফাইল তৈরি করুন:
+products/pagination.py
+
+
+কোড:
+from rest_framework.pagination import PageNumberPaginationclass ProductPagination(PageNumberPagination):    page_size = 10    page_size_query_param = "page_size"    max_page_size = 50
+
+
+
+প্রতিটি setting-এর কাজ
+Setting	কাজ
+page_size = 10	Default-এ প্রতি page-এ ১০টি product
+page_size_query_param	Client নিজের page size চাইতে পারবে
+max_page_size = 50	সর্বোচ্চ ৫০টি product এক page-এ
+
+উদাহরণ:
+GET /api/products/?page=1
+
+
+প্রতি page-এ ১০টি product।
+GET /api/products/?page=1&page_size=20
+
+
+প্রতি page-এ ২০টি product।
+GET /api/products/?page=1&page_size=100
+
+
+এখানে ১০০ চাইলেও সর্বোচ্চ ৫০টি product-ই পাওয়া যাবে।
+
+Part 07 — Final API URL structure
+আপনার existing products/api_urls.py পরিবর্তন করার প্রয়োজন নেই।
+from django.urls import pathfrom .api_views import (    ProductListCreateAPIView,    ProductDetailAPIView,)app_name = "products_api"urlpatterns = [    path("", ProductListCreateAPIView.as_view(), name="product-list-create"),    path("<int:pk>/", ProductDetailAPIView.as_view(), name="product-detail"),]
+
+
+
+আপনার API endpoint আগের মতোই থাকবে:
+GET /api/products/
+GET /api/products/1/
+
+
+নতুন filtering/searching/pagination query parameters শুধু list endpoint-এ কাজ করবে।
+Part 08 — Server চালিয়ে পরীক্ষা
+এই পরিবর্তনগুলোর জন্য কোনো database model পরিবর্তন হয়নি। তাই সাধারণত makemigrations বা migrate চালানোর প্রয়োজন নেই।
+
+প্রথমে check করুন:
+python manage.py check
+
+
+তারপর server চালান:
+python manage.py runserver
+
+
+যদি NameError: BasePermission is not defined পান, তাহলে api_views.py-এর imports-এ এটি যোগ করুন:
+from rest_framework.permissions import BasePermission, SAFE_METHODS
+
+
+
+Postman দিয়ে API Testing
+আপনার Postman-এর existing Product API request ব্যবহার করুন।
+Test 01 — All Products
+
+GET
+http://127.0.0.1:8000/api/products/
+
+
+
+Test 02 — Category Filter
+http://127.0.0.1:8000/api/products/?category=1
+
+
+
+Test 03 — Minimum Price
+http://127.0.0.1:8000/api/products/?min_price=500
+
+
+
+Test 04 — Maximum Price
+http://127.0.0.1:8000/api/products/?max_price=5000
+
+
+
+Test 05 — Price Range
+http://127.0.0.1:8000/api/products/?min_price=500&max_price=5000
+
+
+
+Test 06 — Search
+http://127.0.0.1:8000/api/products/?search=keyboard
+
+
+
+Test 07 — Lowest Price First
+http://127.0.0.1:8000/api/products/?ordering=price
+
+
+
+Test 08 — Highest Price First
+http://127.0.0.1:8000/api/products/?ordering=-price
+
+
+
+Test 09 — Pagination
+http://127.0.0.1:8000/api/products/?page=1&page_size=5
+
+
+
+Test 10 — Combined Query
+http://127.0.0.1:8000/api/products/?category=1&min_price=500&max_price=5000&search=keyboard&ordering=-price&page=1&page_size=5
+
+
+
+শেষের request-টি সবচেয়ে গুরুত্বপূর্ণ। কারণ বাস্তব e-commerce website-এ customer একসঙ্গে একাধিক filter ব্যবহার করে।
+Part 09 — Response structure বুঝুন
+Pagination সক্রিয় হলে response সাধারণত এমন হবে:
+{
+    "count": 25,
+    "next": "http://127.0.0.1:8000/api/products/?page=2",
+    "previous": null,
+    "results": [
+        {
+            "id": 1,
+            "name": "Mechanical Keyboard",
+            "price": "2500.00",
+            "stock": 15
+        }
+    ]
+}
+
+
+এখানে:
+Field	অর্থ
+count	মোট matching product
+next	পরবর্তী page-এর URL
+previous	আগের page-এর URL
+results	বর্তমান page-এর product list
+
+count হলো filtering ও searching-এর পরে পাওয়া মোট matching record-এর সংখ্যা, শুধু বর্তমান page-এর সংখ্যা নয়।
+
+Part 10 — Postman Automated Test
+Postman-এর Scripts → Post-response অংশে এই code ব্যবহার করতে পারেন:
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Response is JSON", function () {
+    pm.response.to.be.json;
+});
+
+pm.test("Pagination structure exists", function () {
+    const data = pm.response.json();
+
+    pm.expect(data).to.have.property("count");
+    pm.expect(data).to.have.property("results");
+});
+
+pm.test("Results is an array", function () {
+    const data = pm.response.json();
+
+    pm.expect(data.results).to.be.an("array");
+});
+
+
+এটি paginated list response-এর জন্য।
+Part 11 — গুরুত্বপূর্ণ Engineering Concepts
+এই lesson-এর পাঁচটি feature একসঙ্গে কাজ করে:
+Product API Request Flow
+Client / Postman
+
+GET /api/products/?category=1&search=keyboard
+
+
+ProductListCreateAPIView
+
+
+Filtering
+
+Category, Price
+
+
+Searching
+
+Name, Brand, SKU
+
+
+Ordering
+
+Price, Name, Date
+
+
+Pagination
+
+Page, Page Size
+
+
+
+
+Database Query → Serializer → JSON Response
+
+
+একটি বাস্তব বিষয়: get_queryset()-এ আমরা customer-এর জন্য inactive product ও inactive category বাদ দিচ্ছি। 
+তাই customer query-তে category=1 দিলেও শুধু active product-ই পাবে। Staff-এর visibility আলাদা থাকবে।
+
+######################################################################################################################
 
