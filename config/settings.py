@@ -3,6 +3,7 @@
 from django.contrib.messages import constants as messages
 from pathlib import Path
 from decouple import config 
+from datetime import timedelta
 
 
 
@@ -43,6 +44,7 @@ INSTALLED_APPS = [
     # Thirt-Party apps
     "rest_framework",
     "django_filters",
+    "rest_framework_simplejwt.token_blacklist",
 
     # Local App
     'accounts',
@@ -211,8 +213,8 @@ SITE_URL = config(
 # DRF Configuration
 REST_FRAMEWORK = {
    "DEFAULT_AUTHENTICATION_CLASSES": [
+      "rest_framework_simplejwt.authentication.JWTAuthentication",
       "rest_framework.authentication.SessionAuthentication",
-      "rest_framework.authentication.BasicAuthentication",
    ],
 
    "DEFAULT_RENDERER_CLASSES": [
@@ -232,4 +234,14 @@ REST_FRAMEWORK = {
       "rest_framework.filters.OrderingFilter",
    ],
    
+}
+
+SIMPLE_JWT = {
+   "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),
+   "REFRESH_TOKEN_LIFETIEME": timedelta(days=1),
+
+   "ROTATE_REFRESH_TOKEN": True,
+   "BLACKLIST_AFTER_ROTATION": True,
+
+   "AUTH_HEADER_TYPES": ("Bearer",),
 }
