@@ -9,7 +9,7 @@ from rest_framework import serializers
 User = get_user_model()
 
 
-class RegisterSerializer(serializers.ModelSerializer):
+class RegistrationSerializer(serializers.ModelSerializer):
    password = serializers.CharField(
       write_only=True,
       required=True,
@@ -21,6 +21,8 @@ class RegisterSerializer(serializers.ModelSerializer):
       required=True,
       style={"input_type": "password"},
    )
+
+   email = serializers.EmailField(required=True)
 
    class Meta:
       model = User
