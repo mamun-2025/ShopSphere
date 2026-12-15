@@ -9,7 +9,7 @@ from .permissions import IsAdminUserOrReadOnly
 
 class CategoryListCreateAPIView(generics.ListCreateAPIView):
    serializer_class = CategorySerializer
-   permission_classes = IsAdminUserOrReadOnly
+   permission_classes = [IsAdminUserOrReadOnly]
 
    def get_queryset(self):
       queryset = Category.objects.all()
@@ -24,9 +24,7 @@ class CategoryListCreateAPIView(generics.ListCreateAPIView):
 
 class CategoryDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
    serializer_class = CategorySerializer
-   permission_classes = [
-      IsAdminUserOrReadOnly,
-   ]
+   permission_classes = [IsAdminUserOrReadOnly]
 
    def get_queryset(self):
       queryset = Category.objects.all()
