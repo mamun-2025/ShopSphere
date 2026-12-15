@@ -14,7 +14,7 @@ from .pagination import ProductPagination
 
 class IsAdminUserOrReadOnly(BasePermission):
    """
-   Allow public read access.
+   Allow read-only access to everyone.
    Only staff users can create, update or delete products.
    """
    def has_permission(self, request, view):
