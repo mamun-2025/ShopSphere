@@ -7,7 +7,7 @@ from rest_framework_simplejwt.views import (
    TokenRefreshView,
 )
 
-from .api_views import RegistrationAPIView 
+from .api_views import RegistrationAPIView, UserProfileAPIView
 
 app_name = "accounts_api"
 
@@ -26,6 +26,12 @@ urlpatterns = [
       "token/refresh/",
       TokenRefreshView.as_view(),
       name="token-refresh",
+   ),
+   path(
+      "profile/",
+      UserProfileAPIView.as_view(),
+      name="profile",
+
    ),
    
 ]
