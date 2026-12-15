@@ -110,3 +110,47 @@ class RegistrationSerializer(serializers.ModelSerializer):
    
 
    
+class UserProfileSerializer(serializers.ModelSerializer):
+   class Meta:
+      model = User 
+      
+      fields = [
+         "id",
+         "username",
+         "email",
+         "first_name",
+         "last_name",
+         "phone",
+         "profile_picture",
+         "date_of_birth",
+         "address",
+      ]
+
+      read_only_fields = [
+         "id",
+         "usename",
+      ]
+
+
+   def validate_email(self, value):
+      value = value.strip().lower()
+
+      if not value:
+         raise serializers.ValidationError(
+            "Email cannot be empty"
+         )
+
+      existing_user = User.objects.filter(
+         email__iexact=value
+      ).exclude(
+         pk=self.instance.pk
+      )
+
+      if existing_user.exists():
+         raise serializers.ValidationError(
+            "This email is already registered."
+         )
+
+      return value 
+
+   
