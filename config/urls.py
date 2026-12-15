@@ -22,6 +22,7 @@ urlpatterns = [
     # DRF API URLS  
     path("api/products/", include("products.api_urls")),
     path("api/accounts/", include("accounts.api_urls")),
+    path("api/categories/", include("categories.api_urls")),
     
 ]
 if settings.DEBUG:
