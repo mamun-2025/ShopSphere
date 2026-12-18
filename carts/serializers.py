@@ -41,9 +41,10 @@ class CartItemSerializer(serializers.ModelSerializer):
       read_only_fields = fields
 
 
-class CartSerializer(serializers.DecimalField):
+class CartSerializer(serializers.ModelSerializer):
    items = CartItemSerializer(
-      read_only=True
+      many=True,
+      read_only=True,
    )
 
    subtotal = serializers.DecimalField(

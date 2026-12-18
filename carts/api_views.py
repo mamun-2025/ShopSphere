@@ -25,7 +25,7 @@ class CartDetailView(APIView):
 
       cart = (
          Cart.objects
-         .prefetch_related("items_product")
+         .prefetch_related("items__product")
          .get(pk=cart.pk)
       )
 
@@ -33,7 +33,7 @@ class CartDetailView(APIView):
 
       return Response(
          serializer.data,
-         status=status.HTTP_200_0k,
+         status=status.HTTP_200_OK,
       )
 
 
@@ -95,7 +95,7 @@ class CartItemCreateView(APIView):
 
       cart = (
          Cart.objects
-         .prefetch_related('items_product')
+         .prefetch_related('items__product')
          .get(pk=cart.pk)
       )
 
@@ -120,7 +120,7 @@ class CartItemUpdateView(APIView):
             .select_related("cart", "product")
             .select_for_update(),
             pk=pk,
-            cart_user=request.user,
+            cart__user=request.user,
          )
 
          self.check_object_permissions(request, cart_item)
@@ -149,7 +149,7 @@ class CartItemUpdateView(APIView):
 
       cart = (
          Cart.objects
-         .prefetch_related("items_product")
+         .prefetch_related("items__product")
          .get(pk=cart_id)
       )
 
@@ -170,7 +170,7 @@ class CartItemDeleteView(APIView):
             .select_related("cart")
             .select_for_update(),
             pk=pk,
-            cart_user=request.user,
+            cart__user=request.user,
          )
 
          self.check_object_permissions(request, cart_item)
@@ -181,7 +181,7 @@ class CartItemDeleteView(APIView):
 
       cart = (
          Cart.objects
-         .prefetch_related("items_product")
+         .prefetch_related("items__product")
          .get(pk=cart_id)
       )
 
@@ -198,7 +198,7 @@ class CartValidateView(APIView):
       try:
          cart = (
             Cart.objects
-            .prefetch_related("items_product")
+            .prefetch_related("items__product")
             .get(user=request.user)
          )
 
