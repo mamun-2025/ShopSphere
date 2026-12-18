@@ -96,6 +96,11 @@ class CartItem(models.Model):
             fields=["cart", "product"],
             name="unique_cart_product",
          ),
+
+         models.CheckConstraint(
+            condition=models.Q(quantity__gte=1),
+            name="cart_item_quantity_gte_1",
+         ),
       ]
 
 

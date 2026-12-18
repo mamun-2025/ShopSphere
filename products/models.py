@@ -86,6 +86,13 @@ class Product(models.Model):
    class Meta:
       ordering = ["-created_at"]
 
+      constraints = [
+         models.CheckConstraint(
+            condition=models.Q(stock__gte=0),
+            name="product_stock_gte_0",
+         ),
+      ]
+
    def __str__(self):
       return self.name 
 
