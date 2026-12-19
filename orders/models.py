@@ -156,6 +156,30 @@ class Order(models.Model):
    class Meta:
       ordering = ["-created_at"]
 
+      constraints = [
+         models.CheckConstraint(
+            condition=models.Q(subtotal__gte=0),
+            name="order_subtotal_nonegative",
+         ),
+         models.CheckConstraint(
+            condition=models.Q(discount_amount__gte=0),
+            name="order_discount_nonegative.",
+         ),
+         models.CheckConstraint(
+            condition=models.Q(shipping_fee__gte=0),
+            name="order_shipping_nonegative.",
+         ),     
+         models.CheckConstraint(
+            condition=models.Q(service_fee__gte=0),
+            name="order_service__nonnegative",
+         ),
+         models.CheckConstraint(
+            condition=models.Q(total__gte=0),
+            name="order_total__nononegaticej."
+         ),
+
+      ]
+
       permissions = [
          ("process_order", "Can process orders"),
          ("update_delivery_status", "Can update delivery status"),
@@ -231,6 +255,30 @@ class OrderItem(models.Model):
    class Meta:
       ordering = ["id"]
 
+      constraints = [
+         models.CheckConstraint(
+            condition=models.Q(unit_price__gte=0),
+            name="order_item_price_nonnegative",
+         ),
+         models.CheckConstraint(
+            condition=models.Q(quantity__gte=1),
+            name="order_item_quantity_positive",
+         ),
+         models.CheckConstraint(
+            condition=models.Q(tax_rate__gte=0),
+            name="order_item_tax_rate_nonnegative",
+         ),
+         models.CheckConstraint(
+            condition=models.Q(tax_amount__gte=0),
+            name="order_item_tax_nonnegative",
+         ),
+         models.CheckConstraint(
+            condition=models.Q(line_total__gte=0),
+            name="order_item_total_nonnegative",
+         ),
+
+      ]
+
    def __str__(self):
       return f"{self.product_name} X {self.quantity}"
 
@@ -241,7 +289,7 @@ class OrderCancellation(models.Model):
 
    class Source(models.TextChoices):
       CUSTOMER_REQUEST = "CUSTOMER_REQUEST", "Customer Request"
-      ADMIN_DIRECT = "ADMIN_DEIRECT", "Direct Admin Cancellation"
+      ADMIN_DIRECT = "ADMIN_DIRECT", "Direct Admin Cancellation"
 
    class Status(models.TextChoices):
       PENDING = "PENDING", "Pending"
