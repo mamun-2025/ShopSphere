@@ -136,7 +136,7 @@ class OrderAdmin(admin.ModelAdmin):
          if old_order.status != obj.status:
             
             if obj.status == Order.Status.CANCELLED:
-               raise forms.ValidationErro(
+               raise forms.ValidationError(
                   "Use the dedicated cancellation workflow "
                   "to cancel an order."
                )

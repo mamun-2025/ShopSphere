@@ -151,7 +151,7 @@ def create_order_from_items(
    # 4. Lock and validate the user's shipping address.
    address = (
       ShippingAddress.objects
-      .select_for_update()
+      .select_for_update(of=("self",))
       .select_related("zone")
       .filter(
          pk=shipping_address_id,
@@ -174,11 +174,11 @@ def create_order_from_items(
    shipping_method = (
       ShippingMethod.objects
       .select_for_update()
-      .select_related("zone")
       .filter(
          pk=shipping_method_id,
          is_active=True,
-      ).first()
+      )
+      .first()
    )
 
    if shipping_method is None:
@@ -186,15 +186,23 @@ def create_order_from_items(
          "Please select an available shipping method."
       )
 
-   if (
-      shipping_method.zone_id is None
-      or not shipping_method.zone.is_active
-      or shipping_method.zone_id != address.zone_id
-   ):
+   if shipping_method.zone_id is None:
+      raise ValidationError(
+         "The selected shipping method has no delivery zone."
+      )
+
+   # Fetch the zone separately instead of joining it
+   shipping_zone = shipping_method.zone
+
+   if not shipping_zone.is_active:
+      raise ValidationError(
+         "The selected delivery zone is unavailable."
+      )
+
+   if shipping_method.zone_id != address.zone_id:
       raise ValidationError(
          "The delivery method does not match your address."
       )
-
 
    # 6. Validate the payment method.
    ALLOWED_PAYMENT_METHODS = {
@@ -307,12 +315,12 @@ def create_order_from_items(
    )
    if shipping_result["shipping_method"] is None:
       raise ValidationError(
-         "The selcted shopping method is not available "
-         "for this deleiver qddress."
+         "The selcted shipping method is not available "
+         "for this delivery address."
       )
 
    shipping_fee = money(
-      shipping_result["shiippin_fee"]
+      shipping_result["shipping_fee"]
    )
 
    service_fee = ZERO
