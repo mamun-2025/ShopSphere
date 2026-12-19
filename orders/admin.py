@@ -112,6 +112,8 @@ class OrderAdmin(admin.ModelAdmin):
       "shipping_zone_name",
       "shipping_method_name",
       "estimated_delivery_days",
+      "coupon_code",
+      "discount_amount",
       "subtotal",
       "tax_amount",
       "shipping_fee",
@@ -132,19 +134,26 @@ class OrderAdmin(admin.ModelAdmin):
          )
 
          if old_order.status != obj.status:
+            
+            if obj.status == Order.Status.CANCELLED:
+               raise forms.ValidationErro(
+                  "Use the dedicated cancellation workflow "
+                  "to cancel an order."
+               )
             updated_order = update_order_status(
-               order_id=obj.pk,
+               order_number=obj.order_number,
                new_status=obj.status,
+               user=request.user,
             )
 
             obj.status = updated_order.status
 
       
-      super().save_model(
-         request, 
-         obj, 
-         form, 
-         change
-      )
+         super().save_model(
+            request, 
+            obj, 
+            form, 
+            change,
+         )
 
    

@@ -8,6 +8,7 @@ from django.db import transaction
 from carts.models import Cart, CartItem
 from products.models import Product
 from shipping.models import ShippingAddress, ShippingMethod
+from shipping.services import calculate_shipping_for_subtotal
 from taxes.services import get_default_tax_rate
 
 from .models import Order, OrderItem, OrderCancellation
@@ -58,17 +59,55 @@ def create_order_from_items(
    quantities = {}
 
    for item in items:
+
+      if not isinstance(item, dict):
+         raise ValidationError(
+            "Invalid product information."
+         )
+
       try:
-         product_id = int(item["product_id"])
-         quantity = int(item["quantity"])
-      except (KeyError, TypeError,ValueError):
+         raw_product_id = item["product_id"]
+         raw_quantity = item["quantity"]
+
+      except KeyError:
+         raise ValidationError(
+            "Product ID and quantity are required."
+         )
+
+      # Boolean values are not accepted.
+      if (
+         isinstance(raw_product_id, bool)
+         or isinstance(raw_quantity, bool)
+      ):
          raise ValidationError(
             "Invalid product or quantity."
          )
 
+      # Accept integer values and digit-only strings
+      if not (
+         isinstance(raw_product_id, int)
+         or (
+            isinstance(raw_product_id, str)
+            and raw_product_id.isdigit()
+         )
+      ):
+         raise ValidationError("Invalid product ID.")
+
+      if not (
+         isinstance(raw_quantity, int)
+         or (
+            isinstance(raw_quantity, str)
+            and raw_quantity.isdigit()
+         )
+      ):
+         raise ValidationError("Invalid quantity.")
+
+      product_id = int(raw_product_id)
+      quantity = int(raw_quantity)
+
       if product_id < 1 or quantity < 1:
          raise ValidationError(
-            "Product and quantity must be valid."
+            "Product ID and quantity must be greater than zero."
          )
 
       quantities[product_id] = (
@@ -261,15 +300,22 @@ def create_order_from_items(
 
 
    # 10. Calculate shipping on pre-tax merchandise subtotal.
-   threshold = shipping_method.free_shipping_threshold
+   shipping_result = calculate_shipping_for_subtotal(
+      subtotal=subtotal,
+      shipping_method=shipping_method,
+      shipping_address=address,
+   )
+   if shipping_result["shipping_method"] is None:
+      raise ValidationError(
+         "The selcted shopping method is not available "
+         "for this deleiver qddress."
+      )
 
-   if threshold is not None and subtotal >= threshold:
-      shipping_fee = ZERO
-   else:
-      shipping_fee = money(shipping_method.cost)
+   shipping_fee = money(
+      shipping_result["shiippin_fee"]
+   )
 
-   service_fee = ZERO 
-
+   service_fee = ZERO
 
    # 11. Calculate final total on the server 
    total = money(
@@ -495,7 +541,7 @@ def _restore_order_stock(order):
 
 # Update Order Status
 @transaction.atomic
-def update_order_status(*, order_id, new_status, user):
+def update_order_status(*, order_number, new_status, user):
 
    """
    Update order status using:
@@ -503,6 +549,11 @@ def update_order_status(*, order_id, new_status, user):
    2. Allowed status transitions
    3. Database transaction
    """
+   if new_status == Order.Status.CANCELLED:
+      raise ValidationError(
+         "Use directly_cancel_order() to cancel an order."
+      )
+
    if new_status in {
       Order.Status.SHIPPED,
       Order.Status.DELIVERED,
@@ -511,18 +562,13 @@ def update_order_status(*, order_id, new_status, user):
          "orders.update_delivery_status"
       )
 
-   elif new_status == Order.Status.CANCELLED:
-      required_permission = (
-         "orders.cancel_order"
-      )
-
    else:
       required_permission = (
          "orders.process_order"
       )
 
    if not user.has_perm(required_permission):
-      raise ValidationError(
+      raise PermissionDenied(
          "You do not have permission to update this order."
       )
 
@@ -536,7 +582,7 @@ def update_order_status(*, order_id, new_status, user):
       order = (
          Order.objects
          .select_for_update()
-         .get(pk=order_id)
+         .get(order_number=order_number)
       )
    except Order.DoesNotExist:
       raise ValidationError("Order does not exist.")
@@ -548,13 +594,8 @@ def update_order_status(*, order_id, new_status, user):
 
    if new_status not in allowed_statuses:
       raise ValidationError(
-         f"Cannot change order status from"
+         f"Cannot change order status from "
          f"{order.get_status_display()} to {new_status}."
-      )
-
-   if new_status == Order.Status.CANCELLED:
-      raise ValidationError(
-         "Use directly_cancel_order() to cancel an order."
       )
 
    order.status = new_status
@@ -566,7 +607,7 @@ def update_order_status(*, order_id, new_status, user):
 
 # Cancel Order 
 @transaction.atomic
-def cancel_order(*, order_id, user):
+def cancel_order(*, order_number, user):
    """
    Cancel an eligible order belonging to the customer.
    Restore product stock exactly once.
@@ -577,7 +618,7 @@ def cancel_order(*, order_id, user):
          Order.objects
          .select_for_update()
          .get(
-            pk=order_id,
+            order_number=order_number,
             user=user,
          )
       )
@@ -588,7 +629,7 @@ def cancel_order(*, order_id, user):
 
    if order.status not in CUSTOMER_CANCELLABLE_STATUSES:
       raise ValidationError(
-         "This order can no longer cancelled."
+         "This order can no longer be cancelled."
       )
 
    _restore_order_stock(order)
@@ -602,7 +643,7 @@ def cancel_order(*, order_id, user):
 
 # Request Order Cancellation
 @transaction.atomic
-def request_order_cancellation(*, order_id, user, reason):
+def request_order_cancellation(*, order_number, user, reason):
    """
    Create a customer cancellation request.
 
@@ -613,9 +654,10 @@ def request_order_cancellation(*, order_id, user, reason):
    # 1. Validate cancellation reason 
    reason = (reason or "").strip()
 
-   if not reason:
+   if not 5 <= len(reason) <= 1000:
       raise ValidationError(
-         "Please provide a cancellation reason."
+         "Cancellation reason must be between "
+         "5 and 1000 characters."
       )
 
    # 2. Lock the customer's order 
@@ -624,7 +666,7 @@ def request_order_cancellation(*, order_id, user, reason):
          Order.objects
          .select_for_update()
          .get(
-            pk=order_id,
+            order_number=order_number,
             user=user,
          )
       )
@@ -828,7 +870,7 @@ def reject_order_cancellation(
 @transaction.atomic
 def directly_cancel_order(
    *,
-   order_id,
+   order_number,
    user, 
    reason,
    admin_note="",
@@ -844,9 +886,10 @@ def directly_cancel_order(
 
    reason = (reason or "").strip()
 
-   if not reason:
+   if not 5 <= len(reason) <= 1000:
       raise ValidationError(
-         "Please provide a cancellation reason."
+         "Cancellation reason must be between "
+         "5 and 1000 characters."
       )
 
    # Lock the order 
@@ -854,7 +897,7 @@ def directly_cancel_order(
       order = (
          Order.objects
          .select_for_update()
-         .get(pk=order_id)
+         .get(order_number=order_number)
       )
 
    except Order.DoesNotExist:

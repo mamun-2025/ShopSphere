@@ -573,7 +573,7 @@ class CustomerOrderCancellationRequestView(
       if form.is_valid():
          try:
             request_order_cancellation(
-               order_id=order.pk,
+               order_number=order.order_number,
                user=request.user,
                reason=form.cleaned_data["reason"],
             )
@@ -832,12 +832,12 @@ class AdminOrderStatusUpdateView(
 
       try:
          updated_order = update_order_status(
-            order_id=order.pk,
+            order_number=order.order_number,
             new_status=new_status,
             user=request.user,
          )
 
-      except ValidationError as exc:
+      except (ValidationError, PermissionDenied) as exc:
          messages.error(
             request,
             " ".join(exc.messages),
@@ -1013,7 +1013,7 @@ class AdminDirectCancellationView(
       if form.is_valid():
          try:
             directly_cancel_order(
-               order_id=order.pk,
+               order_number=order.order_number,
                user=request.user,
                reason=form.cleaned_data["reason"],
                admin_note=form.cleaned_data["admin_note"],
