@@ -1,6 +1,7 @@
 
 from django.core.validators import MinValueValidator
 from django.db import models
+from orders.models import Order
 from django.utils import timezone
 
 ZERO = "0.00"
@@ -77,6 +78,7 @@ class Invoice(models.Model):
    # Payment snapshot
    payment_method = models.CharField(
       max_length=20,
+      choices=Order.PaymentMethod.choices
    )
 
    payment_status = models.CharField(
@@ -226,6 +228,13 @@ class InvoiceItem(models.Model):
 
    class Meta:
       ordering = ["id"]
+
+      constraints = [
+         models.CheckConstraint(
+            condition=models.Q(quantity__gte=1),
+            name="invoice_item_quantity_gte_1",
+         ),
+      ]
 
    def __str__(self):
       return f"{self.product_name} X {self.quantity}"
