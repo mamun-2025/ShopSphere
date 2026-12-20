@@ -215,3 +215,57 @@ def validate_sslcommerz_transaction(*, val_id):
       )
 
    return result
+
+
+
+def validate_sslcomerz_transaction_by_tran_id(*, tran_id):
+   """
+   Fetch transaction history from SSLCommerz
+   using merchant transaction ID.
+
+   This API is useful for reconciliation when 
+   a callback is messed or payment is pending.
+   """
+   if not tran_id or len(tran_id) > 30:
+      raise ValueError("Invalid transaction ID.")
+
+   params = {
+      "tran_id": tran_id,
+      "store_id": settings.SSLCOMMERZ_STORE_ID,
+      "store_passwd": settings.SSLCOMMERZ_STORE_PASSWORD,
+      "format": "json",
+   }
+
+   response = requests.get(
+      (
+         f"{get_sslcommerz_base_url()}"
+         "/validator/api/merchantTransIDvalidationAPI.php"
+      ),
+      params=params,
+      timeout=(5, 20),
+   )
+
+   response.raise_for_status()
+
+   try:
+      result = response.json()
+   except ValueError as exc:
+      raise ValueError(
+         "Invalid transaction validation response."
+      ) from exc 
+
+   if not isinstance(result, dict):
+      raise ValueError("Invalid gateway response.")
+
+   if result.get("APIConnect") != "DONE":
+      raise ValueError(
+         "SSLCommerz transaction lookup failed."
+      )
+
+   elements = result.get("element", [])
+
+   if not isinstance(elements, list):
+      raise ValueError("Invalid transaction history.")
+
+   return elements
+

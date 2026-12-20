@@ -9,7 +9,12 @@ from django.shortcuts import redirect
 from django.views.decorators.http import require_POST
 from django.views.decorators.csrf import csrf_exempt
 
-from payments.services import start_sslcommerz_payment, identify_sslcommerz_callback, verify_sslcommerz_payment
+from payments.services import (
+   start_sslcommerz_payment, 
+   identify_sslcommerz_callback, 
+   verify_sslcommerz_payment,
+   reconcile_sslcommerz_payment
+)
 
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.views.generic import ListView, DetailView
@@ -169,95 +174,66 @@ def sslcommerz_cancel(request):
 
 
 
+
 # Create SSLCommerz IPN View
 @csrf_exempt
 @require_POST
 def sslcommerz_ipn(request):
 
-   # 1. Recieve IPN data from sslcommerz
-   callback_status = request.POST.get("status")
-   tran_id = request.POST.get("tran_id")
-   val_id = request.POST.get("val_id")
+    tran_id = request.POST.get("tran_id")
 
-   # 2. Validate required fields 
-   if not tran_id or not val_id or not callback_status:
+    if not tran_id:
+        logger.warning(
+            "Invalid SSLCommerz IPN notification received."
+        )
+        return HttpResponseBadRequest(
+            "Missing transaction ID."
+        )
 
-      logger.warning(
-         "Invalid SSLCommerz IPN notification received."
-      )
+    try:
+        result = reconcile_sslcommerz_payment(
+            tran_id=tran_id
+        )
 
-      return HttpResponseBadRequest(
-         "Invalid IPN notification"
-      )
+    except ValidationError as exc:
+        logger.warning(
+            "SSLCommerz reconciliation rejected. "
+            "Transaction ID: %s, Reason: %s",
+            tran_id,
+            exc,
+        )
 
-   # 3. Handle non-success notifications
-   if callback_status not in {"VALID", "VALIDATED"}:
+        return HttpResponse(
+            "Payment verification failed.",
+            status=400,
+        )
 
-      logger.info(
-         "SSLCommerz IPN received with non-success status."
-         "Transaction ID: %s, Status: %s",
-         tran_id,
-         callback_status,
-      )
+    except (
+        requests.RequestException,
+        ValueError,
+    ):
+        logger.exception(
+            "SSLCommerz reconciliation temporarily failed. "
+            "Transaction ID: %s",
+            tran_id,
+        )
 
-      # Do not mark payment as FAILED or CANCELLED 
-      # based only on an unverified notifiction.
+        return HttpResponse(
+            "Payment verification temporarily unavailable.",
+            status=503,
+        )
 
-      return HttpResponse(
-         "IPN notification received.",
-         status=200,
-      )
+    logger.info(
+        "SSLCommerz reconciliation completed. "
+        "Transaction ID: %s, Status: %s",
+        tran_id,
+        result["status"],
+    )
 
-   # 4. Verify payment through SSLCommerz Validation API
-   try:
-      payment = verify_sslcommerz_payment(
-         tran_id=tran_id,
-         val_id=val_id,
-      )
-
-   except ValidationError:
-      logger.warning(
-         "SSLCommerz IPN verification rejected. "
-         "Transaction ID: %s",
-         tran_id,
-      )
-
-      return HttpResponse(
-         "IPN verification failed.",
-         status=400,
-      )
-
-   except (
-      requests.RequestException,
-      ValueError,
-   ):
-      logger.exception(
-         "SSLCommerz IPN verification temporarily failed. "
-         "Transaction ID: %s",
-         tran_id,
-      )
-
-      # Gateway/network response is uncertain.
-      # Keep the existing payment status unchanged.
-
-      return HttpResponse(
-         "Payment verification temporarily unavailable.",
-         status=503,
-      )
-
-   # 5. Log verified payment information
-   logger.info(
-      "SSLCommerz IPN processes successfully."
-      "Payment Reference: %s, Status: %s",
-      payment.payment_reference,
-      payment.status,
-   )
-
-   # 6. Acknowlege IPN notification
-   return HttpResponse(
-      "IPN notification processed successfully.",
-      status=200,
-   )
+    return HttpResponse(
+        "IPN notification processed successfully.",
+        status=200,
+    )
 
 
 
