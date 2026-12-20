@@ -8,7 +8,15 @@ from django.db import transaction
 
 from orders.models import Order
 from payments.models import Payment
-from payments.gateways.sslcommerz import create_payment_session, validate_sslcommerz_transaction
+from payments.gateways.sslcommerz import (
+   create_payment_session,
+   validate_sslcommerz_transaction,
+   GatewayRejectedError,
+   GatewayUncertainError,
+   GatewayRequestValidationError,
+)
+
+from invoices.models import Invoice
 
 from django.conf import settings
 
@@ -19,8 +27,6 @@ from django.urls import reverse
 
 ONLINE_PAYMENT_METHODS = {
    Payment.Method.SSLCOMMERZ,
-   Payment.Method.BKASH,
-   Payment.Method.NAGAD,
 }
 
 ACTIVE_PAYMENT_STATUSES = {
@@ -123,6 +129,12 @@ def create_payment_attempt(
       ]
    )
 
+   Invoice.objects.filter(
+      order=order
+   ).update(
+      payment_method=method
+   )
+
    return new_payment
 
 
@@ -148,13 +160,6 @@ def build_sslcommerz_payload(payment):
       path = reverse(f"payments:{name}")
       return f"{site_url}{path}"
 
-   print("\n========== SSLCommerz Callback URLs ==========")
-   print("SITE_URL:", site_url)
-   print("SUCCESS:", callback_url("sslcommerz_success"))
-   print("FAIL:", callback_url("sslcommerz_fail"))
-   print("CANCEL:", callback_url("sslcommerz_cancel"))
-   print("IPN:", callback_url("sslcommerz_ipn"))
-   print("==============================================\n")
 
    payment_data = {
       "total_amount": str(payment.amount),
@@ -184,7 +189,7 @@ def build_sslcommerz_payload(payment):
       "cus_email": user.email,
       "cus_phone": order.shipping_phone,
 
-      "cus_addl": order.shipping_address_line,
+      "cus_add1": order.shipping_address_line,
       "cus_city": order.shipping_city_or_district,
       "cus_postcode": order.shipping_postal_code,
       "cus_country": "Bangladesh",
@@ -259,10 +264,10 @@ def start_sslcommerz_payment(*, order_id, user):
          payment_data=payment_data,
       )
 
-   except ValueError as exc:
+   except GatewayRequestValidationError as exc:
 
-      # Only mark FAILED when the gateway
-      # explicitly rejects the request.
+      # Local payload validation failed
+      # Gateway request was not sent.
       Payment.objects.filter(
          pk=payment.pk,
          status=Payment.Status.PENDING,
@@ -272,28 +277,38 @@ def start_sslcommerz_payment(*, order_id, user):
 
       raise ValidationError(str(exc))
 
-   except requests.RequestException as exc:
-      # Network error / timeout:
-      # Gateway may already have created a session.
-      # Keep the attempt pending for reconciliation.
+   except GatewayRejectedError as exc:
 
+      # Gateway explicity rejected the request
+      Payment.objects.filter(
+         pk=payment.pk,
+         status=Payment.Status.PENDING,
+      ).update(
+         status=Payment.Status.FAILED,
+      )
+
+      raise ValidationError(str(exc))
+
+   except (
+      GatewayUncertainError,
+      requests.RequestException,
+   ) as exc:
+
+      # Gateway session outcome is uncertain.
+      # Keep Payment PENDING for reconcilition.
       raise ValidationError(
-         "payment gateway response is uncertain."
+         "Payment status is uncertain. "
          "Please contact support before retrying."
       ) from exc 
 
-   print("\n========== SSLCommerz Gateway Response ==========")
-   print("Status:", result.get("status"))
-   print("GatewayPageURL:", result.get("GatewayPageURL"))
-   print("Session Key Present:", bool(result.get("sessionkey")))
-   print("=================================================\n")
-
+   
    # 5. Save Gateway Session Information
    session_key = result.get("sessionkey")
+   gateway_url = result.get("GatewayPageURL")
 
-   if not session_key:
+   if not session_key or not gateway_url:
       raise ValidationError(
-         "Gateway session key was not returned."
+         "Incomplete gateway session response."
          "Payment status requires reconciliation."
       )
 
@@ -314,7 +329,7 @@ def start_sslcommerz_payment(*, order_id, user):
    # 6. Return Gateway url
    return {
       "payment": payment,
-      "gateway_url": result["GatewayPageURL"],
+      "gateway_url": gateway_url,
    }
 
 
@@ -534,6 +549,7 @@ def verify_sslcommerz_payment(*, tran_id, val_id):
 
          return locked_payment
 
+
       # 15. Save and verified payment 
       locked_payment.status = Payment.Status.SUCCESS
 
@@ -555,6 +571,13 @@ def verify_sslcommerz_payment(*, tran_id, val_id):
             "payment_status",
             "updated_at",
          ]
+      )
+
+      # 17. Sychronize Invoice
+      Invoice.objects.filter(
+         order=order
+      ).update(
+         payment_status=Invoice.PaymentStatus.PAID
       )
 
       return locked_payment

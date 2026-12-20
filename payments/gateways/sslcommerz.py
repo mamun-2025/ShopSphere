@@ -7,6 +7,15 @@ from urllib.parse import urlparse
 
 from django.conf import settings
 
+class GatewayRejectedError(Exception):
+   """Gateway explicity rejected the payment session request."""
+
+class GatewayUncertainError(Exception):
+   """Gateway response does not establish the final session outcome."""
+
+class GatewayRequestValidationError(Exception):
+   """Payment payload is invalid before sending it to the gateway."""
+
 
 # 1. SSLCommerz Base URLs
 SANDBOX_BASE_URL = "https://sandbox.sslcommerz.com"
@@ -99,7 +108,11 @@ def validate_gateway_url(gateway_url):
 # 6. Create Payment Session
 def create_payment_session(*, payment_data):
 
-   validate_payment_data(payment_data)
+   # 1. Local validation before sending request
+   try:
+      validate_payment_data(payment_data)
+   except ValueError as exc:
+      raise GatewayRequestValidationError(str(exc)) from exc
 
    payload = {
       **payment_data,
@@ -107,16 +120,7 @@ def create_payment_session(*, payment_data):
       "store_passwd": settings.SSLCOMMERZ_STORE_PASSWORD,
    }
 
-   # DEBUG: Check outgoing callback URLs
-   print("\n========== OUTGOING SSLCommerz CALLBACK URLs ==========")
-
-   print("SUCCESS URL:", payload.get("success_url"))
-   print("FAIL URL:", payload.get("fail_url"))
-   print("CANCEL URL:", payload.get("cancel_url"))
-   print("IPN URL:", payload.get("ipn_url"))
-
-   print("=======================================================\n")
-
+   # 2. Send request
    response = requests.post(
       get_sslcommerz_initiate_url(),
       data=payload,
@@ -125,16 +129,20 @@ def create_payment_session(*, payment_data):
 
    response.raise_for_status()
 
+   # 3. Parse response
    try:
       result = response.json()
-   except requests.exceptions.JSONDecodeError as exc:
-      raise ValueError(
+   except ValueError as exc:
+      raise GatewayUncertainError(
          "Invalid response received from payment gateway."
-      ) from exc 
+      ) from exc
    
    if not isinstance(result, dict):
-      raise ValueError("Invalid gateway response.")
+      raise GatewayUncertainError(
+         "Invalid gateway response."
+      )
 
+   # 4. Gateway explicity rejected request
    if result.get("status") != "SUCCESS":
 
       reason = result.get("failedreason")
@@ -142,21 +150,25 @@ def create_payment_session(*, payment_data):
       if not isinstance(reason, str) or not reason:
          reason = "Payment session creation failed."
 
-      raise ValueError(reason)
+      raise GatewayRejectedError(reason)
    
-
+   # 5. Validate gateway URL and session key
    gateway_url = result.get("GatewayPageURL")
+   session_key = result.get("sessionkey")
 
-   if not gateway_url:
-      raise ValueError("GatewayPageURL is missing.")
+   if not gateway_url or not session_key:
+      raise GatewayUncertainError(
+         "Incomplete gateway session response."
+      )
 
-   validate_gateway_url(gateway_url)
+   try:
+      validate_gateway_url(gateway_url)
+   except ValueError as exc:
+      raise GatewayUncertainError(
+         "Untrusted or invalid gateway URL."
+      ) from exc 
 
-   if not result.get("sessionkey"):
-      raise ValueError("Gateway session key is missing.")
-
-   return result
-
+   return result 
    
 
 # 7. Get Validation API URL 

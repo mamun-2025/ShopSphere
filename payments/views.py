@@ -77,15 +77,18 @@ def sslcommerz_success(request):
          status=400,
       )
 
-   except Exception:
+   except (
+      requests.RequestException,
+      ValueError,
+   ) as exc: 
       logger.exception(
-         "SSLCommerz verification error. "
+         "SSLCommerz verification temporarily failed. "
          "Payment Reference: %s",
          payment.payment_reference,
       )
 
       return HttpResponse(
-         "Payment verification is pending.",
+         "Payment verification is temporarily unavailable.",
          status=503,
       )
 
