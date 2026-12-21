@@ -345,341 +345,594 @@ Legend:
 
 ---
 
-## 🟢 Milestone 8 — Signals & Database Transactions
+🟢 Milestone 08 — Signals, Database Transactions & Service Layer Architecture
+Priority 1
+Main Goal: Django application-এর business logic কীভাবে maintainable, reusable এবং transaction-safe রাখা যায়, সেটা শেখা।
 
-**Status:** ⬜ Not Started
-
-### Topics
-
-1. Django Signals Fundamentals
-- [✅] What Are Django Signals?
-- [✅] Why Signals Are Used
-- [✅] Signal, Sender, Receiver, Dispatcher
-- [✅] Signal Lifecycle
-- [✅] Synchronous Signal Execution
-- [✅] Built-in Django Signals
-- [✅] Signal Use Cases and Limitations
-2. Model Signals
-- [✅] pre_save
-- [✅] post_save
-- [✅] pre_delete
-- [✅] post_delete
-- [✅] m2m_changed (Advanced / When Needed)
-- [✅] Signal Receiver Arguments
-- [✅] created, raw, using, update_fields
-- [✅] QuerySet update() and Bulk Operation Limitations
-3. Signal Registration & Best Practices
-- [✅] signals.py
-- [✅] AppConfig
-- [✅] AppConfig.ready()
-- [✅] @receiver
-- [✅] Explicit Signal Registration
-- [✅] dispatch_uid
-- [✅] Avoiding Duplicate Registration
-- [✅] Avoiding Recursive save() Calls
-- [✅] Keeping Receivers Small
-- [✅] Signal Testing
-4. Database Transaction Fundamentals
-- [✅] What Is a Database Transaction?
-- [✅] Why Transactions Are Needed
-- [✅] ACID Properties
-- [✅] Atomicity
-- [✅] Consistency
-- [✅] Isolation
-- [✅] Durability
-- [✅] Commit
-- [✅] Rollback
-- [✅] Transaction Boundaries
-5. Django Transaction Management
-- [✅] transaction.atomic()
-- [✅] Atomic Blocks
-- [✅] Nested Atomic Blocks
-- [✅] Savepoints
-- [✅] Exception Handling
-- [✅] Transaction Rollback
-- [✅] ATOMIC_REQUESTS (Concept and Trade-offs)
-- [✅] transaction.on_commit()
-- [✅] Why post_save Does Not Mean Transaction Commit
-6. Database Integrity & Concurrency
-- [✅] Database Constraints
-- [✅] Unique Constraints
-- [✅] Check Constraints
-- [✅] Foreign Key Integrity
-- [✅] IntegrityError
-- [✅] Race Conditions
-- [✅] Concurrent Requests
-- [✅] select_for_update()
-- [✅] Locking Fundamentals
-- [✅] Safe Stock Update Patterns
-7. Service Layer Architecture
-- [ ] What Is a Service Layer?
-- [ ] Why Business Logic Should Not Live in Views
-- [ ] Service Functions and Modules
+আপনার Signals ও Transactions-এর বেশিরভাগ fundamental topic আগেই শেখা হয়েছে। এখন Service Layer Architecture এবং ShopSphere workflow audit-এ বেশি গুরুত্ব দেবেন।
+Module 01 — Django Signals Advanced Understanding
+Theory
+- [ ] Review: Django Signal Architecture
+- [ ] Review: Signal Dispatcher
+- [ ] Review: Sender and Receiver
+- [ ] Review: Synchronous Signal Execution
+- [ ] Review: Built-in Model Signals
+- [ ] Signal Execution Order
+- [ ] Signal Coupling
+- [ ] Signal Side Effects
+- [ ] Signal Reliability
+- [ ] Signal vs Explicit Function Call
+- [ ] Signal vs Service Layer
+- [ ] Signal vs Celery Task
+- [ ] When Not to Use Signals
+Practical — ShopSphere
+- [ ] Existing signals.py files audit
+- [ ] Existing apps.py registration audit
+- [ ] Duplicate signal registration পরীক্ষা
+- [ ] Recursive save() সমস্যা পরীক্ষা
+- [ ] Signal receiver-এর side effects পরীক্ষা
+- [ ] Signal-এর জন্য automated tests লেখা
+- [ ] প্রয়োজনীয় signal use case document করা
+Module 02 — Database Transactions Advanced
+Theory
+- [ ] Review: ACID Properties
+- [ ] Transaction Lifecycle
+- [ ] Transaction Boundaries
+- [ ] Autocommit Mode
+- [ ] transaction.atomic()
+- [ ] Nested Atomic Blocks
+- [ ] Savepoints
+- [ ] Rollback Behaviour
+- [ ] Commit Behaviour
+- [ ] transaction.on_commit()
+- [ ] ATOMIC_REQUESTS
+- [ ] Transaction Isolation
+- [ ] Read Committed
+- [ ] Repeatable Read
+- [ ] Serializable
+- [ ] Database Locking
+- [ ] Row-Level Locking
+- [ ] Deadlock Fundamentals
+- [ ] Race Conditions
+- [ ] Concurrent Requests
+Practical — ShopSphere
+- [ ] Order creation transaction audit
+- [ ] Order creation rollback test
+- [ ] Stock deduction transaction test
+- [ ] Stock restoration transaction test
+- [ ] Coupon usage transaction test
+- [ ] Failed order creation test
+- [ ] Concurrent stock update test
+- [ ] select_for_update() practical
+- [ ] transaction.on_commit() practical
+- [ ] Payment update transaction design
+- [ ] IntegrityError handling
+Module 03 — Service Layer Architecture
+New Core Learning
+Theory
+- [ ] What Is Service Layer Architecture?
+- [ ] Why Service Layer Is Needed
+- [ ] Fat Views vs Thin Views
+- [ ] Business Logic Separation
+- [ ] Separation of Concerns
 - [ ] Model Responsibilities
+- [ ] Serializer Responsibilities
 - [ ] View Responsibilities
+- [ ] Service Responsibilities
 - [ ] Signal Responsibilities
+- [ ] Repository Pattern Fundamentals
+- [ ] Service Functions
+- [ ] Service Modules
+- [ ] Service-to-Service Communication
 - [ ] Transaction Boundaries in Services
-- [ ] Error Handling in Services
+- [ ] Service-Level Validation
+- [ ] Domain Exceptions
+- [ ] Error Handling
 - [ ] Service Layer Testing
-8. Reliable ShopSphere Workflows
-- [ ] Review Existing Order Services
-- [ ] Review Inventory Services
-- [ ] Review Payment Services
-- [ ] Identify Appropriate Signal Use Cases
-- [ ] Keep Order Cancellation in Services
-- [ ] Keep Stock Deduction / Restoration in Services
-- [ ] Keep Payment Verification in Services
-- [ ] Trigger Post-Commit Work with on_commit()
-- [ ] Prepare Background Task Integration
-- [ ] Document Workflow Decisions
-9. Milestone 08 Testing
+- [ ] Avoiding Circular Imports
+Practical — ShopSphere
+- [ ] orders/services.py review
+- [ ] Order creation service audit
+- [ ] Order cancellation service audit
+- [ ] Inventory service design
+- [ ] Stock deduction function
+- [ ] Stock restoration function
+- [ ] Coupon service design
+- [ ] Shipping calculation service audit
+- [ ] Tax calculation service audit
+- [ ] Payment service structure
+- [ ] Views থেকে business logic separation
+- [ ] Service-level exceptions implement
+- [ ] Service functions-এর tests
+Module 04 — Reliable E-commerce Workflows
+Theory
+- [ ] Order Lifecycle
+- [ ] Inventory Lifecycle
+- [ ] Payment Lifecycle
+- [ ] Coupon Lifecycle
+- [ ] Checkout Workflow
+- [ ] Order Cancellation Workflow
+- [ ] Payment Failure Workflow
+- [ ] Duplicate Request Handling
+- [ ] Idempotency Fundamentals
+- [ ] Post-Commit Processing
+- [ ] Background Task Integration
+Practical
+- [ ] Cart → Checkout → Order workflow review
+- [ ] Order → Payment workflow review
+- [ ] Failed Payment → Recovery workflow design
+- [ ] Order Cancellation → Stock Restoration test
+- [ ] Duplicate Checkout request test
+- [ ] Duplicate Payment callback test
+- [ ] Email notification with on_commit()
+- [ ] Future Celery integration design
+- [ ] Architecture decision documentation
+Module 05 — Milestone 08 Testing
 - [ ] Signal Receiver Tests
 - [ ] Signal Registration Tests
 - [ ] Transaction Commit Tests
 - [ ] Rollback Tests
 - [ ] on_commit() Tests
-- [ ] Constraint Tests
-- [ ] Stock Concurrency Tests
-- [ ] Order Workflow Integration Tests
-Output
-- [ ] Appropriate Signal Architecture
-- [ ] Reliable Database Transactions
+- [ ] Database Constraint Tests
+- [ ] Concurrent Stock Tests
+- [ ] Order Service Tests
+- [ ] Cancellation Workflow Tests
+- [ ] Payment Workflow Tests
+Milestone 08 Final Output
+- [ ] Clean Service Layer Architecture
 - [ ] Transaction-Safe Order Processing
-- [ ] Service Layer Architecture
-- [ ] Tested Business Workflows
-Important architecture rules
-- Signals: model event notification and small decoupled reactions.
-- Service Layer: core business operations and business rules.
-- transaction.atomic(): database consistency across related
-  operations.
-- transaction.on_commit(): actions that must wait until a
-  successful commit.
-- Celery: slow or retryable background work.
-Inspect the existing ShopSphere code before changing it. Do not add
-signals just because a signal exists.
+- [ ] Reliable Inventory Workflow
+- [ ] Appropriate Signal Architecture
+- [ ] Tested Business Logic
+- [ ] Workflow Documentation
 
----
+🟢 Milestone 09 — PostgreSQL, SQL & Database Engineering
+Priority 2
+Main Goal: Django ORM-এর পাশাপাশি SQL এবং relational database-এর ভিতরের কাজ বুঝতে পারা।
 
-## 🟢 Milestone 9 — PostgreSQL Integration
-
-**Status:** ⬜ Not Started
-
-### Topics
-
-1. PostgreSQL Fundamentals
-- [✅] PostgreSQL Introduction
-- [✅] PostgreSQL vs SQLite
-- [✅] PostgreSQL Installation
-- [✅] PostgreSQL Service Management
-- [✅] pgAdmin4 Desktop Setup
-- [✅] Database Registration and Creation
-- [✅] Database Users and Roles
-- [✅] Database Privileges
-- [✅] PostgreSQL Shell (psql)
-- [✅] Basic SQL Commands
-- [✅] Tables, Rows, and Columns
-- [✅] Data Types Deep Dive
-2. Django PostgreSQL Integration
-- [✅] Install PostgreSQL Driver (psycopg)
-- [✅] Configure Database Credentials
-- [✅] Environment Variables
-- [✅] Django PostgreSQL Settings
-- [✅] Connect Django to PostgreSQL
-- [✅] Verify Database Connection
-- [✅] SQLite to PostgreSQL Migration
-- [✅] Apply Django Migrations
-- [✅] Migration Conflicts
-- [✅] Migration Rollback
-- [✅] Data Migration
-- [✅] Verify Migrated Data
-3. SQL Fundamentals for Backend Developers
+PostgreSQL installation, Django integration, migration এবং backup আপনি আগে শিখেছেন। তাই সেগুলো revision করে SQL, design, optimization ও administration-এ বেশি সময় দেবেন।
+Module 01 — PostgreSQL Fundamentals Revision
+- [ ] PostgreSQL Architecture
+- [ ] Database Cluster
+- [ ] Database
+- [ ] Schema
+- [ ] Table
+- [ ] Row and Column
+- [ ] Database Server and Client
+- [ ] PostgreSQL Roles
+- [ ] Users and Privileges
+- [ ] psql Commands
+- [ ] PostgreSQL Configuration
+- [ ] Connection Management
+- [ ] PostgreSQL vs SQLite
+- [ ] PostgreSQL Data Types
+- [ ] UUID, JSONB, ARRAY Fundamentals
+- [ ] Timestamp and Timezone
+Practical
+- [ ] ShopSphere database inspect
+- [ ] Database users and permissions review
+- [ ] PostgreSQL connection verify
+- [ ] Existing schema inspect
+- [ ] psql দিয়ে data query
+- [ ] PostgreSQL logs inspect
+Module 02 — SQL Fundamentals
+Theory
 - [ ] SELECT
 - [ ] INSERT
 - [ ] UPDATE
 - [ ] DELETE
 - [ ] WHERE
+- [ ] DISTINCT
+- [ ] AND, OR, NOT
+- [ ] IN, BETWEEN, LIKE
+- [ ] IS NULL
 - [ ] ORDER BY
+- [ ] LIMIT and OFFSET
 - [ ] GROUP BY
-- [ ] Aggregate Functions
-- [ ] JOIN Operations
-- [ ] Subqueries (Introduction)
-- [ ] SQL Constraints
-- [ ] SQL Transactions
-4. Database Design
-- [ ] Primary Keys
-- [ ] Foreign Keys
-- [ ] Unique Constraints
-- [ ] Check Constraints
-- [ ] NOT NULL Constraints
-- [ ] One-to-One Relationships
-- [ ] One-to-Many Relationships
-- [ ] Many-to-Many Relationships
-- [ ] Database Normalization (Fundamentals)
-- [ ] Practical Schema Review
-5. Django ORM Query Optimization
+- [ ] HAVING
+- [ ] COUNT
+- [ ] SUM
+- [ ] AVG
+- [ ] MIN and MAX
+- [ ] CASE WHEN
+- [ ] SQL Aliases
+Practical — ShopSphere SQL
+- [ ] সব Active Product বের করা
+- [ ] নির্দিষ্ট Category-এর Product বের করা
+- [ ] Stock 10-এর কম Product বের করা
+- [ ] নির্দিষ্ট Price Range-এর Product বের করা
+- [ ] প্রতিটি Category-তে কত Product আছে
+- [ ] প্রতিটি Customer-এর Order Count
+- [ ] Total Sales Calculation
+- [ ] Monthly Sales Report
+- [ ] Highest Selling Product
+- [ ] Pending Order Report
+Module 03 — SQL JOIN & Subqueries
+Theory
+- [ ] Primary Key Relationship
+- [ ] Foreign Key Relationship
+- [ ] INNER JOIN
+- [ ] LEFT JOIN
+- [ ] RIGHT JOIN
+- [ ] FULL OUTER JOIN
+- [ ] CROSS JOIN
+- [ ] Self Join
+- [ ] Multiple Table JOIN
+- [ ] Subqueries
+- [ ] Correlated Subqueries
+- [ ] EXISTS and NOT EXISTS
+- [ ] Common Table Expressions (CTE)
+- [ ] UNION and UNION ALL
+Practical
+- [ ] User এবং Order JOIN
+- [ ] Order এবং OrderItem JOIN
+- [ ] Product এবং Category JOIN
+- [ ] Customer-wise purchase report
+- [ ] Product-wise sales report
+- [ ] Customers without orders
+- [ ] Products never ordered
+- [ ] Highest spending customers
+Module 04 — Database Design & Normalization
+Theory
+- [ ] Database Schema Design
+- [ ] Entity and Attribute
+- [ ] Primary Key
+- [ ] Foreign Key
+- [ ] Candidate Key
+- [ ] Composite Key
+- [ ] Unique Constraint
+- [ ] Check Constraint
+- [ ] NOT NULL Constraint
+- [ ] Default Constraint
+- [ ] One-to-One Relationship
+- [ ] One-to-Many Relationship
+- [ ] Many-to-Many Relationship
+- [ ] ER Diagram Fundamentals
+- [ ] Functional Dependency
+- [ ] First Normal Form (1NF)
+- [ ] Second Normal Form (2NF)
+- [ ] Third Normal Form (3NF)
+- [ ] Denormalization Fundamentals
+- [ ] Cascade, Protect and Set Null
+Practical
+- [ ] ShopSphere ER Diagram তৈরি
+- [ ] User schema review
+- [ ] Product schema review
+- [ ] Cart schema review
+- [ ] Order schema review
+- [ ] Payment schema review
+- [ ] Duplicate data identify
+- [ ] Missing constraints identify
+- [ ] Schema improvement proposals
+Module 05 — Django ORM Query Engineering
+Theory
+- [ ] QuerySet Fundamentals
+- [ ] Lazy Evaluation
 - [ ] QuerySet Evaluation
-- [ ] Lazy QuerySets
+- [ ] Query Chaining
+- [ ] filter()
+- [ ] exclude()
+- [ ] get()
 - [ ] select_related()
 - [ ] prefetch_related()
 - [ ] N+1 Query Problem
 - [ ] annotate()
 - [ ] aggregate()
+- [ ] F() Expressions
+- [ ] Q() Objects
+- [ ] Subquery()
+- [ ] OuterRef()
+- [ ] Exists()
 - [ ] only() and defer()
 - [ ] values() and values_list()
-- [ ] Bulk Operations and Their Trade-offs
-- [ ] Django Debug Toolbar
-- [ ] QuerySet.explain()
-6. Indexing & Performance
-- [ ] What Is a Database Index?
+- [ ] bulk_create()
+- [ ] bulk_update()
+- [ ] QuerySet.update()
+- [ ] QuerySet.delete()
+- [ ] QuerySet Caching
+Practical
+- [ ] Product List API optimize
+- [ ] Category API optimize
+- [ ] Order History API optimize
+- [ ] Admin Order API optimize
+- [ ] N+1 problem reproduce
+- [ ] select_related() দিয়ে solve
+- [ ] prefetch_related() দিয়ে solve
+- [ ] annotate() দিয়ে order count
+- [ ] aggregate() দিয়ে sales calculation
+- [ ] Django Debug Toolbar ব্যবহার
+- [ ] Query count comparison
+Module 06 — Database Indexing & Performance
+Theory
+- [ ] What Is Database Index?
+- [ ] How Index Works
+- [ ] B-Tree Index
 - [ ] Single-Column Index
 - [ ] Composite Index
 - [ ] Unique Index
+- [ ] Partial Index
+- [ ] Index Selectivity
+- [ ] Index Scan
+- [ ] Sequential Scan
+- [ ] Query Execution Plan
+- [ ] EXPLAIN
+- [ ] EXPLAIN ANALYZE
 - [ ] Index Trade-offs
-- [ ] Query Execution Plans
-- [ ] Slow Query Identification
-- [ ] Practical Query Optimization
-- [ ] Measure Before and After Optimization
-7. Database Administration
-- [✅] pg_dump
-- [✅] pg_restore
-- [✅] Plain SQL Backup
-- [✅] Custom Format Backup
-- [✅] Database Restore
-- [✅] Backup Verification
-- [ ] Database Monitoring Fundamentals
-- [ ] Connection Management
-- [ ] Database Maintenance Basics
-Output
-- [ ] PostgreSQL-Integrated ShopSphere
-- [ ] Verified SQLite-to-PostgreSQL Migration
-- [ ] Reliable Database Schema
-- [ ] Optimized ORM Queries
-- [ ] Database Backup and Recovery Procedure
+- [ ] Read vs Write Performance
+Practical
+- [ ] Slow query identify
+- [ ] Query execution plan inspect
+- [ ] Product slug index review
+- [ ] Order lookup index review
+- [ ] Composite index experiment
+- [ ] Before/After query measurement
+- [ ] Unnecessary index identify
+Module 07 — Database Administration
+Theory
+- [ ] PostgreSQL Monitoring
+- [ ] Database Connections
+- [ ] Connection Limits
+- [ ] Connection Pooling
+- [ ] VACUUM Fundamentals
+- [ ] ANALYZE Fundamentals
+- [ ] Database Statistics
+- [ ] Database Backup Strategy
+- [ ] Point-in-Time Recovery Overview
+- [ ] Database Maintenance
+- [ ] Database Security
+Practical
+- [ ] pg_dump
+- [ ] pg_restore
+- [ ] Plain SQL Backup
+- [ ] Custom Format Backup
+- [ ] Restore Verification
+- [ ] Database Connection Monitoring
+- [ ] Slow Query Monitoring
+- [ ] Backup and Recovery Procedure Document
+Milestone 09 Final Output
+- [ ] PostgreSQL Database Design Documentation
+- [ ] ShopSphere ER Diagram
+- [ ] SQL Query Practice Repository
+- [ ] Optimized Django ORM Queries
+- [ ] Indexing and Performance Report
+- [ ] Verified Backup and Recovery Procedure
 
----
+🟢 Milestone 10 — Django REST Framework Mastery
+Priority 3
+Main Goal: শুধু DRF দিয়ে API তৈরি নয়; professional, reusable, secure এবং maintainable REST API design শেখা।
 
-## 🟢 Milestone 10 — Django REST Framework (DRF)
-
-**Status:** ⬜ Not Started
-
-### Topics
-
-1. API & HTTP Fundamentals
-- [✅] What Is an API?
-- [✅] What Is REST?
-- [✅] REST Constraints (Overview)
-- [✅] HTTP Request and Response
-- [✅] HTTP Methods
-- [✅] HTTP Status Codes
-- [✅] Headers
-- [✅] JSON
-- [✅] Query Parameters
-- [✅] Request Body
-- [✅] Idempotent HTTP Methods
-- [✅] API Error Response Design
-2. DRF Setup
-- [✅] Install Django REST Framework
-- [✅] Configure DRF
-- [✅] API URL Structure
-- [✅] API Root
-- [✅] Browsable API
-- [✅] Default Renderer and Parser Concepts
-3. Serializers & Validation
+আপনি প্রথমে পাঁচটি app-এর Views শেষ করবেন। এরপর এই milestone-এ existing API-গুলো deep audit ও improvement করবেন।
+Module 01 — HTTP & REST Architecture Revision
+- [ ] REST Architectural Style
+- [ ] REST Constraints
+- [ ] Client–Server Architecture
+- [ ] Statelessness
+- [ ] Resource-Oriented Design
+- [ ] HTTP Request Lifecycle
+- [ ] HTTP Response Lifecycle
+- [ ] HTTP Methods
+- [ ] Safe Methods
+- [ ] Idempotent Methods
+- [ ] HTTP Status Codes
+- [ ] Request Headers
+- [ ] Response Headers
+- [ ] Content Negotiation
+- [ ] JSON
+- [ ] Query Parameters
+- [ ] Request Body
+- [ ] API Error Design
+Module 02 — Serializers & Advanced Validation
 - [ ] Serializer Fundamentals
-- [ ] Serializer
-- [ ] ModelSerializer
+- [ ] Serializer vs ModelSerializer
 - [ ] Serializer Fields
+- [ ] Field Arguments
+- [ ] Required and Optional Fields
+- [ ] Read-Only Fields
+- [ ] Write-Only Fields
 - [ ] Field-Level Validation
 - [ ] Object-Level Validation
-- [ ] Custom Validation
-- [ ] Read-Only and Write-Only Fields
+- [ ] validate()
+- [ ] validate_field_name()
+- [ ] create()
+- [ ] update()
 - [ ] Nested Serializers
+- [ ] Writable Nested Serializers
 - [ ] Serializer Relationships
-- [ ] Serializer Error Responses
-4. API Views & Routing
+- [ ] PrimaryKeyRelatedField
+- [ ] SlugRelatedField
+- [ ] HyperlinkedRelatedField
+- [ ] Serializer Context
+- [ ] Validation Error Structure
+Practical — ShopSphere
+- [ ] Registration Serializer audit
+- [ ] Product Serializer audit
+- [ ] Category Serializer audit
+- [ ] Cart Serializer audit
+- [ ] Checkout Serializer audit
+- [ ] Order Serializer audit
+- [ ] Password validation
+- [ ] Quantity validation
+- [ ] Stock validation
+- [ ] Nested Order Items
+- [ ] Serializer error response tests
+Module 03 — API Views & Routing Architecture
+- [ ] Function-Based API Views
+- [ ] @api_view
 - [ ] APIView
 - [ ] GenericAPIView
-- [ ] Mixins
+- [ ] ListModelMixin
+- [ ] CreateModelMixin
+- [ ] RetrieveModelMixin
+- [ ] UpdateModelMixin
+- [ ] DestroyModelMixin
 - [ ] Generic Views
-- [ ] ViewSets
+- [ ] ListAPIView
+- [ ] CreateAPIView
+- [ ] RetrieveAPIView
+- [ ] UpdateAPIView
+- [ ] DestroyAPIView
+- [ ] ListCreateAPIView
+- [ ] RetrieveUpdateAPIView
+- [ ] RetrieveUpdateDestroyAPIView
+- [ ] ViewSet
+- [ ] GenericViewSet
 - [ ] ModelViewSet
+- [ ] ReadOnlyModelViewSet
 - [ ] Custom Actions
+- [ ] @action
 - [ ] Routers
-- [ ] Function-Based API Views (Overview)
+- [ ] DefaultRouter
+- [ ] SimpleRouter
 - [ ] Choosing the Right View Type
-5. API Authentication & Permissions
-- [ ] DRF Authentication Fundamentals
+Practical
+- [ ] Accounts Generic Views audit
+- [ ] Products Generic Views audit
+- [ ] Categories ModelViewSet audit
+- [ ] Cart APIView audit
+- [ ] Orders APIView and Generic Views audit
+- [ ] One GenericAPIView + Mixins demonstration
+- [ ] Custom Category Action
+- [ ] Router URL inspection
+- [ ] Compare different View types
+- [ ] Document why a View type was chosen
+Module 04 — Authentication & Permissions
+- [ ] Authentication Fundamentals
 - [ ] Session Authentication
-- [ ] Basic Authentication (Concept and Cautions)
+- [ ] Basic Authentication
+- [ ] Token Authentication
+- [ ] Authentication Classes
 - [ ] Permission Classes
+- [ ] AllowAny
+- [ ] IsAuthenticated
+- [ ] IsAdminUser
+- [ ] IsAuthenticatedOrReadOnly
 - [ ] Custom Permissions
 - [ ] Object-Level Permissions
-- [ ] Role-Based API Authorization
+- [ ] Role-Based Authorization
 - [ ] Ownership Checks
+- [ ] Permission Evaluation
 - [ ] Throttling
+- [ ] AnonRateThrottle
+- [ ] UserRateThrottle
+- [ ] ScopedRateThrottle
 - [ ] CORS Fundamentals
-- [ ] API Input Validation
-- [ ] Avoiding Sensitive Data Exposure
-6. API Query Features
-- [ ] Filtering
-- [ ] Search
-- [ ] Ordering
-- [ ] Pagination
+- [ ] Sensitive Data Protection
+Practical
+- [ ] Customer-only endpoints
+- [ ] Admin-only endpoints
+- [ ] Product write permission
+- [ ] Order ownership permission
+- [ ] Cart ownership permission
+- [ ] Unauthorized request test
+- [ ] Permission denied test
+- [ ] Throttling test
+- [ ] Sensitive field exposure audit
+Module 05 — API Query Features
+- [ ] Filtering Fundamentals
+- [ ] DjangoFilterBackend
+- [ ] SearchFilter
+- [ ] OrderingFilter
+- [ ] Custom FilterSet
+- [ ] Pagination Fundamentals
+- [ ] PageNumberPagination
+- [ ] LimitOffsetPagination
+- [ ] CursorPagination
+- [ ] Custom Pagination
 - [ ] Query Parameter Validation
 - [ ] Query Optimization
-- [ ] API Versioning Fundamentals
-7. Error Handling & Documentation
-- [ ] Standardized API Error Responses
+- [ ] API Versioning
+- [ ] Versioning Strategies
+Practical
+- [ ] Product search
+- [ ] Category filtering
+- [ ] Price range filtering
+- [ ] Product ordering
+- [ ] Product pagination
+- [ ] Order history pagination
+- [ ] Invalid query parameter test
+- [ ] API versioning demonstration
+Module 06 — API Error Handling & Documentation
+- [ ] DRF Exception Handling
+- [ ] APIException
+- [ ] ValidationError
+- [ ] NotFound
+- [ ] PermissionDenied
+- [ ] AuthenticationFailed
 - [ ] Custom Exception Handler
-- [ ] Validation Error Handling
-- [ ] Not Found Handling
-- [ ] Permission Error Handling
+- [ ] Standardized Error Response
 - [ ] OpenAPI Schema
 - [ ] Swagger UI
 - [ ] ReDoc
 - [ ] API Documentation
-8. ShopSphere API Development
-- [ ] Category APIs
+- [ ] Request and Response Examples
+- [ ] API Documentation Maintenance
+Practical
+- [ ] Common error response format
+- [ ] Custom exception handler
+- [ ] Swagger endpoint documentation
+- [ ] Authentication documentation
+- [ ] Request body examples
+- [ ] Response examples
+- [ ] Error response examples
+- [ ] API documentation review
+Module 07 — ShopSphere API Engineering
+- [ ] Accounts API
+- [ ] Category API
 - [ ] Product List API
 - [ ] Product Detail API
-- [ ] Product Search and Filter API
-- [ ] Review APIs
-- [ ] Cart APIs
-- [ ] Wishlist APIs
-- [ ] Coupon APIs
-- [ ] Tax and Shipping APIs
+- [ ] Product Search API
+- [ ] Product Filter API
+- [ ] Review API
+- [ ] Cart API
+- [ ] Wishlist API
+- [ ] Coupon API
+- [ ] Shipping API
+- [ ] Tax API
 - [ ] Checkout API
-- [ ] Order APIs
-- [ ] Payment APIs
-- [ ] Invoice APIs
-- [ ] Admin Management APIs
-Output
-- [ ] Complete ShopSphere REST API
-- [ ] Reusable Serializers and API Views
-- [ ] Secure API Permissions
-- [ ] Filtering, Searching, and Pagination
-- [ ] Documented APIs
-
----
-
-## 🟢 Milestone 11 — JWT Authentication
-
-**Status:** ⬜ Not Started
-
-### Topics
-
-1. JWT Fundamentals
-- [ ] What Is JSON Web Token (JWT)?
+- [ ] Order API
+- [ ] Payment API
+- [ ] Invoice API
+- [ ] Admin Management API
+Final Output
+- [ ] Complete API architecture document
+- [ ] Reusable serializers
+- [ ] Secure API permissions
+- [ ] Consistent error responses
+- [ ] API performance report
+- [ ] Complete Swagger documentation
+- [ ] Postman collection
+🟢 Milestone 11 — JWT Authentication & API Security
+Priority 4
+Main Goal: Secure authentication এবং authorization system বুঝে implement করা।
+Module 01 — Authentication Fundamentals
+- [ ] Authentication vs Authorization
+- [ ] Session-Based Authentication
+- [ ] Token-Based Authentication
+- [ ] JWT Authentication
+- [ ] Authentication Lifecycle
+- [ ] Anonymous User
+- [ ] Authenticated User
+- [ ] User Identity
+- [ ] Authentication Backend
+Module 02 — JWT Fundamentals
+- [ ] What Is JSON Web Token?
 - [ ] JWT Structure
 - [ ] Header
 - [ ] Payload
 - [ ] Signature
+- [ ] Base64URL Encoding
 - [ ] Signing vs Encryption
+- [ ] Claims
+- [ ] Registered Claims
+- [ ] Custom Claims
 - [ ] Access Token
 - [ ] Refresh Token
-- [ ] Token-Based Authentication Flow
-2. Simple JWT Integration
-- [ ] Install and Configure Simple JWT
+- [ ] Token Verification
+- [ ] Token Expiration
+- [ ] JWT Authentication Flow
+Module 03 — SimpleJWT Integration
+- [ ] SimpleJWT Installation
+- [ ] SimpleJWT Configuration
 - [ ] Token Obtain Endpoint
 - [ ] Token Refresh Endpoint
 - [ ] Token Verify Endpoint
@@ -688,417 +941,1024 @@ Output
 - [ ] Token Rotation
 - [ ] Refresh Token Blacklisting
 - [ ] Logout Flow
-3. Protecting APIs
-- [ ] JWT Authentication Class
+- [ ] Token Revocation
+- [ ] Custom Token Claims
+- [ ] Authentication Classes
+Module 04 — API Protection
 - [ ] Protected Endpoints
-- [ ] Anonymous vs Authenticated Access
+- [ ] Public Endpoints
 - [ ] Authenticated User Context
-- [ ] Role-Based API Authorization
-- [ ] Object-Level API Permissions
-- [ ] Custom Permission Integration
-4. JWT Security
+- [ ] Role-Based Authorization
+- [ ] Admin Permissions
+- [ ] Customer Permissions
+- [ ] Object-Level Permissions
+- [ ] Ownership Validation
+- [ ] Custom Permission Classes
+- [ ] Authentication Error Handling
+Module 05 — JWT Security
 - [ ] Token Expiration
 - [ ] Refresh Token Protection
-- [ ] Token Storage Considerations
-- [ ] HTTPS Requirement in Production
-- [ ] Secure Cookie Considerations
-- [ ] XSS and CSRF Trade-offs
+- [ ] Token Storage Strategy
+- [ ] HTTPS Requirement
+- [ ] Secure Cookies
+- [ ] HttpOnly Cookies
+- [ ] SameSite Cookies
+- [ ] XSS
+- [ ] CSRF
+- [ ] CORS
 - [ ] Secret Key Management
 - [ ] Token Revocation
 - [ ] Brute-Force Protection
-- [ ] Authentication Error Handling
-5. JWT Testing
+- [ ] Rate Limiting
+- [ ] Password Security
+- [ ] OWASP Authentication Risks
+Module 06 — JWT Testing
 - [ ] Token Obtain Tests
 - [ ] Token Refresh Tests
+- [ ] Token Verify Tests
 - [ ] Expired Token Tests
 - [ ] Invalid Token Tests
 - [ ] Blacklisted Token Tests
-- [ ] Protected API Tests
+- [ ] Logout Tests
+- [ ] Protected Endpoint Tests
 - [ ] Role-Based Access Tests
-Output
-- [ ] JWT Authentication System
-- [ ] Protected REST APIs
+- [ ] Ownership Tests
+- [ ] Brute-Force Protection Tests
+Milestone 11 Final Output
+- [ ] Secure JWT Authentication
+- [ ] Protected ShopSphere APIs
 - [ ] Refresh and Logout Flow
-- [ ] Role-Based API Authorization
-- [ ] JWT Security Tests
+- [ ] Role-Based Authorization
+- [ ] Authentication Security Tests
 
----
+🟢 Milestone 12 — Linux, Networking & Web Server Fundamentals
+Priority 5
+Main Goal: Django application কীভাবে Linux server-এ চলে, request কীভাবে server-এ আসে এবং response কীভাবে user-এর কাছে যায়, তা বুঝতে পারা।
 
-## 🟢 Milestone 12 — Testing
+আপনি WSL2 Ubuntu ব্যবহার করছেন, তাই প্রথমে Ubuntu-তে practical করবেন। পরে remote Linux server-এ একই কাজ করবেন।
+Module 01 — Linux Fundamentals
+- [ ] Linux Architecture
+- [ ] Linux Kernel
+- [ ] Shell and Terminal
+- [ ] Linux File System
+- [ ] Root Directory
+- [ ] Home Directory
+- [ ] Absolute and Relative Paths
+- [ ] File vs Directory
+- [ ] File Operations
+- [ ] Directory Operations
+- [ ] Hidden Files
+- [ ] File Permissions
+- [ ] Read, Write, Execute
+- [ ] Users and Groups
+- [ ] Root User
+- [ ] sudo
+- [ ] Environment Variables
+- [ ] PATH Variable
+Module 02 — Linux Commands
+- [ ] pwd
+- [ ] ls
+- [ ] cd
+- [ ] mkdir
+- [ ] touch
+- [ ] cp
+- [ ] mv
+- [ ] rm
+- [ ] cat
+- [ ] less
+- [ ] head
+- [ ] tail
+- [ ] grep
+- [ ] find
+- [ ] chmod
+- [ ] chown
+- [ ] ps
+- [ ] top
+- [ ] kill
+- [ ] df
+- [ ] du
+- [ ] free
+- [ ] curl
+- [ ] wget
+Module 03 — Process & Service Management
+- [ ] Process Fundamentals
+- [ ] Process ID
+- [ ] Foreground vs Background
+- [ ] Process Signals
+- [ ] Process Monitoring
+- [ ] Service Fundamentals
+- [ ] systemd
+- [ ] systemctl
+- [ ] Journal Logs
+- [ ] Cron Jobs
+- [ ] Bash Scripting
+- [ ] Shell Environment
+Module 04 — Networking Fundamentals
+- [ ] Computer Networking Introduction
+- [ ] Client–Server Architecture
+- [ ] IP Address
+- [ ] Public vs Private IP
+- [ ] IPv4 and IPv6
+- [ ] DNS
+- [ ] Domain Name
+- [ ] Port
+- [ ] TCP
+- [ ] UDP
+- [ ] HTTP
+- [ ] HTTPS
+- [ ] TLS/SSL Fundamentals
+- [ ] Request and Response
+- [ ] Network Socket
+- [ ] Firewall
+- [ ] SSH
+- [ ] DNS Resolution
+- [ ] Reverse Proxy
+Module 05 — Web Server Architecture
+- [ ] Web Server vs Application Server
+- [ ] WSGI Fundamentals
+- [ ] ASGI Fundamentals
+- [ ] Gunicorn
+- [ ] Nginx
+- [ ] Reverse Proxy
+- [ ] Static File Serving
+- [ ] Media File Serving
+- [ ] Worker Processes
+- [ ] Server Logs
+- [ ] Server Configuration
+Module 06 — Practical Deployment Lab
+- [ ] Ubuntu server setup
+- [ ] SSH connection
+- [ ] Linux user configuration
+- [ ] Python environment setup
+- [ ] Django production configuration
+- [ ] Gunicorn configuration
+- [ ] Nginx configuration
+- [ ] Static file configuration
+- [ ] HTTPS configuration
+- [ ] Firewall configuration
+- [ ] Server log inspection
+- [ ] Failed service debugging
+- [ ] Application restart and recovery
+Final Output: ShopSphere-এর production server architecture নিজে explain এবং troubleshoot করতে পারবেন।
+🟢 Milestone 13 — Docker & Containerization
+Priority 6
+Main Goal: Application, database এবং প্রয়োজনীয় services-কে reproducible container environment-এ চালানো শেখা।
+Module 01 — Container Fundamentals
+- [ ] What Is Virtualization?
+- [ ] What Is Containerization?
+- [ ] Virtual Machine vs Container
+- [ ] Docker Introduction
+- [ ] Docker Architecture
+- [ ] Docker Engine
+- [ ] Docker Client
+- [ ] Docker Daemon
+- [ ] Docker Registry
+- [ ] Docker Hub
+- [ ] Image vs Container
+- [ ] Container Lifecycle
+- [ ] Container Isolation
+- [ ] Container Networking
+Module 02 — Docker Commands
+- [ ] docker version
+- [ ] docker info
+- [ ] docker images
+- [ ] docker pull
+- [ ] docker build
+- [ ] docker run
+- [ ] docker ps
+- [ ] docker stop
+- [ ] docker start
+- [ ] docker restart
+- [ ] docker rm
+- [ ] docker rmi
+- [ ] docker logs
+- [ ] docker exec
+- [ ] docker inspect
+- [ ] docker stats
+Module 03 — Dockerfile
+- [ ] Dockerfile Fundamentals
+- [ ] Base Image
+- [ ] FROM
+- [ ] WORKDIR
+- [ ] COPY
+- [ ] RUN
+- [ ] ENV
+- [ ] EXPOSE
+- [ ] CMD
+- [ ] ENTRYPOINT
+- [ ] Build Context
+- [ ] Docker Layers
+- [ ] Layer Caching
+- [ ] .dockerignore
+- [ ] Multi-Stage Build
+- [ ] Non-Root Container User
+Module 04 — Docker Compose
+- [ ] What Is Docker Compose?
+- [ ] Compose File Structure
+- [ ] Services
+- [ ] Networks
+- [ ] Volumes
+- [ ] Environment Variables
+- [ ] depends_on
+- [ ] Health Checks
+- [ ] Service Dependencies
+- [ ] Container Communication
+- [ ] Persistent Storage
+- [ ] Compose Profiles
+Module 05 — ShopSphere Docker Practical
+- [ ] Create ShopSphere Dockerfile
+- [ ] Create .dockerignore
+- [ ] Configure Django container
+- [ ] Configure PostgreSQL container
+- [ ] Configure Docker Compose
+- [ ] Configure environment variables
+- [ ] Configure persistent database volume
+- [ ] Configure container network
+- [ ] Run migrations
+- [ ] Collect static files
+- [ ] Run Gunicorn
+- [ ] Configure production settings
+- [ ] Test API from outside container
+- [ ] Inspect logs
+- [ ] Debug container errors
+- [ ] Restart containers
+- [ ] Verify database persistence
+Module 06 — Docker Security & Production
+- [ ] Non-Root Containers
+- [ ] Secrets Management
+- [ ] Image Version Pinning
+- [ ] Minimal Base Images
+- [ ] Image Vulnerability Scanning
+- [ ] Container Resource Limits
+- [ ] Health Checks
+- [ ] Production vs Development Compose
+- [ ] Container Backup Strategy
+Final Output:
+- [ ] Production-oriented Dockerfile
+- [ ] Docker Compose configuration
+- [ ] Django + PostgreSQL container setup
+- [ ] Persistent data configuration
+- [ ] Container troubleshooting documentation
+🟢 Milestone 14 — Testing, Debugging & Software Quality
+Priority 7
+Main Goal: নিজের code-এর correctness প্রমাণ করা, bug খুঁজে বের করা এবং production-quality software maintain করা।
 
-**Status:** ⬜ Not Started
-
-### Topics
-
-1. Testing Fundamentals
-- [ ] Software Testing Fundamentals
+এই milestone-এ বিশেষ গুরুত্ব দেবেন। কারণ শুধু feature implement করা একজন ভালো Backend Engineer হওয়ার জন্য যথেষ্ট নয়।
+Module 01 — Software Testing Fundamentals
+- [ ] What Is Software Testing?
+- [ ] Why Testing Is Needed
+- [ ] Manual vs Automated Testing
 - [ ] Unit Testing
 - [ ] Integration Testing
 - [ ] Functional Testing
 - [ ] Regression Testing
+- [ ] End-to-End Testing
+- [ ] Smoke Testing
+- [ ] Test Case
+- [ ] Test Scenario
+- [ ] Test Suite
 - [ ] Test Coverage
+- [ ] Test Isolation
 - [ ] Test Pyramid
-- [ ] Test Fixtures
-- [ ] Arrange-Act-Assert Pattern
-- [ ] Test-Driven Development (TDD) Introduction
-2. Django Testing
-- [ ] Django Test Framework
-- [ ] SimpleTestCase
+- [ ] Positive Testing
+- [ ] Negative Testing
+- [ ] Edge Case Testing
+- [ ] Boundary Value Testing
+Module 02 — Python Testing
+- [ ] Python unittest
 - [ ] TestCase
-- [ ] TransactionTestCase
-- [ ] Test Client
-- [ ] Model Testing
-- [ ] Form Testing
-- [ ] View Testing
-- [ ] URL Testing
-- [ ] Template / Response Testing
-- [ ] Authentication Testing
-- [ ] Authorization Testing
-3. Service & Database Testing
-- [ ] Service Function Testing
-- [ ] Business Rule Testing
-- [ ] Database Constraint Testing
-- [ ] Transaction Testing
-- [ ] Rollback Testing
-- [ ] Signal Testing
-- [ ] on_commit() Testing
-- [ ] Concurrency Testing Fundamentals
-- [ ] Inventory Consistency Testing
-4. Integration Testing
-- [ ] Registration and Login
-- [ ] Product Management
-- [ ] File Upload and Cleanup
-- [ ] Review Workflow
-- [ ] RBAC and Object Permissions
-- [ ] Inventory Workflow
-- [ ] Cart and Wishlist
-- [ ] Checkout Workflow
-- [ ] Order Processing
-- [ ] Payment Workflow
-- [ ] Coupon Validation
-- [ ] Invoice Generation
-- [ ] Cancellation and Stock Restoration
-- [ ] Refund Workflow (When Implemented)
-5. API Testing
-- [ ] DRF APIClient
-- [ ] Serializer Testing
-- [ ] APIView Testing
-- [ ] Generic View Testing
-- [ ] ViewSet Testing
-- [ ] Router / URL Testing
-- [ ] API Permission Testing
-- [ ] JWT Authentication Testing
-- [ ] Pagination Testing
-- [ ] Filtering and Search Testing
-- [ ] API Error Response Testing
-6. External Service & Background Task Testing
+- [ ] Test Methods
+- [ ] Assertions
+- [ ] setUp()
+- [ ] tearDown()
+- [ ] setUpClass()
 - [ ] Mocking Fundamentals
-- [ ] Mock External API Calls
-- [ ] Payment Callback / IPN Testing
-- [ ] Idempotency Testing
-- [ ] Duplicate Request Testing
-- [ ] Email Testing
-- [ ] Celery Task Testing
-- [ ] Retry and Failure Testing
-- [ ] WebSocket Testing
-- [ ] Delivery Tracking Testing
-7. Testing Tools
-- [ ] pytest Fundamentals
+- [ ] unittest.mock
+- [ ] patch()
+- [ ] MagicMock
+- [ ] Exception Testing
+- [ ] Test Discovery
+Module 03 — Django Testing
+- [ ] Django TestCase
+- [ ] SimpleTestCase
+- [ ] TransactionTestCase
+- [ ] Test Database
+- [ ] Database Fixtures
+- [ ] Model Tests
+- [ ] Model Validation Tests
+- [ ] Manager Tests
+- [ ] QuerySet Tests
+- [ ] Authentication Tests
+- [ ] Permission Tests
+- [ ] Middleware Tests
+- [ ] Signal Tests
+- [ ] Transaction Tests
+Module 04 — DRF API Testing
+- [ ] APITestCase
+- [ ] APIClient
+- [ ] APIRequestFactory
+- [ ] Force Authentication
+- [ ] API Response Testing
+- [ ] HTTP Status Testing
+- [ ] JSON Response Testing
+- [ ] Serializer Validation Testing
+- [ ] Authentication Testing
+- [ ] Permission Testing
+- [ ] Ownership Testing
+- [ ] Pagination Testing
+- [ ] Filtering Testing
+- [ ] Error Response Testing
+- [ ] Throttling Testing
+Module 05 — Pytest & Advanced Testing
+- [ ] Pytest Fundamentals
+- [ ] Test Functions
+- [ ] Assertions
+- [ ] Fixtures
+- [ ] Fixture Scope
+- [ ] Parametrization
+- [ ] Markers
 - [ ] pytest-django
-- [ ] Factory Boy
+- [ ] Factory Boy Fundamentals
+- [ ] Test Data Factories
+- [ ] Mocking External Services
 - [ ] Coverage.py
-- [ ] Postman
-- [ ] Test Data Management
+- [ ] Test Coverage Reports
 - [ ] Continuous Test Execution
-8. Quality & Regression
-- [ ] Run Full Test Suite
-- [ ] Identify and Fix Regressions
-- [ ] Review Test Coverage
-- [ ] Remove Fragile Tests
-- [ ] Test Critical Permission Boundaries
-- [ ] Test Failure and Recovery Paths
-- [ ] Document Test Commands and Results
-Output
-- [ ] Complete Automated Test Suite
-- [ ] Unit and Integration Test Coverage
-- [ ] API Test Coverage
-- [ ] Transaction and Payment Test Coverage
-- [ ] Regression Testing Workflow
+Module 06 — ShopSphere Testing Architecture
+Accounts
+- [ ] Registration Tests
+- [ ] Login Tests
+- [ ] Profile Tests
+- [ ] Password Change Tests
+- [ ] Authentication Tests
+- [ ] Permission Tests
+Products & Categories
+- [ ] Product CRUD Tests
+- [ ] Product Search Tests
+- [ ] Product Filtering Tests
+- [ ] Product Pagination Tests
+- [ ] Category CRUD Tests
+- [ ] Admin Permission Tests
+- [ ] Validation Tests
+Carts
+- [ ] Add Cart Item Tests
+- [ ] Update Quantity Tests
+- [ ] Remove Item Tests
+- [ ] Clear Cart Tests
+- [ ] Stock Validation Tests
+- [ ] Cart Ownership Tests
+- [ ] Inactive Product Tests
+Orders
+- [ ] Checkout Tests
+- [ ] Order Creation Tests
+- [ ] Order History Tests
+- [ ] Order Detail Tests
+- [ ] Cancellation Tests
+- [ ] Status Transition Tests
+- [ ] Stock Deduction Tests
+- [ ] Stock Restoration Tests
+- [ ] Coupon Tests
+- [ ] Shipping Calculation Tests
+- [ ] Tax Calculation Tests
+- [ ] Transaction Rollback Tests
+- [ ] Concurrent Order Tests
+Payment
+- [ ] Payment Creation Tests
+- [ ] Payment Verification Tests
+- [ ] Duplicate Callback Tests
+- [ ] Failed Payment Tests
+- [ ] Payment Status Tests
+- [ ] Mock Gateway Tests
+Module 07 — Debugging & Code Quality
+Theory
+- [ ] Debugging Fundamentals
+- [ ] Reading Python Tracebacks
+- [ ] Exception Analysis
+- [ ] Breakpoints
+- [ ] Logging
+- [ ] Debugging Database Queries
+- [ ] Debugging API Requests
+- [ ] Root Cause Analysis
+- [ ] Code Smells
+- [ ] Refactoring
+- [ ] Technical Debt
+- [ ] PEP 8
+- [ ] SOLID Principles
+- [ ] DRY
+- [ ] KISS
+- [ ] Separation of Concerns
+- [ ] Static Code Analysis
+- [ ] Linting
+- [ ] Formatting
+Practical
+- [ ] ShopSphere traceback analysis
+- [ ] Logging configuration
+- [ ] Python debugger ব্যবহার
+- [ ] Ruff configuration
+- [ ] Code formatting
+- [ ] Duplicate code refactor
+- [ ] Complex function refactor
+- [ ] Test failure debugging
+- [ ] Coverage report generate
+- [ ] CI pipeline-এ test run
+Module 08 — Testing in Production Workflow
+- [ ] Development Testing
+- [ ] Staging Testing
+- [ ] Production Smoke Testing
+- [ ] Regression Testing Before Release
+- [ ] Database Migration Testing
+- [ ] Deployment Verification
+- [ ] Health Check Testing
+- [ ] Rollback Testing
+- [ ] Production Error Investigation
+Milestone 14 Final Output
+- [ ] ShopSphere Automated Test Suite
+- [ ] Unit and Integration Tests
+- [ ] API Permission and Security Tests
+- [ ] Order and Transaction Tests
+- [ ] Test Coverage Report
+- [ ] Debugging Documentation
+- [ ] CI-Compatible Test Suite
 
----
 
-## 🟢 Milestone 13 — Delivery Management & Live GPS Tracking
-1. Delivery Management
-- [ ] Deliveries App Setup
-- [ ] Delivery Model
-- [ ] Rider Management
-- [ ] Rider Profile
-- [ ] Rider Assignment
-- [ ] Delivery Status Management
-- [ ] Tracking ID Generation
-- [ ] Delivery History
-- [ ] Delivery Permission Rules
-- [ ] Delivery Workflow Testing
-2. GPS & Location Tracking
-- [ ] Browser Geolocation API
-- [ ] Latitude and Longitude
-- [ ] Requesting Location Permission
-- [ ] GPS Location Collection
-- [ ] Rider Location Update API
-- [ ] Location Storage
-- [ ] Location Update Validation
-- [ ] Location Update Frequency
-- [ ] Customer Tracking Page
-- [ ] Delivery Tracking URL
-- [ ] Location Privacy and Access Control
-3. Map & ETA Integration
-- [ ] Map API Fundamentals
-- [ ] Map Integration
-- [ ] Geocoding
-- [ ] Reverse Geocoding
-- [ ] Map Markers
-- [ ] Rider Location on Map
-- [ ] Delivery Destination on Map
-- [ ] Route Display
-- [ ] Distance Calculation
-- [ ] Estimated Time of Arrival (ETA)
-- [ ] API Usage Limits and Key Protection
-4. Background Processing --- Celery
-- [ ] Synchronous vs Asynchronous Processing
+🟢 Milestone 15 — Redis, Caching & Background Task Processing
+Priority 1
+Main Goal: Application-এর performance উন্নত করা এবং slow operations background-এ execute করা শেখা।
+Module 01 — Caching Fundamentals
+- [ ] What Is Caching?
+- [ ] Why Caching Is Needed
+- [ ] Cache Hit and Cache Miss
+- [ ] Cache Expiration
+- [ ] Time to Live (TTL)
+- [ ] Cache Invalidation
+- [ ] Cache Eviction
+- [ ] Cache Consistency
+- [ ] Cache-Aside Pattern
+- [ ] Write-Through Cache
+- [ ] Write-Behind Cache
+- [ ] Distributed Caching
+- [ ] Cache Stampede
+- [ ] Cache Penetration
+Module 02 — Redis Fundamentals
+- [ ] What Is Redis?
+- [ ] Redis Architecture
+- [ ] In-Memory Data Storage
+- [ ] Redis vs PostgreSQL
+- [ ] Redis CLI
+- [ ] Redis Keys
+- [ ] Strings
+- [ ] Lists
+- [ ] Sets
+- [ ] Sorted Sets
+- [ ] Hashes
+- [ ] Expiration
+- [ ] Persistence Fundamentals
+- [ ] Redis Transactions
+- [ ] Redis Pub/Sub
+- [ ] Redis Security
+Module 03 — Django Redis Integration
+- [ ] Django Cache Framework
+- [ ] Redis Cache Backend
+- [ ] Cache Configuration
+- [ ] Low-Level Cache API
+- [ ] Per-View Cache
+- [ ] Template Fragment Cache
+- [ ] Cache Key Design
+- [ ] Cache Invalidation Strategy
+- [ ] Cache Testing
+Practical — ShopSphere
+- [ ] Cache Product List
+- [ ] Cache Category List
+- [ ] Cache Product Details
+- [ ] Invalidate cache after product update
+- [ ] Cache expiration experiment
+- [ ] Compare cached and uncached response performance
+Module 04 — Asynchronous Processing
+- [ ] Synchronous vs Asynchronous
+- [ ] Blocking vs Non-Blocking
 - [ ] Background Task Fundamentals
-- [ ] Celery Architecture
-- [ ] Redis as Message Broker
-- [ ] Celery Installation
-- [ ] Celery Configuration
-- [ ] Celery Application Setup
-- [ ] Celery Tasks
-- [ ] Celery Workers
-- [ ] Task Queue Fundamentals
+- [ ] Message Queue
+- [ ] Task Queue
+- [ ] Producer and Consumer
+- [ ] Worker Process
 - [ ] Task Scheduling
-- [ ] Celery Beat
 - [ ] Task Retry
+- [ ] Task Timeout
+- [ ] Task Idempotency
+Module 05 — Celery
+- [ ] What Is Celery?
+- [ ] Celery Architecture
+- [ ] Celery Broker
+- [ ] Celery Worker
+- [ ] Celery Result Backend
+- [ ] Celery Configuration
+- [ ] Shared Task
+- [ ] Task Retry
+- [ ] Retry with Backoff
 - [ ] Task Failure Handling
-- [ ] Task Timeouts
-- [ ] Idempotent Tasks
+- [ ] Celery Beat
+- [ ] Periodic Tasks
 - [ ] Task Monitoring
-- [ ] Post-Commit Task Dispatch
-5. Real-Time Communication
-- [ ] ASGI Fundamentals
-- [ ] WSGI vs ASGI
-- [ ] Django Channels
-- [ ] WebSocket Fundamentals
-- [ ] HTTP vs WebSocket
-- [ ] Channels Installation
-- [ ] WebSocket Consumers
-- [ ] WebSocket Routing
-- [ ] Channel Layers
-- [ ] Redis Channel Layer
-- [ ] WebSocket Authentication
-- [ ] Connection Lifecycle
-- [ ] Real-Time Location Updates
-- [ ] Customer Live Tracking Interface
-- [ ] Reconnection and Failure Handling
-6. Notification System
-- [ ] Notifications App Setup
-- [ ] Notification Model
-- [ ] Notification Templates
-- [ ] In-App Notifications
-- [ ] Order Confirmation Notification
-- [ ] Payment Confirmation Notification
-- [ ] Order Status Notifications
-- [ ] Rider Assignment Notification
-- [ ] Out-for-Delivery Notification
-- [ ] Delivery Confirmation Notification
-- [ ] Email Integration
-- [ ] SMS Gateway Integration
-- [ ] WhatsApp Business API Integration
-- [ ] Background Notification Tasks
-- [ ] Notification Retry and Failure Handling
-- [ ] Notification Preferences and Access Control
-7. Integration & Testing
-- [ ] Order-to-Delivery Workflow
-- [ ] Rider Assignment Workflow
-- [ ] GPS Update API Testing
-- [ ] WebSocket Integration Testing
-- [ ] Celery Task Testing
-- [ ] Notification Delivery Testing
-- [ ] Location Privacy Testing
-- [ ] Failure and Recovery Testing
-Output
-- [ ] Delivery Management System
-- [ ] Rider Assignment System
-- [ ] GPS-Based Delivery Tracking
-- [ ] Real-Time WebSocket Updates
-- [ ] Celery Background Processing
-- [ ] Automated Notification System
-
----
-
-## 🟢 Milestone 14 — Production Deployment & DevOps
-
-**Status:** ⬜ Not Started
-
-### Topics
-1. Linux & Server Management
-- [ ] Linux Server Fundamentals
-- [ ] VPS / Server Setup
-- [ ] SSH Configuration
-- [ ] SSH Key Authentication
-- [ ] Linux Users and Groups
-- [ ] File and Directory Permissions
-- [ ] Process Management
-- [ ] Service Management (systemd)
-- [ ] Package Management
-- [ ] Environment Configuration
-- [ ] Firewall Fundamentals
-- [ ] Server Security Basics
-2. Django Production Configuration
-- [ ] Development vs Production Settings
-- [ ] Environment Variables
-- [ ] .env Management
-- [ ] DEBUG=False
-- [ ] ALLOWED_HOSTS
-- [ ] CSRF_TRUSTED_ORIGINS
-- [ ] Secret Key Management
-- [ ] Static Files Configuration
-- [ ] Media Files Configuration
-- [ ] Production Database Configuration
-- [ ] Logging Configuration
-- [ ] Error Handling
-- [ ] Django Deployment Checklist
-- [ ] Production Security Settings
-3. Application & Web Servers
-- [ ] WSGI Fundamentals
-- [ ] ASGI Fundamentals
-- [ ] Gunicorn
-- [ ] Uvicorn
-- [ ] Nginx
-- [ ] Reverse Proxy
-- [ ] Application Server Configuration
-- [ ] Static and Media Serving
-- [ ] Domain Configuration
-- [ ] DNS Fundamentals
-- [ ] HTTPS / SSL Configuration
-- [ ] WebSocket Proxy Configuration
-4. Docker & Containerization
-- [ ] Container Fundamentals
-- [ ] Docker Installation
-- [ ] Docker Images
-- [ ] Docker Containers
-- [ ] Dockerfile
-- [ ] Docker Build
-- [ ] Docker Compose
-- [ ] Docker Volumes
-- [ ] Docker Networks
-- [ ] Environment Variables in Containers
-- [ ] Django Container
-- [ ] PostgreSQL Container
-- [ ] Redis Container
-- [ ] Celery Worker Container
-- [ ] Celery Beat Container
-- [ ] Container Logs
-- [ ] Health Checks
-- [ ] Development vs Production Compose Configuration
-5. CI/CD & Automation
-- [ ] CI/CD Fundamentals
+Practical — ShopSphere
+- [ ] Order Confirmation Email
+- [ ] Invoice Generation
+- [ ] Product Stock Alert
+- [ ] Scheduled Reports
+- [ ] Failed Task Retry
+- [ ] Periodic Cleanup Tasks
+- [ ] Celery + Redis Docker Integration
+Final Output: Redis caching এবং Celery background task system-সহ উন্নত ShopSphere।
+🟢 Milestone 16 — Payment Gateway & External API Integration
+Priority 2
+Main Goal: External services-এর সঙ্গে secure ও reliable communication তৈরি করা।
+Module 01 — External API Fundamentals
+- [ ] What Is a Third-Party API?
+- [ ] API Integration Lifecycle
+- [ ] HTTP Client
+- [ ] Python Requests
+- [ ] GET, POST, PUT, PATCH, DELETE
+- [ ] Request Headers
+- [ ] API Authentication
+- [ ] API Keys
+- [ ] Bearer Tokens
+- [ ] Request Timeout
+- [ ] Connection Timeout
+- [ ] Retry Strategy
+- [ ] Exponential Backoff
+- [ ] Rate Limits
+- [ ] API Error Handling
+- [ ] External API Response Validation
+Module 02 — Payment Fundamentals
+- [ ] Payment Lifecycle
+- [ ] Payment Authorization
+- [ ] Payment Capture
+- [ ] Payment Verification
+- [ ] Payment Settlement
+- [ ] Payment Failure
+- [ ] Payment Refund
+- [ ] Payment Status
+- [ ] Payment Reference
+- [ ] Transaction ID
+- [ ] Payment Reconciliation
+- [ ] Idempotent Payment Processing
+- [ ] Duplicate Payment Prevention
+Module 03 — Payment Gateway Architecture
+- [ ] Payment Gateway Introduction
+- [ ] Payment Initiation
+- [ ] Gateway Redirect
+- [ ] Success Callback
+- [ ] Failure Callback
+- [ ] Cancellation Callback
+- [ ] Server-to-Server Validation
+- [ ] Webhook Fundamentals
+- [ ] Webhook Signature Verification
+- [ ] Duplicate Webhook Handling
+- [ ] Payment Retry
+- [ ] Refund Workflow
+- [ ] Gateway Error Handling
+Module 04 — Practical ShopSphere Integration
+- [ ] SSLCommerz Sandbox Setup
+- [ ] Payment Service Architecture
+- [ ] Payment Initiation Endpoint
+- [ ] Payment Success Endpoint
+- [ ] Payment Failure Endpoint
+- [ ] Server-Side Payment Validation
+- [ ] Payment Status Update
+- [ ] Duplicate Callback Prevention
+- [ ] Payment and Order Consistency
+- [ ] Refund Workflow
+- [ ] Mock Gateway Tests
+- [ ] Payment Integration Documentation
+Final Output: ShopSphere-এর verified payment workflow।
+🟢 Milestone 17 — CI/CD, Monitoring & Production Maintenance
+Priority 3
+Main Goal: Code push থেকে automated testing, build এবং deployment পর্যন্ত professional workflow তৈরি করা।
+Module 01 — CI/CD Fundamentals
+- [ ] What Is CI?
+- [ ] What Is CD?
 - [ ] Continuous Integration
-- [ ] Continuous Delivery / Deployment
-- [ ] GitHub Actions Fundamentals
-- [ ] Automated Test Workflow
-- [ ] Lint / Quality Check Workflow
+- [ ] Continuous Delivery
+- [ ] Continuous Deployment
 - [ ] Build Pipeline
 - [ ] Deployment Pipeline
-- [ ] Environment Separation
-- [ ] Secrets Management
+- [ ] Pipeline Stages
+- [ ] Automated Testing
+- [ ] Build Artifacts
+- [ ] Deployment Strategies
+- [ ] Rollback Strategy
+Module 02 — GitHub Actions
+- [ ] GitHub Actions Fundamentals
+- [ ] Workflow
+- [ ] Workflow Triggers
+- [ ] Events
+- [ ] Jobs
+- [ ] Steps
+- [ ] Actions
+- [ ] Runners
+- [ ] Secrets
+- [ ] Environment Variables
+- [ ] Workflow Dependencies
+- [ ] Matrix Builds
+- [ ] Artifacts
+- [ ] Caching Dependencies
+Module 03 — Automated ShopSphere Pipeline
+- [ ] GitHub Actions Configuration
+- [ ] Python Environment Setup
+- [ ] Dependency Installation
+- [ ] Linting
+- [ ] Automated Unit Tests
+- [ ] Integration Tests
+- [ ] PostgreSQL Test Service
+- [ ] Docker Build
+- [ ] Build Verification
+- [ ] Deployment Trigger
 - [ ] Deployment Failure Handling
-6. Production Operations
-- [ ] VPS Deployment
-- [ ] Database Deployment
-- [ ] Application Deployment
-- [ ] Static File Deployment
-- [ ] Media Storage Strategy
-- [ ] Domain and HTTPS Setup
-- [ ] Celery Worker Deployment
-- [ ] Celery Beat Deployment
-- [ ] Redis Deployment
-- [ ] Production Smoke Testing
-- [ ] Monitoring Fundamentals
-- [ ] Application and Server Logs
-- [ ] Error Monitoring
-- [ ] Database Backup
-- [ ] Backup Restore Drill
-- [ ] Recovery Planning
-- [ ] Update and Rollback Procedure
-7. Final Production Verification
-- [ ] DEBUG=False Verified
-- [ ] Secrets Not Committed to Git
-- [ ] HTTPS Verified
-- [ ] Authentication and Permissions Verified
-- [ ] Payment Sandbox / Live Readiness Reviewed
-- [ ] Database Backup Verified
-- [ ] Static and Media Files Verified
-- [ ] Background Tasks Verified
-- [ ] WebSocket Verified (if deployed)
-- [ ] Automated Tests Passing
-- [ ] Logs and Error Monitoring Working
-- [ ] Deployment Documentation Complete
-Output
-- [ ] Dockerized ShopSphere
-- [ ] Production Server Configuration
-- [ ] CI/CD Pipeline
-- [ ] Background Task Deployment
-- [ ] Secure HTTPS Deployment
-- [ ] Backup and Recovery Procedure
-- [ ] Production-Oriented E-commerce Backend
+Module 04 — Logging & Monitoring
+- [ ] Application Logging
+- [ ] Log Levels
+- [ ] DEBUG
+- [ ] INFO
+- [ ] WARNING
+- [ ] ERROR
+- [ ] CRITICAL
+- [ ] Structured Logging
+- [ ] Request Logging
+- [ ] Error Tracking
+- [ ] Performance Monitoring
+- [ ] Uptime Monitoring
+- [ ] Health Checks
+- [ ] Database Monitoring
+- [ ] Alerting Fundamentals
+Module 05 — Production Maintenance
+- [ ] Production Incident
+- [ ] Incident Investigation
+- [ ] Root Cause Analysis
+- [ ] Database Backup Automation
+- [ ] Restore Verification
+- [ ] Deployment Rollback
+- [ ] Application Recovery
+- [ ] Server Resource Monitoring
+- [ ] Error Log Investigation
+- [ ] Maintenance Documentation
+Final Output: Automated CI/CD pipeline এবং production monitoring system।
+🟢 Milestone 18 — Backend Security Engineering
+Priority 4
+Main Goal: Application, API, user data এবং business operations নিরাপদ রাখা।
+Module 01 — Web Security Fundamentals
+- [ ] Security Fundamentals
+- [ ] CIA Triad
+- [ ] Authentication
+- [ ] Authorization
+- [ ] Confidentiality
+- [ ] Integrity
+- [ ] Availability
+- [ ] Principle of Least Privilege
+- [ ] Defense in Depth
+- [ ] Threat Modeling
+- [ ] Attack Surface
+Module 02 — OWASP Web Security
+- [ ] OWASP Top 10
+- [ ] Broken Access Control
+- [ ] Security Misconfiguration
+- [ ] Cryptographic Failures
+- [ ] Injection
+- [ ] Authentication Failures
+- [ ] Security Logging Failures
+- [ ] Server-Side Request Forgery (SSRF)
+- [ ] Cross-Site Scripting (XSS)
+- [ ] Cross-Site Request Forgery (CSRF)
+- [ ] SQL Injection
+- [ ] Insecure Direct Object Reference (IDOR)
+Module 03 — Django & API Security
+- [ ] Django Security Settings
+- [ ] CSRF Protection
+- [ ] CORS Configuration
+- [ ] Secure Cookies
+- [ ] HTTPS
+- [ ] Password Hashing
+- [ ] Secret Management
+- [ ] API Permissions
+- [ ] Object Ownership Validation
+- [ ] Input Validation
+- [ ] File Upload Security
+- [ ] Rate Limiting
+- [ ] Brute-Force Protection
+- [ ] Sensitive Data Exposure
+- [ ] Secure Error Responses
+Module 04 — ShopSphere Security Audit
+- [ ] Accounts API Security Audit
+- [ ] Product API Security Audit
+- [ ] Cart Ownership Audit
+- [ ] Order Ownership Audit
+- [ ] Admin Permission Audit
+- [ ] Payment Endpoint Audit
+- [ ] File Upload Validation
+- [ ] JWT Security Audit
+- [ ] Environment Secrets Audit
+- [ ] Security Test Cases
+- [ ] Security Findings Documentation
+Final Output: ShopSphere Security Audit Report এবং improved application security।
+🟢 Milestone 19 — System Design & Scalable Backend Architecture
+Priority 5
+Main Goal: শুধু endpoint implement নয়, একটি complete backend system কীভাবে design করতে হয়, তা শেখা।
+Module 01 — System Design Fundamentals
+- [ ] What Is System Design?
+- [ ] Functional Requirements
+- [ ] Non-Functional Requirements
+- [ ] Scalability
+- [ ] Reliability
+- [ ] Availability
+- [ ] Maintainability
+- [ ] Performance
+- [ ] Latency
+- [ ] Throughput
+- [ ] Bottlenecks
+- [ ] Single Point of Failure
+- [ ] Capacity Planning
+Module 02 — Application Architecture
+- [ ] Monolithic Architecture
+- [ ] Modular Monolith
+- [ ] Microservices Architecture
+- [ ] Layered Architecture
+- [ ] Service-Oriented Architecture
+- [ ] API Gateway
+- [ ] Reverse Proxy
+- [ ] Load Balancing
+- [ ] Horizontal Scaling
+- [ ] Vertical Scaling
+- [ ] Stateless Application
+- [ ] Database Scaling
+Module 03 — Distributed Systems Fundamentals
+- [ ] Distributed System
+- [ ] Network Failure
+- [ ] Partial Failure
+- [ ] Consistency
+- [ ] Availability
+- [ ] Partition Tolerance
+- [ ] CAP Theorem
+- [ ] Eventual Consistency
+- [ ] Message Queue
+- [ ] Event-Driven Architecture
+- [ ] Distributed Transactions
+- [ ] Saga Pattern Fundamentals
+- [ ] Idempotency
+- [ ] Retry and Timeout
+Module 04 — System Design Components
+- [ ] Database Selection
+- [ ] Database Replication
+- [ ] Read Replica
+- [ ] Database Sharding
+- [ ] Caching Layer
+- [ ] Load Balancer
+- [ ] Message Broker
+- [ ] Background Workers
+- [ ] Object Storage
+- [ ] CDN Fundamentals
+- [ ] Search Engine Fundamentals
+Module 05 — Practical System Design
+- [ ] Design an E-commerce Backend
+- [ ] Design User Authentication
+- [ ] Design Product Catalog
+- [ ] Design Shopping Cart
+- [ ] Design Order Processing
+- [ ] Design Payment System
+- [ ] Design Inventory Management
+- [ ] Design Notification System
+- [ ] Design File Upload System
+- [ ] Design Reporting System
+Final Output: ShopSphere-এর complete system architecture diagram, API architecture এবং scalability proposal।
+🟢 Milestone 20 — Cloud Computing & Infrastructure
+Priority 6
+Main Goal: Cloud infrastructure-এ Django application deploy, operate এবং maintain করা।
+Module 01 — Cloud Fundamentals
+- [ ] What Is Cloud Computing?
+- [ ] On-Premises vs Cloud
+- [ ] IaaS
+- [ ] PaaS
+- [ ] SaaS
+- [ ] Public Cloud
+- [ ] Private Cloud
+- [ ] Hybrid Cloud
+- [ ] Cloud Regions
+- [ ] Availability Zones
+- [ ] Cloud Networking
+Module 02 — Cloud Infrastructure
+- [ ] Virtual Machines
+- [ ] Cloud Compute
+- [ ] Block Storage
+- [ ] Object Storage
+- [ ] Managed Database
+- [ ] Cloud Networking
+- [ ] Firewall and Security Groups
+- [ ] Domain and DNS
+- [ ] Load Balancing
+- [ ] Auto Scaling
+- [ ] Cloud Backup
+- [ ] Cloud Monitoring
+Module 03 — Practical Cloud Deployment
+- [ ] Cloud VM Setup
+- [ ] SSH Configuration
+- [ ] Django Deployment
+- [ ] PostgreSQL Deployment
+- [ ] Managed Database Connection
+- [ ] Object Storage for Media
+- [ ] Static File Hosting
+- [ ] Domain Configuration
+- [ ] HTTPS
+- [ ] Cloud Backup
+- [ ] Monitoring
+- [ ] Deployment Troubleshooting
+Final Output: একটি cloud-hosted ShopSphere deployment।
+🟢 Milestone 21 — Advanced Python & Software Architecture
+Priority 7
+Main Goal: Professional-level Python programming এবং maintainable software design উন্নত করা।
+Module 01 — Advanced Python
+- [ ] Python Object Model
+- [ ] Iterators
+- [ ] Generators
+- [ ] Decorators
+- [ ] Context Managers
+- [ ] Closures
+- [ ] First-Class Functions
+- [ ] Higher-Order Functions
+- [ ] Lambda Functions
+- [ ] Type Hints
+- [ ] Generic Types
+- [ ] Dataclasses
+- [ ] Enums
+- [ ] Abstract Base Classes
+- [ ] Protocols
+- [ ] Custom Exceptions
+Module 02 — Python Runtime & Concurrency
+- [ ] Python Memory Management
+- [ ] Reference Counting
+- [ ] Garbage Collection
+- [ ] GIL Fundamentals
+- [ ] Threading
+- [ ] Multiprocessing
+- [ ] Asyncio
+- [ ] Async and Await
+- [ ] Coroutine
+- [ ] Event Loop
+- [ ] I/O-Bound vs CPU-Bound
+- [ ] Concurrency vs Parallelism
+Module 03 — Software Design Principles
+- [ ] SOLID Principles
+- [ ] Single Responsibility
+- [ ] Open/Closed
+- [ ] Liskov Substitution
+- [ ] Interface Segregation
+- [ ] Dependency Inversion
+- [ ] DRY
+- [ ] KISS
+- [ ] YAGNI
+- [ ] Separation of Concerns
+- [ ] Dependency Injection
+- [ ] Loose Coupling
+- [ ] High Cohesion
+Module 04 — Design Patterns
+- [ ] Factory Pattern
+- [ ] Strategy Pattern
+- [ ] Adapter Pattern
+- [ ] Observer Pattern
+- [ ] Decorator Pattern
+- [ ] Singleton Pattern
+- [ ] Repository Pattern
+- [ ] Service Layer Pattern
+- [ ] Dependency Injection Pattern
+Module 05 — Practical Refactoring
+- [ ] Refactor ShopSphere Services
+- [ ] Improve Type Hints
+- [ ] Refactor Complex Functions
+- [ ] Reduce Code Duplication
+- [ ] Improve Error Handling
+- [ ] Improve Module Organization
+- [ ] Add Documentation
+- [ ] Review Architecture Decisions
+Final Output: Clean, modular এবং maintainable Python/Django codebase।
+🟢 Milestone 22 — DSA, Backend Interview & Professional Readiness
+Career Preparation
+Main Goal: Bangladesh ও international Junior Backend Developer interview-এর জন্য প্রস্তুত হওয়া।
+Module 01 — Data Structures & Algorithms
+- [ ] Time Complexity
+- [ ] Space Complexity
+- [ ] Big O Notation
+- [ ] Array
+- [ ] String
+- [ ] Hash Map
+- [ ] Hash Set
+- [ ] Linked List
+- [ ] Stack
+- [ ] Queue
+- [ ] Deque
+- [ ] Binary Search
+- [ ] Sorting Algorithms
+- [ ] Recursion
+- [ ] Two Pointers
+- [ ] Sliding Window
+- [ ] Tree Fundamentals
+- [ ] Binary Search Tree
+- [ ] Heap / Priority Queue
+- [ ] Graph Fundamentals
+- [ ] BFS
+- [ ] DFS
+Module 02 — Python Interview Preparation
+- [ ] Python Fundamentals
+- [ ] Mutable vs Immutable
+- [ ] List vs Tuple
+- [ ] List vs Set
+- [ ] Dictionary Internals
+- [ ] Shallow vs Deep Copy
+- [ ] Decorators
+- [ ] Generators
+- [ ] Exception Handling
+- [ ] OOP
+- [ ] Inheritance
+- [ ] Polymorphism
+- [ ] Encapsulation
+- [ ] Abstraction
+- [ ] Memory Management
+- [ ] GIL Fundamentals
+Module 03 — Django Interview Preparation
+- [ ] Django Architecture
+- [ ] MVT Pattern
+- [ ] Models
+- [ ] ORM
+- [ ] QuerySets
+- [ ] Migrations
+- [ ] Middleware
+- [ ] Signals
+- [ ] Transactions
+- [ ] Authentication
+- [ ] Permissions
+- [ ] Class-Based Views
+- [ ] Generic Views
+- [ ] Service Layer
+- [ ] Django Security
+- [ ] Django Testing
+Module 04 — DRF & Database Interview Preparation
+- [ ] REST API
+- [ ] Serializers
+- [ ] APIView
+- [ ] GenericAPIView
+- [ ] Mixins
+- [ ] ViewSets
+- [ ] JWT
+- [ ] Authentication vs Authorization
+- [ ] HTTP Methods
+- [ ] HTTP Status Codes
+- [ ] SQL JOIN
+- [ ] Database Indexes
+- [ ] Normalization
+- [ ] Transactions
+- [ ] Race Conditions
+- [ ] N+1 Query Problem
+- [ ] Query Optimization
+Module 05 — Practical Backend Coding Challenges
+- [ ] Registration API
+- [ ] Login API
+- [ ] Product CRUD API
+- [ ] Pagination
+- [ ] Search and Filtering
+- [ ] Custom Permission
+- [ ] Cart Implementation
+- [ ] Order Creation
+- [ ] Stock Management
+- [ ] Transaction Handling
+- [ ] SQL Query Writing
+- [ ] Debugging Challenge
+- [ ] API Testing Challenge
+Module 06 — ShopSphere Project Interview
+- [ ] Explain Project Architecture
+- [ ] Explain Database Schema
+- [ ] Explain Authentication Flow
+- [ ] Explain Cart Workflow
+- [ ] Explain Checkout Workflow
+- [ ] Explain Order Creation
+- [ ] Explain Payment Integration
+- [ ] Explain Stock Concurrency
+- [ ] Explain Service Layer
+- [ ] Explain API Security
+- [ ] Explain Docker Setup
+- [ ] Explain Deployment Architecture
+- [ ] Explain Testing Strategy
+- [ ] Explain Technical Decisions
+Module 07 — Professional Job Preparation
+- [ ] Professional GitHub Profile
+- [ ] ShopSphere README
+- [ ] Project Architecture Diagram
+- [ ] Live Project URL
+- [ ] Swagger URL
+- [ ] Resume / CV
+- [ ] LinkedIn Profile
+- [ ] GitHub Portfolio
+- [ ] Technical English Speaking
+- [ ] Mock Interview
+- [ ] Behavioral Questions
+- [ ] Project Presentation
+- [ ] Job Application Strategy
+Final Output: Junior Backend Developer Job Application Portfolio এবং Interview Preparation সম্পন্ন।
 
----
-
-## 5. Cross-Milestone Engineering Standards
-These practices apply throughout the project, not only in one milestone.
-
-Git & GitHub
-- Use meaningful commits.
-- Keep the repository clean.
-- Never commit .env, secrets, private keys, or production
-  credentials.
-- Update documentation with important features and setup changes.
-- Use branches for larger or risky changes when appropriate.
-Linux & Bash
-- Practice commands in the WSL2 Ubuntu development environment.
-- Understand paths, permissions, processes, services, logs, and
-  package management.
-- Keep useful development commands documented.
-Security
-- Enforce authentication and authorization on protected operations.
-- Validate all user-controlled input.
-- Check object ownership and role permissions.
-- Protect uploaded files and sensitive data.
-- Keep payment verification server-side.
-- Avoid exposing secrets or internal errors.
-- Use HTTPS in production.
-- Apply rate limits where appropriate.
-Database Integrity
-- Use database constraints for rules that must hold at the database
-  level.
-- Use transactions for related writes that must succeed or fail
-  together.
-- Consider concurrent requests and race conditions.
-- Optimize queries based on measurement, not guesswork.
-- Back up data and verify that restoration works.
-Testing
-- Add tests as each feature is implemented.
-- Test success, failure, invalid input, permissions, and boundary
-  cases.
-- Test critical business workflows and external service failure paths.
-- Run the relevant test suite before merging or deploying.
-Documentation
-- Document setup and environment variables.
-- Explain important architecture decisions.
-- Record migration and backup procedures.
-- Document API endpoints and expected responses.
-- Keep known limitations and deferred work visible.
-
----
 
 # 📁 6. Target Project Structure
 
