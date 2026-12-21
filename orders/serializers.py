@@ -223,4 +223,175 @@ class OrderCancellationSerializer(serializers.ModelSerializer):
 
       read_only_fields = fields
 
+
+
+class AdminOrderSerializer(serializers.ModelSerializer):
+
+   user_id = serializers.IntegerField(
+      read_only=True,
+   )
+
+   user_email = serializers.EmailField(
+      source="user.email",
+      read_only=True,
+   )
+
+   items = OrderItemSerializer(
+      many=True,
+      read_only=True,
+   )
+
+   cancellations = OrderCancellationSerializer(
+      many=True,
+      read_only=True,
+   )
+
+   status_display = serializers.CharField(
+      source="get_status_display",
+      read_only=True,
+   )
+
+   payment_method_display = serializers.CharField(
+      source="get_payment_method_display",
+      read_only=True,
+   )
+
+   payment_status_display = serializers.CharField(
+      source="get_payment_status_display",
+      read_only=True,
+   )
+
+   class Meta:
+      model = Order
+
+      fields = [
+         "id",
+         "order_number",
+
+         # Customer Information
+         "user_id",
+         "user_email",
+
+         # Order Status
+         "status",
+         "status_display",
+
+         # Payment information 
+         "payment_method",
+         "payment_method_display",
+         "payment_status",
+         "payment_status_display",
+
+         # Shipping Information
+         "shipping_full_name",
+         "shipping_phone",
+         "shipping_address_line",
+         "shipping_area",
+         "shipping_city_or_district",
+         "shipping_postal_code",
+         "shipping_instructions",
+         "shipping_zone_name",
+         "shipping_method_name",
+         "estimated_delivery_days",
+
+         # Financial Information
+         "subtotal",
+         "coupon_code",
+         "discount_amount",
+         "tax_amount",
+         "shipping_fee",
+         "service_fee",
+         "total",
+
+         # Realated Objects
+         "items",
+         "cancellations",
+
+         # Timestamps
+         "created_at",
+         "updated_at",
+         
+      ]
+
+      read_only_fields = fields
+
+
+
+class AdminOrderStatusSerializer(serializers.Serializer):
+
+   status = serializers.ChoiceField(
+      choices=Order.Status.choices,
+      required=True,
+   )
+
+
+class AdminOrderCancellationSerializer(serializers.ModelSerializer):
+
+   order_number = serializers.UUIDField(
+      source="order.order_number",
+      read_only=True,
+   )
+
+   customer_id = serializers.IntegerField(
+      source="order.user_id",
+      read_only=True,
+   )
+
+   customer_email = serializers.EmailField(
+      source="order.user.email",
+      read_only=True,
+   )
+
+   initiated_by_id = serializers.IntegerField(
+      read_only=True,
+      allow_null=True,
+   )
+
+   reviewed_by_id = serializers.IntegerField(
+      read_only=True,
+      allow_null=True,
+   )
+
+   source_display = serializers.ChoiceField(
+      source="get_source_display",
+      read_only=True,
+   )
+
+   status_display = serializers.CharField(
+      source="get_status_display",
+      read_only=True,
+   )
+
+   class Meta:
+      model = OrderCancellation
+
+      fields = [
+         "id",
+
+         # Order Information
+         "order_number",
+         "customer_id",
+         "customer_email",
+
+         # Cancellation Inforamtion
+         "source",
+         "source_display",
+         "status",
+         "status_display",
+         "reason",
+
+         # Review Information
+         "initiated_by_id",
+         "reviewed_id_id",
+         "reviewed_at",
+         "admin_note",
+
+         # Timestamps 
+         "created_at",
+         "updated_at",
+
+      ]
+
+      read_only_fields = fields
+
       
