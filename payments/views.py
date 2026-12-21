@@ -13,7 +13,7 @@ from payments.services import (
    start_sslcommerz_payment, 
    identify_sslcommerz_callback, 
    verify_sslcommerz_payment,
-   reconcile_sslcommerz_payment
+   reconcile_sslcommerz_payment,
 )
 
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin

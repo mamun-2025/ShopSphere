@@ -218,7 +218,7 @@ def validate_sslcommerz_transaction(*, val_id):
 
 
 
-def validate_sslcomerz_transaction_by_tran_id(*, tran_id):
+def validate_sslcommerz_transaction_by_tran_id(*, tran_id):
    """
    Fetch transaction history from SSLCommerz
    using merchant transaction ID.

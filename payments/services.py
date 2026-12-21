@@ -14,7 +14,7 @@ from payments.gateways.sslcommerz import (
    GatewayRejectedError,
    GatewayUncertainError,
    GatewayRequestValidationError,
-   validate_sslcomerz_transaction_by_tran_id,
+   validate_sslcommerz_transaction_by_tran_id,
 )
 
 from invoices.models import Invoice
@@ -584,115 +584,130 @@ def verify_sslcommerz_payment(*, tran_id, val_id):
       return locked_payment
 
 
-def reconcile_sslcommerz_payment(*, tran_id):
-   """
-    Reconcile a payment using SSLCommerz's
-    Merchant Transaction ID Validation API.
 
-    Only verified gateway responses can change
-    the local payment status.
+def reconcile_sslcommerz_payment(*, tran_id):
+    """
+    Reconcile SSLCommerz payment using the
+    Merchant Transaction ID Validation API.
     """
 
-   try:
-      payment = Payment.objects.select_related(
-         "order", "user"
-      ).get(
-         gateway_transaction_id=tran_id,
-         method = Payment.Method.SSLCOMMERZ,
-      )
-   except Payment.DoesNotExist:
-      raise ValidationError("Payment not found.")
+    # 1. Find local payment
+    try:
+        payment = Payment.objects.get(
+            gateway_transaction_id=tran_id,
+            method=Payment.Method.SSLCOMMERZ,
+        )
+    except Payment.DoesNotExist:
+        raise ValidationError("Payment not found.")
 
-   try:
-      transactions = validate_sslcomerz_transaction_by_tran_id(
-         tran_id=tran_id
-      )
-   except (requests.RequestException, ValueError) as exc:
-      raise ValidationError(
-         "Unable to verify payment with SSLCOMMERZ. "
-         "Payment status hasn't been changed."
-      ) from exc 
+    # 2. Query SSLCommerz
+    try:
+        transactions = (
+            validate_sslcommerz_transaction_by_tran_id(
+                tran_id=tran_id
+            )
+        )
 
-   # Find the lastest transaction record for this ID.
-   matching_records = [
-      item for item in transactions
-      if isinstance(item, dict)
-      and item.get("tran_id") == tran_id
-   ]
+    except requests.RequestException:
+        raise
 
-   if not matching_records:
-      raise ValidationError(
-         "No matching transaction found at SSLCOMMERZ."
-      )
+    except ValueError as exc:
+        raise ValidationError(
+            "Invalid response received from SSLCommerz."
+        ) from exc
 
-   latest = max(
-      matching_records,
-      key=lambda item: item.get("tran_date") or "",
-   )
+    # 3. Find matching transaction records
+    matching_records = [
+        item for item in transactions
+        if isinstance(item, dict)
+        and item.get("tran_id") == tran_id
+    ]
 
-   gateway_status = str(
-      latest.get("status", "")
-   ).upper()
+    if not matching_records:
+        raise ValidationError(
+            "No matching transaction found at SSLCommerz."
+        )
 
-   # Verify amount and currency before changing any status.
-   try:
-      gateway_amount = Decimal(
-         str(latest.get("currency_amount"))
-      )
-   except (InvalidOperation, TypeError, ValueError) as exc:
-      raise ValidationError(
-         "Invalid amount returned by SSLCOMMERZ."
-      ) from exc
+    # 4. Select latest transaction
+    latest = max(
+        matching_records,
+        key=lambda item: item.get("tran_date") or "",
+    )
 
-   if not gateway_amount.is_finite:
-      raise ValidationError("Invalid gateway amount.")
+    gateway_status = str(
+        latest.get("status", "")
+    ).upper()
 
-   if latest.get("currency_type") != payment.currency:
-      raise ValidationError("Payment currency mismatch.")
+    # 5. Verify amount
+    try:
+        gateway_amount = Decimal(
+            str(latest.get("currency_amount"))
+        )
+    except (InvalidOperation, TypeError, ValueError) as exc:
+        raise ValidationError(
+            "Invalid gateway payment amount."
+        ) from exc
 
-   if gateway_amount != payment.amount:
-      raise ValidationError("Payment amount mismatch.")
+    if not gateway_amount.is_finite():
+        raise ValidationError(
+            "Invalid gateway payment amount."
+        )
 
-   # Successful payment must go through the existing
-   # Validation API verification service.
-   if gateway_status in {"VALID", "VALIDATED"}:
+    # 6. Verify currency and amount
+    if latest.get("currency_type") != payment.currency:
+        raise ValidationError(
+            "Payment currency mismatch."
+        )
+
+    if gateway_amount != payment.amount:
+        raise ValidationError(
+            "Payment amount mismatch."
+        )
+
+    # 7. Successful gateway transaction
+    if gateway_status in {"VALID", "VALIDATED"}:
+
         val_id = latest.get("val_id")
 
         if not val_id:
             raise ValidationError(
-                "Validation ID is missing from gateway response."
+                "Validation ID is missing."
             )
 
-        return verify_sslcommerz_payment(
+        verified_payment = verify_sslcommerz_payment(
             tran_id=tran_id,
             val_id=val_id,
         )
 
-   # A pending gateway transaction must remain pending.
-   if gateway_status == "PENDING":
+        return {
+            "payment": verified_payment,
+            "status": verified_payment.status,
+            "message": "Payment verification completed.",
+        }
+
+    # 8. Pending transaction
+    if gateway_status == "PENDING":
         return {
             "payment": payment,
             "status": payment.status,
             "message": "Gateway payment is still pending.",
         }
 
-   # Only verified terminal statuses can update Payment.
-   status_mapping = {
+    # 9. Verified failed transaction
+    status_mapping = {
         "FAILED": Payment.Status.FAILED,
-        "CANCELLED": Payment.Status.CANCELLED,
     }
 
-   new_status = status_mapping.get(gateway_status)
+    new_status = status_mapping.get(gateway_status)
 
-   if new_status is None:
+    if new_status is None:
         raise ValidationError(
-            "Unsupported gateway transaction status. "
-            "Payment status was not changed."
+            "Unsupported gateway transaction status."
         )
 
-   with transaction.atomic():
-        # Follow the same lock order used by verification:
-        # Order first, then Payment.
+    # 10. Lock Order first, then Payment
+    with transaction.atomic():
+
         order = Order.objects.select_for_update().get(
             pk=payment.order_id
         )
@@ -701,13 +716,13 @@ def reconcile_sslcommerz_payment(*, tran_id):
             pk=payment.pk
         )
 
-        # Never overwrite a successful payment.
+        # 11. Never downgrade successful payment
         if locked_payment.status == Payment.Status.SUCCESS:
             raise ValidationError(
                 "A successful payment cannot be downgraded."
             )
 
-        # Do not change a payment that is no longer active.
+        # 12. Only active payments can be reconciled
         if locked_payment.status not in ACTIVE_PAYMENT_STATUSES:
             return {
                 "payment": locked_payment,
@@ -715,16 +730,21 @@ def reconcile_sslcommerz_payment(*, tran_id):
                 "message": "Payment is already in a terminal state.",
             }
 
+        # 13. Prevent changing an already paid order
         if order.payment_status == Order.PaymentStatus.PAID:
             raise ValidationError(
-                "Order is already paid. Payment was not changed."
+                "Order is already paid."
             )
 
+        # 14. Update payment
         locked_payment.status = new_status
-        locked_payment.save(update_fields=[
-            "status",
-            "updated_at",
-        ])
+
+        locked_payment.save(
+            update_fields=[
+                "status",
+                "updated_at",
+            ]
+        )
 
         return {
             "payment": locked_payment,
