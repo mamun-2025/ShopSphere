@@ -2,7 +2,7 @@
 
 from rest_framework import serializers
 
-from .models import Order, OrderItem
+from .models import Order, OrderItem, OrderCancellation
 
 class OrderItemSerializer(serializers.ModelSerializer):
    product_id = serializers.IntegerField(
@@ -132,3 +132,95 @@ class CheckoutSerializer(serializers.Serializer):
       allow_blank=True,
       allow_null=True,
    )
+
+
+class CustomerCancellationRequestSerializer(serializers.Serializer):
+
+   order_number = serializers.UUIDField(
+      required=True,
+   )
+
+   reason = serializers.CharField(
+      min_length=5,
+      max_length=1000,
+      required=True,
+      trim_whitespace=True,
+   )
+
+
+class CancellationReviewSerializer(serializers.Serializer):
+
+   admin_note = serializers.CharField(
+      max_length=1000,
+      required=True,
+      allow_blank=True,
+      allow_null=True,
+   )
+
+
+class AdminDirectCancellationSerializer(serializers.Serializer):
+
+   reason = serializers.CharField(
+      min_length=5,
+      max_length=1000,
+      required=True,
+      trim_whitespace=True,
+   )
+
+   admin_note = serializers.CharField(
+      max_length=1000,
+      required=False,
+      allow_blank=True,
+      allow_null=True,
+   )
+
+
+class OrderCancellationSerializer(serializers.ModelSerializer):
+
+   order_number = serializers.UUIDField(
+      source="order.order_number",
+      read_only=True,
+   )
+
+   initiated_by = serializers.IntegerField(
+      read_only=True,
+      allow_null=True,
+   )
+
+   reviewed_by_id = serializers.IntegerField(
+      read_only=True,
+      allow_null=True,
+   )
+
+   source_display = serializers.CharField(
+      source="get_source_display",
+      read_only=True,
+   )
+
+   status_display = serializers.CharField(
+      source="get_status_display",
+      read_only=True,
+   )
+
+   class Meta:
+      model = OrderCancellation
+
+      fields = [
+         "id",
+         "order_number",
+         "source",
+         "source_display",
+         "status",
+         "status_display",
+         "initiated_by_id",
+         "reason",
+         "reviewed_by_id",
+         "reviewed_at",
+         "admin_note",
+         "created_at",
+         "updated_at",
+      ]
+
+      read_only_fields = fields
+
+      
