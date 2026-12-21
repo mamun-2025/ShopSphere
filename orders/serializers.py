@@ -30,7 +30,7 @@ class OrderItemSerializer(serializers.ModelSerializer):
 
 
 class OrderSerializer(serializers.ModelSerializer):
-   
+
    items = OrderItemSerializer(
       many=True,
       read_only=True,
@@ -103,3 +103,32 @@ class OrderSerializer(serializers.ModelSerializer):
       ]
 
       read_only_fields = fields
+
+
+
+class CheckoutSerializer(serializers.Serializer):
+
+   shipping_address_id = serializers.IntegerField(
+      min_value=1,
+      required=True,
+   )
+
+   shipping_method_id = serializers.IntegerField(
+      min_value=1,
+      required=True,
+   )
+
+   payment_method = serializers.ChoiceField(
+      choices=[
+         Order.PaymentMethod.COD,
+         Order.PaymentMethod.SSLCOMMERZ,
+      ],
+      required=True,
+   )
+
+   coupon_code = serializers.CharField(
+      max_length=50,
+      required=False,
+      allow_blank=True,
+      allow_null=True,
+   )
