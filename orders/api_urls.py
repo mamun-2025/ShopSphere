@@ -4,6 +4,8 @@ from django.urls import path
 from .api_views import (
    CustomerOrderListAPIView,
    CustomerOrderDetailAPIView,
+   CheckoutAPIView,
+
 )
 
 urlpatterns = [
@@ -17,5 +19,10 @@ urlpatterns = [
       CustomerOrderDetailAPIView.as_view(),
       name="customer-order-detail-api",
    ),
-   
+   path(
+      "checkout/",
+      CheckoutAPIView.as_view(),
+      name="checkout",
+   ),
+
 ]

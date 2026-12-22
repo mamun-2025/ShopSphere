@@ -1,7 +1,12 @@
 
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 
+from .services import create_order_from_cart
 from .models import Order
 from .serializers import (
    OrderSerializer,
@@ -42,4 +47,35 @@ class CustomerOrderDetailAPIView(generics.RetrieveAPIView):
          Order.objects
          .filter(user=self.request.user)
          .prefetch_related("items")
+      )
+
+
+
+class CheckoutAPIView(APIView):
+   permission_classes = [IsAuthenticated]
+
+   def post(self, request):
+      # Validate request data
+      serializer = CheckoutSerializer(data=request.data)
+      serializer.is_valid(raise_exception=True)
+
+      # Get validate data 
+      validated_data = serializer.validated_data
+
+      # Create order using service 
+      order = create_order_from_cart(
+         user=request.user,
+         shipping_address_id=validated_data["shipping_address_id"],
+         shipping_method_id=validated_data["shipping_method_id"],
+         payment_method=validated_data["payment_method"],
+         coupon_code=validated_data.get("coupon_code")
+      )
+
+      # Serialize created order 
+      response_serialize = OrderSerializer(order)
+
+      # Return response
+      return Response(
+         response_serialize.data,
+         status=status.HTTP_201_CREATED,
       )
