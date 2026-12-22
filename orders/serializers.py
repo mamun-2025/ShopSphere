@@ -136,10 +136,6 @@ class CheckoutSerializer(serializers.Serializer):
 
 class CustomerCancellationRequestSerializer(serializers.Serializer):
 
-   order_number = serializers.UUIDField(
-      required=True,
-   )
-
    reason = serializers.CharField(
       min_length=5,
       max_length=1000,
@@ -182,7 +178,7 @@ class OrderCancellationSerializer(serializers.ModelSerializer):
       read_only=True,
    )
 
-   initiated_by = serializers.IntegerField(
+   initiated_by_id = serializers.IntegerField(
       read_only=True,
       allow_null=True,
    )
@@ -352,7 +348,7 @@ class AdminOrderCancellationSerializer(serializers.ModelSerializer):
       allow_null=True,
    )
 
-   source_display = serializers.ChoiceField(
+   source_display = serializers.CharField(
       source="get_source_display",
       read_only=True,
    )
@@ -382,7 +378,7 @@ class AdminOrderCancellationSerializer(serializers.ModelSerializer):
 
          # Review Information
          "initiated_by_id",
-         "reviewed_id_id",
+         "reviewed_by_id",
          "reviewed_at",
          "admin_note",
 
