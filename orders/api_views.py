@@ -3,6 +3,9 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 
+from django.core.exceptions import ValidationError as DjangoValidationError
+from rest_framework.exceptions import ValidationError as DRFValidationError
+
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 
@@ -52,30 +55,31 @@ class CustomerOrderDetailAPIView(generics.RetrieveAPIView):
 
 
 class CheckoutAPIView(APIView):
-   permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated]
 
-   def post(self, request):
-      # Validate request data
-      serializer = CheckoutSerializer(data=request.data)
-      serializer.is_valid(raise_exception=True)
+    def post(self, request):
+        serializer = CheckoutSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
 
-      # Get validate data 
-      validated_data = serializer.validated_data
+        validated_data = serializer.validated_data
 
-      # Create order using service 
-      order = create_order_from_cart(
-         user=request.user,
-         shipping_address_id=validated_data["shipping_address_id"],
-         shipping_method_id=validated_data["shipping_method_id"],
-         payment_method=validated_data["payment_method"],
-         coupon_code=validated_data.get("coupon_code")
-      )
+        try:
+            order = create_order_from_cart(
+                user=request.user,
+                shipping_address_id=validated_data["shipping_address_id"],
+                shipping_method_id=validated_data["shipping_method_id"],
+                payment_method=validated_data["payment_method"],
+                coupon_code=validated_data.get("coupon_code"),
+            )
 
-      # Serialize created order 
-      response_serialize = OrderSerializer(order)
+        except DjangoValidationError as exc:
+            raise DRFValidationError({
+                "detail": exc.messages
+            })
 
-      # Return response
-      return Response(
-         response_serialize.data,
-         status=status.HTTP_201_CREATED,
-      )
+        response_serializer = OrderSerializer(order)
+
+        return Response(
+            response_serializer.data,
+            status=status.HTTP_201_CREATED,
+        )
