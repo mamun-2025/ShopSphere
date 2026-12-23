@@ -9,7 +9,7 @@ from rest_framework.exceptions import ValidationError as DRFValidationError
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 
-from .services import create_order_from_cart
+from .services import create_order_from_cart, request_order_cancellation
 from .models import Order
 from .serializers import (
    OrderSerializer,
@@ -83,3 +83,36 @@ class CheckoutAPIView(APIView):
             response_serializer.data,
             status=status.HTTP_201_CREATED,
         )
+
+
+class CustomerOrderCancellationAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, order_number):
+        serializer = CustomerCancellationRequestSerializer(
+            data=request.data
+        )
+        serializer.is_valid(raise_exception=True)
+
+        try:
+            cancellation = request_order_cancellation(
+                user=request.user,
+                order_number=order_number,
+                reason=serializer.validated_data["reason"],
+            )
+
+        except DjangoValidationError as exc:
+            raise DRFValidationError({
+                "detail": exc.messages
+            })
+
+        response_serializer = OrderCancellationSerializer(
+            cancellation
+        )
+
+        return Response(
+            response_serializer.data,
+            status=status.HTTP_201_CREATED,
+        )
+
+    
