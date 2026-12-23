@@ -6,6 +6,7 @@ from .api_views import (
    CustomerOrderDetailAPIView,
    CheckoutAPIView,
    CustomerOrderCancellationAPIView,
+   CustomerCancellationDetailAPIView,
 
 )
 
@@ -26,10 +27,16 @@ urlpatterns = [
       name="customer-order-cancellation", 
    ),
    path(
+      "<uuid:order_number>/cancellation/",
+      CustomerCancellationDetailAPIView.as_view(),
+      name="customer-cancellation-detail",
+   ),
+   path(
       "<uuid:order_number>/",
       CustomerOrderDetailAPIView.as_view(),
       name="customer-order-detail-api",
    ),
+
    
 
 ]

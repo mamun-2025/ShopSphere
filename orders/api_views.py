@@ -10,9 +10,10 @@ from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 
 from .services import create_order_from_cart, request_order_cancellation
-from .models import Order
+from .models import Order, OrderCancellation
 from .serializers import (
    OrderSerializer,
+   CustomerOrderDetailSerializer,
    OrderItemSerializer,
    CheckoutSerializer,
    CustomerCancellationRequestSerializer,
@@ -39,7 +40,7 @@ class CustomerOrderListAPIView(generics.ListAPIView):
 
 
 class CustomerOrderDetailAPIView(generics.RetrieveAPIView):
-   serializer_class = OrderSerializer
+   serializer_class = CustomerOrderDetailSerializer
    permission_classes = [IsAuthenticated]
 
    lookup_field = "order_number"
@@ -49,7 +50,10 @@ class CustomerOrderDetailAPIView(generics.RetrieveAPIView):
       return (
          Order.objects
          .filter(user=self.request.user)
-         .prefetch_related("items")
+         .prefetch_related(
+            "items",
+            "cancellations",
+        )
       )
 
 
@@ -113,6 +117,28 @@ class CustomerOrderCancellationAPIView(APIView):
         return Response(
             response_serializer.data,
             status=status.HTTP_201_CREATED,
+        )
+
+
+class CustomerCancellationDetailAPIView(generics.ListAPIView):
+
+    serializer_class = OrderCancellationSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return (
+            OrderCancellation.objects
+            .filter(
+                order__order_number=self.kwargs["order_number"],
+                order__user=self.request.user,
+            )
+            .select_related(
+                "order",
+                "initiated_by",
+                "reviewed_by",
+            )
+            .order_by("-created_at")
+            
         )
 
     

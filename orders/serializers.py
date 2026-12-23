@@ -220,6 +220,19 @@ class OrderCancellationSerializer(serializers.ModelSerializer):
       read_only_fields = fields
 
 
+class CustomerOrderDetailSerializer(OrderSerializer):
+
+   cancellations = OrderCancellationSerializer(
+      many=True,
+      read_only=True,
+   )
+
+   class Meta(OrderSerializer.Meta):
+      model = Order 
+      fields = OrderSerializer.Meta.fields + [
+         "cancellations",
+      ]
+
 
 class AdminOrderSerializer(serializers.ModelSerializer):
 
