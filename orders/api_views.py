@@ -9,6 +9,8 @@ from rest_framework.exceptions import ValidationError as DRFValidationError
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 
+from rest_framework.permissions import IsAdminUser
+
 from .services import create_order_from_cart, request_order_cancellation
 from .models import Order, OrderCancellation
 from .serializers import (
@@ -141,4 +143,36 @@ class CustomerCancellationDetailAPIView(generics.ListAPIView):
             
         )
 
+
+class AdminOrderListAPIView(generics.ListAPIView):
+    serializer_class = AdminOrderSerializer
+    permission_classes = [IsAuthenticated, IsAdminUser]
+
+    def get_queryset(self):
+        return (
+            Order.objects
+            .select_related("user")
+            .prefetch_related(
+                "items",
+                "cancellations",
+            )
+            .order_by("-created_at")
+        )
     
+
+class AdminOrderDetailAPIView(generics.RetrieveAPIView):
+    serializer_class = AdminOrderSerializer
+    permission_classes = [IsAuthenticated, IsAdminUser]
+
+    lookup_field = "order_number"
+    lookup_url_kwarg = "order_number"
+
+    def get_queryset(self):
+        return (
+            Order.objects
+            .select_related("user")
+            .prefetch_related(
+                "items",
+                "cancellations",
+            )
+        )

@@ -2,15 +2,20 @@
 
 from django.urls import path 
 from .api_views import (
+   # Customer
    CustomerOrderListAPIView,
    CustomerOrderDetailAPIView,
    CheckoutAPIView,
    CustomerOrderCancellationAPIView,
    CustomerCancellationDetailAPIView,
+   # Admin 
+   AdminOrderListAPIView,
+   AdminOrderDetailAPIView,
 
 )
 
 urlpatterns = [
+   # Customer URL path 
    path(
       "",
       CustomerOrderListAPIView.as_view(),
@@ -37,6 +42,16 @@ urlpatterns = [
       name="customer-order-detail-api",
    ),
 
-   
+   # Admin URL path 
+   path(
+      "admin/",
+      AdminOrderListAPIView.as_view(),
+      name="admin-order-list",
+   ),
+   path(
+      "admin/<uuid:order_number>/",
+      AdminOrderDetailAPIView.as_view(),
+      name="admin-order-detail",
+   ),
 
 ]
