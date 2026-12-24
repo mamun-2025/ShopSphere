@@ -340,6 +340,11 @@ class OrderCancellation(models.Model):
       blank=True,
    )
 
+   customer_message = models.TextField(
+      blank=True,
+      null=True,
+   )
+
    created_at = models.DateTimeField(
       auto_now_add=True,
    )

@@ -4,6 +4,7 @@ from rest_framework import serializers
 
 from .models import Order, OrderItem, OrderCancellation
 
+# OrderItem Serializer
 class OrderItemSerializer(serializers.ModelSerializer):
    product_id = serializers.IntegerField(
       read_only=True,
@@ -28,7 +29,57 @@ class OrderItemSerializer(serializers.ModelSerializer):
       read_only_fields = fields
 
 
+# Order Cancellation Serializer
+class OrderCancellationSerializer(serializers.ModelSerializer):
 
+   order_number = serializers.UUIDField(
+      source="order.order_number",
+      read_only=True,
+   )
+
+   initiated_by_id = serializers.IntegerField(
+      read_only=True,
+      allow_null=True,
+   )
+
+   reviewed_by_id = serializers.IntegerField(
+      read_only=True,
+      allow_null=True,
+   )
+
+   source_display = serializers.CharField(
+      source="get_source_display",
+      read_only=True,
+   )
+
+   status_display = serializers.CharField(
+      source="get_status_display",
+      read_only=True,
+   )
+
+   class Meta:
+      model = OrderCancellation
+
+      fields = [
+         "id",
+         "order_number",
+         "source",
+         "source_display",
+         "status",
+         "status_display",
+         "initiated_by_id",
+         "reason",
+         "reviewed_by_id",
+         "reviewed_at",
+         "customer_message",
+         "created_at",
+         "updated_at",
+      ]
+
+      read_only_fields = fields
+
+
+# Order Serializer 
 class OrderSerializer(serializers.ModelSerializer):
 
    items = OrderItemSerializer(
@@ -105,7 +156,22 @@ class OrderSerializer(serializers.ModelSerializer):
       read_only_fields = fields
 
 
+# Customer Order Detail Serializer 
+class CustomerOrderDetailSerializer(OrderSerializer):
 
+   cancellations = OrderCancellationSerializer(
+      many=True,
+      read_only=True,
+   )
+
+   class Meta(OrderSerializer.Meta):
+      model = Order 
+      fields = OrderSerializer.Meta.fields + [
+         "cancellations",
+      ]
+
+
+# Checkout Serializer
 class CheckoutSerializer(serializers.Serializer):
 
    shipping_address_id = serializers.IntegerField(
@@ -134,6 +200,7 @@ class CheckoutSerializer(serializers.Serializer):
    )
 
 
+# Customer Cancellation Request Serializer
 class CustomerCancellationRequestSerializer(serializers.Serializer):
 
    reason = serializers.CharField(
@@ -144,96 +211,8 @@ class CustomerCancellationRequestSerializer(serializers.Serializer):
    )
 
 
-class CancellationReviewSerializer(serializers.Serializer):
 
-   admin_note = serializers.CharField(
-      max_length=1000,
-      required=True,
-      allow_blank=True,
-      allow_null=True,
-   )
-
-
-class AdminDirectCancellationSerializer(serializers.Serializer):
-
-   reason = serializers.CharField(
-      min_length=5,
-      max_length=1000,
-      required=True,
-      trim_whitespace=True,
-   )
-
-   admin_note = serializers.CharField(
-      max_length=1000,
-      required=False,
-      allow_blank=True,
-      allow_null=True,
-   )
-
-
-class OrderCancellationSerializer(serializers.ModelSerializer):
-
-   order_number = serializers.UUIDField(
-      source="order.order_number",
-      read_only=True,
-   )
-
-   initiated_by_id = serializers.IntegerField(
-      read_only=True,
-      allow_null=True,
-   )
-
-   reviewed_by_id = serializers.IntegerField(
-      read_only=True,
-      allow_null=True,
-   )
-
-   source_display = serializers.CharField(
-      source="get_source_display",
-      read_only=True,
-   )
-
-   status_display = serializers.CharField(
-      source="get_status_display",
-      read_only=True,
-   )
-
-   class Meta:
-      model = OrderCancellation
-
-      fields = [
-         "id",
-         "order_number",
-         "source",
-         "source_display",
-         "status",
-         "status_display",
-         "initiated_by_id",
-         "reason",
-         "reviewed_by_id",
-         "reviewed_at",
-         "admin_note",
-         "created_at",
-         "updated_at",
-      ]
-
-      read_only_fields = fields
-
-
-class CustomerOrderDetailSerializer(OrderSerializer):
-
-   cancellations = OrderCancellationSerializer(
-      many=True,
-      read_only=True,
-   )
-
-   class Meta(OrderSerializer.Meta):
-      model = Order 
-      fields = OrderSerializer.Meta.fields + [
-         "cancellations",
-      ]
-
-
+# Admin Order Serializer
 class AdminOrderSerializer(serializers.ModelSerializer):
 
    user_id = serializers.IntegerField(
@@ -326,6 +305,7 @@ class AdminOrderSerializer(serializers.ModelSerializer):
 
 
 
+# Admin Order Status Serializer
 class AdminOrderStatusSerializer(serializers.Serializer):
 
    status = serializers.ChoiceField(
@@ -334,6 +314,7 @@ class AdminOrderStatusSerializer(serializers.Serializer):
    )
 
 
+# Admin Order Cancellation Serializer
 class AdminOrderCancellationSerializer(serializers.ModelSerializer):
 
    order_number = serializers.UUIDField(
@@ -394,6 +375,7 @@ class AdminOrderCancellationSerializer(serializers.ModelSerializer):
          "reviewed_by_id",
          "reviewed_at",
          "admin_note",
+         "customer_message",
 
          # Timestamps 
          "created_at",
@@ -403,4 +385,44 @@ class AdminOrderCancellationSerializer(serializers.ModelSerializer):
 
       read_only_fields = fields
 
-      
+
+
+# Cancellation Reveiw Serializer
+class CancellationReviewSerializer(serializers.Serializer):
+
+   admin_note = serializers.CharField(
+      max_length=1000,
+      required=True,
+      allow_blank=True,
+      allow_null=True,
+   )
+
+   customer_message = serializers.CharField(
+      max_length=1000,
+      required=True,
+      trim_whitespace=True,
+   )
+
+
+# Admin Direct Cancellation Serializer
+class AdminDirectCancellationSerializer(serializers.Serializer):
+
+   reason = serializers.CharField(
+      min_length=5,
+      max_length=1000,
+      required=True,
+      trim_whitespace=True,
+   )
+
+   admin_note = serializers.CharField(
+      max_length=1000,
+      required=False,
+      allow_blank=True,
+      allow_null=True,
+   )
+
+
+
+
+
+
