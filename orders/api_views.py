@@ -18,6 +18,7 @@ from .services import (
    update_order_status,
    approve_order_cancellation,
    reject_order_cancellation,
+   directly_cancel_order,
 )
 
 from .models import Order, OrderCancellation
@@ -322,4 +323,36 @@ class AdminCancellationRejectAPIView(APIView):
         )
 
 
-    
+
+class AdminDirectCancellationAPIView(APIView):
+    permission_classes = [IsAuthenticated, IsAdminUser]
+
+    def post(self, request, order_number):
+        serialzier = AdminDirectCancellationSerializer(
+            data=request.data
+        )
+        serialzier.is_valid(raise_exception=True)
+
+        validated_data = serialzier.validated_data
+
+        try:
+            cancellation = directly_cancel_order(
+                order_number=order_number,
+                user=request.user,
+                reason=validated_data["reason"],
+                admin_note=validated_data.get("admin_note") or "",
+            )
+
+        except DjangoValidationError as exc:
+            raise DRFValidationError({
+                "datail": exc.messages
+            })
+
+        response_serializer = AdminOrderCancellationSerializer(
+            cancellation
+        )
+
+        return Response(
+            response_serializer.data,
+            status=status.HTTP_200_OK,
+        )
