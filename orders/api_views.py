@@ -4,7 +4,10 @@ from rest_framework.response import Response
 from rest_framework import status
 
 from django.core.exceptions import ValidationError as DjangoValidationError
-from rest_framework.exceptions import ValidationError as DRFValidationError
+from rest_framework.exceptions import (
+    ValidationError as DRFValidationError,
+    PermissionDenied as DRFPermissionDenied,
+)
 
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated, IsAdminUser
@@ -204,4 +207,28 @@ class AdminOrderStatusUpdateAPIView(APIView):
         return Response(
             response_serializer.data,
             status=status.HTTP_200_OK,
+        )
+
+
+class AdminCancellationListAPIView(generics.ListAPIView):
+    serializer_class = AdminOrderCancellationSerializer
+    permission_classes = [IsAuthenticated, IsAdminUser]
+
+    def get_queryset(self):
+        if not self.request.user.has_perm(
+            "orders.review_order_cancellation"
+        ):
+            raise DRFValidationError(
+                "You do not have permission to review cancellation requests."
+            )
+
+        return (
+            OrderCancellation.objects
+            .select_related(
+                "order",
+                "order__user",
+                "initiated_by",
+                "reviewed_by",
+            )
+            .order_by("-created_at")
         )
