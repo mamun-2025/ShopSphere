@@ -159,15 +159,15 @@ class Order(models.Model):
       constraints = [
          models.CheckConstraint(
             condition=models.Q(subtotal__gte=0),
-            name="order_subtotal_nonegative",
+            name="order_subtotal_nonnegative",
          ),
          models.CheckConstraint(
             condition=models.Q(discount_amount__gte=0),
-            name="order_discount_nonegative.",
+            name="order_discount_nonnegative.",
          ),
          models.CheckConstraint(
             condition=models.Q(shipping_fee__gte=0),
-            name="order_shipping_nonegative.",
+            name="order_shipping_nonnegative.",
          ),     
          models.CheckConstraint(
             condition=models.Q(service_fee__gte=0),
@@ -175,7 +175,7 @@ class Order(models.Model):
          ),
          models.CheckConstraint(
             condition=models.Q(total__gte=0),
-            name="order_total__nononegaticej."
+            name="order_total__nonnegative."
          ),
 
       ]

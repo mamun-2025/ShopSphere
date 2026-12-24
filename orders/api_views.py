@@ -7,11 +7,9 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework.exceptions import ValidationError as DRFValidationError
 
 from rest_framework import generics
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated, IsAdminUser
 
-from rest_framework.permissions import IsAdminUser
-
-from .services import create_order_from_cart, request_order_cancellation
+from .services import create_order_from_cart, request_order_cancellation, update_order_status
 from .models import Order, OrderCancellation
 from .serializers import (
    OrderSerializer,
@@ -175,4 +173,35 @@ class AdminOrderDetailAPIView(generics.RetrieveAPIView):
                 "items",
                 "cancellations",
             )
+        )
+
+
+class AdminOrderStatusUpdateAPIView(APIView):
+    permission_classes = [IsAuthenticated, IsAdminUser]
+
+    def patch(self, request, order_number):
+        serializer = AdminOrderStatusSerializer(
+            data=request.data
+        )
+        serializer.is_valid(raise_exception=True)
+
+        new_status = serializer.validated_data["status"]
+
+        try:
+            order = update_order_status(
+                order_number=order_number,
+                new_status=new_status,
+                user=request.user,
+            )
+
+        except DjangoValidationError as exc:
+            raise DRFValidationError({
+                "detail": exc.messages
+            })
+
+        response_serializer = AdminOrderSerializer(order)
+
+        return Response(
+            response_serializer.data,
+            status=status.HTTP_200_OK,
         )

@@ -11,6 +11,7 @@ from .api_views import (
    # Admin 
    AdminOrderListAPIView,
    AdminOrderDetailAPIView,
+   AdminOrderStatusUpdateAPIView,
 
 )
 
@@ -52,6 +53,11 @@ urlpatterns = [
       "admin/<uuid:order_number>/",
       AdminOrderDetailAPIView.as_view(),
       name="admin-order-detail",
+   ),
+   path(
+      "admin/<uuid:order_number>/status/",
+      AdminOrderStatusUpdateAPIView.as_view(),
+      name="admin-order-status-update",
    ),
 
 ]
