@@ -716,7 +716,7 @@ def request_order_cancellation(*, order_number, user, reason):
 
 # Approve Customer Cancellation Request
 @transaction.atomic
-def approve_order_cancellation(*, cancellation_id, user, admin_note=""):
+def approve_order_cancellation(*, cancellation_id, user, admin_note="", customer_message=""):
    """
    Approve a customer's cancellation request.
    Cancel the order and restore stock atomically.
@@ -786,12 +786,15 @@ def approve_order_cancellation(*, cancellation_id, user, admin_note=""):
    cancellation.reviewed_by = user
    cancellation.reviewed_at = timezone.now()
    cancellation.admin_note = admin_note.strip()
+   cancellation.customer_message = customer_message.strip()
+
    cancellation.save(
       update_fields=[
          "status",
          "reviewed_by",
          "reviewed_at",
          "admin_note",
+         "customer_message",
          "updated_at",
       ]
    )
@@ -807,6 +810,7 @@ def reject_order_cancellation(
    cancellation_id,
    user,
    admin_note="",
+   customer_message="",
 ):
    """
    Reject a customer's cancellation request.
@@ -860,12 +864,15 @@ def reject_order_cancellation(
    cancellation.reviewed_by = user
    cancellation.reviewed_at = timezone.now()
    cancellation.admin_note = admin_note.strip()
+   cancellation.customer_message = customer_message.strip()
+
    cancellation.save(
       update_fields=[
          "status",
          "reviewed_by",
          "reviewed_at",
          "admin_note",
+         "customer_message",
          "updated_at",
       ]
    )

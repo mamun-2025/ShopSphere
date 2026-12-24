@@ -13,6 +13,8 @@ from .api_views import (
    AdminOrderDetailAPIView,
    AdminOrderStatusUpdateAPIView,
    AdminCancellationListAPIView,
+   AdminCancellationApproveAPIView,
+   AdminCancellationRejectAPIView,
 
 )
 
@@ -64,6 +66,16 @@ urlpatterns = [
       "admin/cancellations/",
       AdminCancellationListAPIView.as_view(),
       name="admin-cancellation-list",
+   ),
+   path(
+      "admin/cancellations/<int:cancellation_id>/approve/",
+      AdminCancellationApproveAPIView.as_view(),
+      name="admin-cancellation-approve",
+   ),
+   path(
+      "admin/cancellations/<int:cancellation_id>/reject/",
+      AdminCancellationRejectAPIView.as_view(),
+      name="admin-cancellation-reject",
    ),
 
 ]

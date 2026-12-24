@@ -12,8 +12,16 @@ from rest_framework.exceptions import (
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated, IsAdminUser
 
-from .services import create_order_from_cart, request_order_cancellation, update_order_status
+from .services import (
+   create_order_from_cart, 
+   request_order_cancellation, 
+   update_order_status,
+   approve_order_cancellation,
+   reject_order_cancellation,
+)
+
 from .models import Order, OrderCancellation
+
 from .serializers import (
    OrderSerializer,
    CustomerOrderDetailSerializer,
@@ -29,6 +37,7 @@ from .serializers import (
 )
 
 
+# Customer Order List API 
 class CustomerOrderListAPIView(generics.ListAPIView):
    serializer_class = OrderSerializer
    permission_classes = [IsAuthenticated]
@@ -42,6 +51,7 @@ class CustomerOrderListAPIView(generics.ListAPIView):
       )
 
 
+# Customer Order Detail API 
 class CustomerOrderDetailAPIView(generics.RetrieveAPIView):
    serializer_class = CustomerOrderDetailSerializer
    permission_classes = [IsAuthenticated]
@@ -61,6 +71,7 @@ class CustomerOrderDetailAPIView(generics.RetrieveAPIView):
 
 
 
+# Customer Checkout API
 class CheckoutAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -92,6 +103,7 @@ class CheckoutAPIView(APIView):
         )
 
 
+# Customer Order Cancellation API 
 class CustomerOrderCancellationAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -123,6 +135,7 @@ class CustomerOrderCancellationAPIView(APIView):
         )
 
 
+# Customer Cancellation Detail API
 class CustomerCancellationDetailAPIView(generics.ListAPIView):
 
     serializer_class = OrderCancellationSerializer
@@ -145,6 +158,7 @@ class CustomerCancellationDetailAPIView(generics.ListAPIView):
         )
 
 
+# Admin Order List API
 class AdminOrderListAPIView(generics.ListAPIView):
     serializer_class = AdminOrderSerializer
     permission_classes = [IsAuthenticated, IsAdminUser]
@@ -161,6 +175,8 @@ class AdminOrderListAPIView(generics.ListAPIView):
         )
     
 
+
+# Admin Order Detail API
 class AdminOrderDetailAPIView(generics.RetrieveAPIView):
     serializer_class = AdminOrderSerializer
     permission_classes = [IsAuthenticated, IsAdminUser]
@@ -179,6 +195,7 @@ class AdminOrderDetailAPIView(generics.RetrieveAPIView):
         )
 
 
+# Admin Order Status Update API 
 class AdminOrderStatusUpdateAPIView(APIView):
     permission_classes = [IsAuthenticated, IsAdminUser]
 
@@ -210,6 +227,7 @@ class AdminOrderStatusUpdateAPIView(APIView):
         )
 
 
+# Admin Cancellation List API 
 class AdminCancellationListAPIView(generics.ListAPIView):
     serializer_class = AdminOrderCancellationSerializer
     permission_classes = [IsAuthenticated, IsAdminUser]
@@ -232,3 +250,76 @@ class AdminCancellationListAPIView(generics.ListAPIView):
             )
             .order_by("-created_at")
         )
+
+
+# Admin Cancellation Approve API
+class AdminCancellationApproveAPIView(APIView):
+    permission_classes = [IsAuthenticated, IsAdminUser]
+
+    def post(self, request, cancellation_id):
+        serializer = CancellationReviewSerializer(
+            data=request.data
+        )
+        serializer.is_valid(raise_exception=True)
+
+        validated_data = serializer.validated_data
+
+        try:
+            cancellation = approve_order_cancellation(
+                cancellation_id=cancellation_id,
+                user=request.user,
+                admin_note=validated_data.get("admin_note") or "",
+                customer_message=validated_data["customer_message"],
+            )
+
+        except DjangoValidationError as exc:
+            raise DRFValidationError({
+                "detail": exc.messages
+            })
+
+        response_serializer = AdminOrderCancellationSerializer(
+            cancellation
+        )
+
+        return Response(
+            response_serializer.data,
+            status=status.HTTP_200_OK,
+        )
+
+
+# Admin Cancellation Reject API
+class AdminCancellationRejectAPIView(APIView):
+    permission_classes = [IsAuthenticated, IsAdminUser]
+
+    def post(self, request, cancellation_id):
+        serializer = CancellationReviewSerializer(
+            data=request.data
+        )
+        serializer.is_valid(raise_exception=True)
+
+        validated_data = serializer.validated_data
+
+        try:
+            cancellation = reject_order_cancellation(
+                cancellation_id=cancellation_id,
+                user=request.user,
+                admin_note=validated_data.get("admin_note") or "",
+                customer_message=validated_data["customer_message"],
+            )
+
+        except DjangoValidationError as exc:
+            raise DRFValidationError({
+                "detail": exc.messages
+            })
+
+        response_serializer = AdminOrderCancellationSerializer(
+            cancellation
+        )
+
+        return Response(
+            response_serializer.data,
+            status=status.HTTP_200_OK,
+        )
+
+
+    
