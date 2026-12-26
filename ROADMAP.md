@@ -45,7 +45,7 @@ For each major topic, follow this cycle:
 5. API Development               ➡️ Django REST Framework (DRF)
 6. Authentication                ➡️ Custom User Model, RBAC, JWT
 7. Payment Gateway               ➡️ SSLCommerz Sandbox
-8. Frontend                      ➡️ HTML, CSS, JavaScript, Bootstrap
+8. Frontend                      ➡️ HTML, CSS, Bootstrap
 9. File Handling                 ➡️ Pillow, Django FileField, ImageField
 10. Background Tasks             ➡️ Celery
 11. Message Broker/Cache         ➡️ Redis

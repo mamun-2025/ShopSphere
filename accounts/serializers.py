@@ -128,7 +128,7 @@ class UserProfileSerializer(serializers.ModelSerializer):
 
       read_only_fields = [
          "id",
-         "usename",
+         "username",
       ]
 
 
@@ -152,5 +152,69 @@ class UserProfileSerializer(serializers.ModelSerializer):
          )
 
       return value 
+
+
+class PasswordChangeSerializer(serializers.Serializer):
+   old_password = serializers.CharField(
+      write_only=True,
+      required=True,
+      style={"input_type": "password"},
+   )
+
+   new_password = serializers.CharField(
+      write_only=True,
+      required=True,
+      style={"input_type": "password"},
+   )
+
+   confirm_new_password = serializers.CharField(
+      write_only=True,
+      required=True,
+      style={"input_type": "password"}
+   )
+
+   def validate_old_password(self, value):
+      user = self.context["request"].user 
+
+      if not user.check_password(value):
+         raise serializers.ValidationError(
+            "Your current password is incorrect."
+         )
+
+      return value
+
+   def validate(self, attrs):
+      new_password = attrs["new_password"]
+      confirm_password = attrs["confirm_new_password"]
+
+      if new_password != confirm_password:
+         raise serializers.ValidationError({
+            "confirm_new_password":(
+               "New passwords do not match."
+            )
+         })
+
+      user = self.context["request"].user 
+
+      try:
+         validate_password(new_password, user=user)
+
+      except DjangoValidationError as error:
+         raise serializers.ValidationError({
+            "new_password": list(error.messages)
+         })
+
+      return attrs
+
+   def save(self, **kwargs):
+      user = self.context["request"].user
+
+      user.set_password(
+         self.validated_data["new_password"]
+      )
+
+      user.save(update_fields=["password"])
+
+      return user 
 
    
