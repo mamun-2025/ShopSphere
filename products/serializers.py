@@ -1,13 +1,15 @@
 
 
 from rest_framework import serializers
-from django.utils.text import slugify
 
 from .models import Product
 
 
-
 class ProductSerializer(serializers.ModelSerializer):
+
+   slug = serializers.SlugField(
+      read_only=True
+   )
 
    class Meta:
       model = Product
@@ -32,6 +34,7 @@ class ProductSerializer(serializers.ModelSerializer):
 
       read_only_fields = [
          "id",
+         "slug",
          "created_at",
          "updated_at",
       ]
@@ -39,6 +42,7 @@ class ProductSerializer(serializers.ModelSerializer):
 
    # Field-level validation(name)
    def validate_name(self, value):
+
       value = value.strip()
 
       if not value:
@@ -52,9 +56,11 @@ class ProductSerializer(serializers.ModelSerializer):
          )
 
       return value
+   
 
    # Field-level validation(sku)
    def validate_sku(self, value):
+
       value = value.strip().upper()
 
       if not value:
@@ -69,20 +75,10 @@ class ProductSerializer(serializers.ModelSerializer):
 
       return value 
 
-   # Field-level validation(slug)
-   def validate_slug(self, value):
-      value = slugify(value)
-
-      if len(value) > 220:
-         raise serializers.ValidationError(
-            "Slug cannot exceed 220 characters."
-         )
-
-      return value 
-
 
    # Field-level validation(price)
    def validate_price(self, value):
+
       if value < 0:
          raise serializers.ValidationError(
             "Product price cannot be negative."
@@ -90,8 +86,10 @@ class ProductSerializer(serializers.ModelSerializer):
 
       return value 
 
+
    # Field-level validation(stock)
    def validate_stock(self, value):
+
       if value < 0:
          raise serializers.ValidationError(
             "Stock cannot be negative."
@@ -101,7 +99,8 @@ class ProductSerializer(serializers.ModelSerializer):
 
    # Field-level validation(category)
    def validate_category(self, value):
-      if not value.is_actve:
+
+      if not value.is_active:
          raise serializers.ValidationError(
             "Products cannot be assigned to an inactive category."
          )
@@ -111,6 +110,7 @@ class ProductSerializer(serializers.ModelSerializer):
 
    # Object-level validation
    def validate(self, attrs):
+      
       category = attrs.get(
          "category",
          getattr(self.instance, "category", None)
