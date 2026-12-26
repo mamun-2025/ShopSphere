@@ -237,7 +237,7 @@ class AdminCancellationListAPIView(generics.ListAPIView):
         if not self.request.user.has_perm(
             "orders.review_order_cancellation"
         ):
-            raise DRFValidationError(
+            raise DRFPermissionDenied(
                 "You do not have permission to review cancellation requests."
             )
 

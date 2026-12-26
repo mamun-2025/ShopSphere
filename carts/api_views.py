@@ -59,22 +59,12 @@ class CartItemCreateView(APIView):
 
       with transaction.atomic():
 
-         # 1. Lock Product
-         product = get_object_or_404(
-            Product.objects.select_for_update(),
-            pk=product_id,
-         )
-
-         if not product.is_active:
-            raise ValidationError({
-               "product": "This product is currently unavailable."
-            })
-
-         # 2. Get and Lock Cart
+          # 1. Get and Lock Cart
          cart, _ = Cart.objects.get_or_create(
             user=request.user,
          )
 
+         # 2. Lock Cart
          cart = get_object_or_404(
             Cart.objects.select_for_update(),
             pk=cart.pk,
@@ -91,6 +81,17 @@ class CartItemCreateView(APIView):
             )
             .first()
          )
+
+         # 4. Lock Product
+         product = get_object_or_404(
+            Product.objects.select_for_update(),
+            pk=product_id,
+         )
+
+         if not product.is_active:
+            raise ValidationError({
+               "product": "This product is currently unavailable."
+            })
 
          new_quantity = quantity
 
@@ -121,7 +122,7 @@ class CartItemCreateView(APIView):
 
          cart_id = cart.pk
 
-      # Fetch Update Cart
+      # 6. Fetch Update Cart
       cart = (
          Cart.objects
          .prefetch_related('items__product')
@@ -135,19 +136,22 @@ class CartItemCreateView(APIView):
 
 
 class CartItemUpdateView(APIView):
+   
    permission_classes = [IsAuthenticated, IsCartOwner]
 
    def patch(self, request, pk):
+
       serializer = UpdateCartItemSerializer(data=request.data)
       serializer.is_valid(raise_exception=True)
 
       quantity = serializer.validated_data["quantity"]
 
+      # Read cart_id only.
+      # This query does not acquire a row lock.
       initial_item = get_object_or_404(
          CartItem.objects.only(
-            "id",
-            "cart_id",
-            "product_id",
+               "id",
+               "cart_id",
          ),
          pk=pk,
          cart__user=request.user,
@@ -155,51 +159,50 @@ class CartItemUpdateView(APIView):
 
       with transaction.atomic():
 
-         # 1. Lock Product
-         product = get_object_or_404(
-            Product.objects.select_for_update(),
-            pk=initial_item.product_id,
-         )
-
-         # 2. Lock Cart 
+         # 1. Lock Cart
          cart = get_object_or_404(
-            Cart.objects.select_for_update(),
-            pk=initial_item.cart_id,
-            user=request.user,
+               Cart.objects.select_for_update(),
+               pk=initial_item.cart_id,
+               user=request.user,
          )
 
-         # 3. Lock CartItem
+         # 2. Lock CartItem
          cart_item = get_object_or_404(
-            CartItem.objects.select_for_update(),
-            pk=pk,
-            cart=cart,
-            product=product,
+               CartItem.objects.select_for_update(),
+               pk=pk,
+               cart=cart,
          )
 
          self.check_object_permissions(
-            request, 
-            cart_item
+               request,
+               cart_item,
+         )
+
+         # 3. Lock Product
+         product = get_object_or_404(
+               Product.objects.select_for_update(),
+               pk=cart_item.product_id,
          )
 
          if not product.is_active:
-            raise ValidationError({
-               "product": "This product is unavailable."
-            })
+               raise ValidationError({
+                  "product": "This product is unavailable."
+               })
 
          if quantity > product.stock:
-            raise ValidationError({
-               "quantity": (
-                  f"Only {product.stock} items(s) "
-                  "are currently available."
-               )
-            })
+               raise ValidationError({
+                  "quantity": (
+                     f"Only {product.stock} item(s) "
+                     "are currently available."
+                  )
+               })
 
          cart_item.quantity = quantity
          cart_item.save(update_fields=["quantity"])
 
          cart_id = cart.pk
 
-      # Fetch Updated Cart
+      # 4. Fetch updated Cart
       cart = (
          Cart.objects
          .prefetch_related("items__product")
@@ -210,6 +213,7 @@ class CartItemUpdateView(APIView):
          CartSerializer(cart).data,
          status=status.HTTP_200_OK,
       )
+
 
 
 class CartItemDeleteView(APIView):

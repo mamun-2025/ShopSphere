@@ -108,3 +108,24 @@ urlpatterns = [
         name="admin-order-detail",
     ),
 ]
+
+
+
+"""
+Part 01 — Customer Order APIs
+01	Customer Order List	GET	/api/orders/
+02	Checkout	POST	/api/orders/checkout/
+03	Order Detail	GET	/api/orders/{order_number}/
+04	Cancellation Request	POST	/api/orders/{order_number}/cancel/
+05	Cancellation History	GET	/api/orders/{order_number}/cancellation/
+
+Part 02 — Admin Order APIs
+06	Admin Order List	GET	/api/orders/admin/
+07	Admin Order Detail	GET	/api/orders/admin/{order_number}/
+08	Update Order Status	PATCH	/api/orders/admin/{order_number}/status/
+09	Cancellation Request List	GET	/api/orders/admin/cancellations/
+10	Approve Cancellation	POST	/api/orders/admin/cancellations/{id}/approve/
+11	Reject Cancellation	POST	/api/orders/admin/cancellations/{id}/reject/
+12	Direct Admin Cancellation	POST	/api/orders/admin/{order_number}/cancel/
+
+"""
