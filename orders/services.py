@@ -431,7 +431,9 @@ def create_order_from_cart(
 ):
    """
    Create an order from the user's cart.
-   Clear the cart only after successful order creation.
+   
+   Lock Order:
+   Cart -> CartItem -> Product
    """
 
    try:
@@ -461,6 +463,7 @@ def create_order_from_cart(
       for item in cart_items
    ]
 
+   # create_order_from_items() locks Product rows.
    order = create_order_from_items(
       user=user,
       items=order_items,
@@ -470,7 +473,7 @@ def create_order_from_cart(
       coupon_code=coupon_code,
    )
 
-   # Only Cart Checkout clears cart items.
+   # Clear only after successful order creation.
    CartItem.objects.filter(
       cart=cart
    ).delete()

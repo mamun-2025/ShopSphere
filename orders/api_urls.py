@@ -20,6 +20,8 @@ from .api_views import (
     AdminDirectCancellationAPIView,
 )
 
+app_name = "orders_api"
+
 
 urlpatterns = [
     # =========================

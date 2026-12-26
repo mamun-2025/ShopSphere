@@ -2,13 +2,13 @@
 import uuid
 
 from django.conf import settings
-from django.core.validators import MinValueValidator
+from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
-from django.utils import timezone
 
 
-
-# Order model
+# =====================================================
+# Order Model
+# =====================================================
 class Order(models.Model):
 
    class Status(models.TextChoices):
@@ -22,8 +22,6 @@ class Order(models.Model):
    class PaymentMethod(models.TextChoices):
       COD = "cod", "Cash on Delivery"
       SSLCOMMERZ = "sslcommerz", "SSLCommerz"
-      BKASH = "bkash", "bkash"
-      NAGAD = "nagad", "Nagad"
 
    class PaymentStatus(models.TextChoices):
       UNPAID = "unpaid", "Unpaid"
@@ -66,6 +64,7 @@ class Order(models.Model):
    shipping_address_line = models.CharField(max_length=255)
    shipping_area = models.CharField(max_length=100)
    shipping_city_or_district = models.CharField(max_length=100)
+
    shipping_postal_code = models.CharField(
       max_length=20, 
       blank=True,
@@ -83,6 +82,7 @@ class Order(models.Model):
    )
    
    shipping_method_name = models.CharField(max_length=100)
+
    estimated_delivery_days = models.PositiveSmallIntegerField(
       default=3,
    )
@@ -145,13 +145,9 @@ class Order(models.Model):
       ],
    )
 
-   created_at = models.DateTimeField(
-      auto_now_add=True
-   )
+   created_at = models.DateTimeField(auto_now_add=True)
 
-   updated_at = models.DateTimeField(
-      auto_now=True,
-   )
+   updated_at = models.DateTimeField(auto_now=True)
 
    class Meta:
       ordering = ["-created_at"]
@@ -163,19 +159,23 @@ class Order(models.Model):
          ),
          models.CheckConstraint(
             condition=models.Q(discount_amount__gte=0),
-            name="order_discount_nonnegative.",
+            name="order_discount_nonnegative",
+         ),
+         models.CheckConstraint(
+            condition=models.Q(tax_amount__gte=0),
+            name="order_tax_nonnegative",
          ),
          models.CheckConstraint(
             condition=models.Q(shipping_fee__gte=0),
-            name="order_shipping_nonnegative.",
+            name="order_shipping_nonnegative",
          ),     
          models.CheckConstraint(
             condition=models.Q(service_fee__gte=0),
-            name="order_service__nonnegative",
+            name="order_service_nonnegative",
          ),
          models.CheckConstraint(
             condition=models.Q(total__gte=0),
-            name="order_total__nonnegative."
+            name="order_total_nonnegative",
          ),
 
       ]
@@ -189,9 +189,11 @@ class Order(models.Model):
    def __str__(self):
       return f"Order {self.order_number}"
 
-   
 
+   
+# =====================================================
 # OrderItem Model
+# =====================================================
 class OrderItem(models.Model):
    order = models.ForeignKey(
       Order,
@@ -231,7 +233,8 @@ class OrderItem(models.Model):
       decimal_places=2,
       default=0,
       validators=[
-         MinValueValidator(0)
+         MinValueValidator(0),
+         MaxValueValidator(100),
       ],
    )
 
@@ -240,7 +243,7 @@ class OrderItem(models.Model):
       decimal_places=2,
       default=0,
       validators=[
-         MinValueValidator(0)
+         MinValueValidator(0),
       ],
    )
 
@@ -265,8 +268,11 @@ class OrderItem(models.Model):
             name="order_item_quantity_positive",
          ),
          models.CheckConstraint(
-            condition=models.Q(tax_rate__gte=0),
-            name="order_item_tax_rate_nonnegative",
+            condition=models.Q(
+               tax_rate__gte=0, 
+               tax_rate__lte=100
+            ),
+            name="order_item_tax_rate_valid",
          ),
          models.CheckConstraint(
             condition=models.Q(tax_amount__gte=0),
@@ -284,7 +290,9 @@ class OrderItem(models.Model):
 
 
 
-# Order Cancellation Model
+# =====================================================
+# OrderCancellation Model
+# =====================================================
 class OrderCancellation(models.Model):
 
    class Source(models.TextChoices):
@@ -298,7 +306,7 @@ class OrderCancellation(models.Model):
       COMPLETED = "COMPLETED", "Completed"
 
    order = models.ForeignKey(
-      "orders.Order",
+      Order,
       on_delete=models.PROTECT,
       related_name="cancellations",
    )
@@ -318,6 +326,7 @@ class OrderCancellation(models.Model):
       settings.AUTH_USER_MODEL,
       on_delete=models.SET_NULL,
       null=True,
+      blank=True,
       related_name="initiated_order_cancellations",
    )
 
@@ -336,29 +345,29 @@ class OrderCancellation(models.Model):
       blank=True,
    )
 
-   admin_note = models.TextField(
-      blank=True,
-   )
+   admin_note = models.TextField(blank=True)
 
    customer_message = models.TextField(
       blank=True,
       null=True,
    )
 
-   created_at = models.DateTimeField(
-      auto_now_add=True,
-   )
+   created_at = models.DateTimeField(auto_now_add=True)
 
-   updated_at = models.DateTimeField(
-      auto_now=True,
-   )
+   updated_at = models.DateTimeField(auto_now=True)
 
    class Meta:
       ordering = ["-created_at"]
 
       permissions = [
-         ("review_order_cancellation", "Can review order cancellation requests.",),
-         ("directly_cancel_order", "Can directly cancel orders",),
+         (
+            "review_order_cancellation", 
+            "Can review order cancellation requests.",
+         ),
+         (
+            "directly_cancel_order", 
+            "Can directly cancel orders",
+         ),
       ]
 
       constraints = [

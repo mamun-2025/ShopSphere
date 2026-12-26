@@ -329,12 +329,12 @@ class AdminDirectCancellationAPIView(APIView):
     permission_classes = [IsAuthenticated, IsAdminUser]
 
     def post(self, request, order_number):
-        serialzier = AdminDirectCancellationSerializer(
+        serializer = AdminDirectCancellationSerializer(
             data=request.data
         )
-        serialzier.is_valid(raise_exception=True)
+        serializer.is_valid(raise_exception=True)
 
-        validated_data = serialzier.validated_data
+        validated_data = serializer.validated_data
 
         try:
             cancellation = directly_cancel_order(
@@ -346,7 +346,7 @@ class AdminDirectCancellationAPIView(APIView):
 
         except DjangoValidationError as exc:
             raise DRFValidationError({
-                "datail": exc.messages
+                "detail": exc.messages
             })
 
         response_serializer = AdminOrderCancellationSerializer(
