@@ -25,3 +25,15 @@ class CategorySerializer(serializers.ModelSerializer):
          "updated_at",
       ]
 
+   def validate_name(self, value):
+
+      value = value.strip()
+
+      if not value:
+         raise serializers.ValidationError(
+            "Category name cannot be empty."
+         )
+
+      return value 
+   
+
