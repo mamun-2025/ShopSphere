@@ -30,6 +30,14 @@ ALLOWED_HOSTS = [
    ".trycloudflare.com",
 ]
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://racing-collectibles-flying-arrival.trycloudflare.com",
+]
+
+SECURE_PROXY_SSL_HEADER = (
+    "HTTP_X_FORWARDED_PROTO",
+    "https",
+)
 
 # Application definition
 
@@ -238,7 +246,7 @@ REST_FRAMEWORK = {
 
 SIMPLE_JWT = {
    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),
-   "REFRESH_TOKEN_LIFETIEME": timedelta(days=1),
+   "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
 
    "ROTATE_REFRESH_TOKEN": True,
    "BLACKLIST_AFTER_ROTATION": True,
