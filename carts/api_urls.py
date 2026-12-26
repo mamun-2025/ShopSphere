@@ -10,6 +10,9 @@ from .api_views import (
    CartValidateView,
 )
 
+app_name = "carts_api"
+
+
 urlpatterns = [
    path(
       "",
@@ -38,3 +41,14 @@ urlpatterns = [
    ),
 
 ]
+
+
+
+"""
+GET	/api/cart/	Cart details
+POST	/api/cart/items/	Add item
+PATCH	/api/cart/items/1/	Update quantity
+DELETE	/api/cart/items/1/delete/	Remove item
+GET	/api/cart/validate/	Validate cart
+
+"""

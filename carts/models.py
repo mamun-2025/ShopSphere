@@ -26,7 +26,7 @@ class Cart(models.Model):
    def subtotal(self):
       return sum(
          item.product.price * item.quantity
-         for item in self.items.select_related("product")
+         for item in self.items.all()
       )
 
 
@@ -34,9 +34,7 @@ class Cart(models.Model):
 
       issues = []
 
-      cart_items = self.items.select_related("product")
-
-      for item in cart_items:
+      for item in self.items.all():
 
          product = item.product
 

@@ -10,10 +10,13 @@ class IsCartOwner(BasePermission):
    message = "You do not have permission to access this cart."
 
    def has_object_permission(self, request, view, obj):
+
+      # Cart Object
       if hasattr(obj, "user_id"):
          return obj.user_id == request.user.id 
 
-      if hasattr(obj, "cart"):
+      # CartItem Object
+      if hasattr(obj, "cart_id"):
          return obj.cart.user_id == request.user.id 
 
       return False

@@ -11,15 +11,21 @@ from rest_framework.exceptions import ValidationError
 
 from products.models import Product
 from .models import Cart, CartItem
-from .serializers import CartSerializer, AddCartItemSerializer, UpdateCartItemSerializer
+from .serializers import (
+   CartSerializer, 
+   AddCartItemSerializer, 
+   UpdateCartItemSerializer,
+)
 
 from .permissions import IsCartOwner
 
+
 class CartDetailView(APIView):
+
    permission_classes = [IsAuthenticated]
 
    def get(self, request):
-      cart, created = Cart.objects.get_or_create(
+      cart, _ = Cart.objects.get_or_create(
          user=request.user 
       )
 
@@ -38,34 +44,51 @@ class CartDetailView(APIView):
 
 
 class CartItemCreateView(APIView):
+
    permission_classes = [IsAuthenticated]
 
    def post(self, request):
-      serializer = AddCartItemSerializer(data=request.data)
+
+      serializer = AddCartItemSerializer(
+         data=request.data
+      )
       serializer.is_valid(raise_exception=True)
 
       product_id = serializer.validated_data["product_id"]
       quantity = serializer.validated_data["quantity"]
 
       with transaction.atomic():
+
+         # 1. Lock Product
          product = get_object_or_404(
             Product.objects.select_for_update(),
             pk=product_id,
-            is_active=True,
          )
 
-         cart, created = Cart.objects.get_or_create(
-            user=request.user
+         if not product.is_active:
+            raise ValidationError({
+               "product": "This product is currently unavailable."
+            })
+
+         # 2. Get and Lock Cart
+         cart, _ = Cart.objects.get_or_create(
+            user=request.user,
          )
 
-         cart = Cart.objects.select_for_update().get(
-            pk=cart.pk
+         cart = get_object_or_404(
+            Cart.objects.select_for_update(),
+            pk=cart.pk,
+            user=request.user,
          )
 
+         # 3. Lock existing CartItem
          cart_item = (
             CartItem.objects
             .select_for_update()
-            .filter(cart=cart, product=product)
+            .filter(
+               cart=cart, 
+               product=product
+            )
             .first()
          )
 
@@ -82,9 +105,11 @@ class CartItemCreateView(APIView):
                )
             })
 
+         # 5. Create or update CartItem
          if cart_item:
             cart_item.quantity = new_quantity
             cart_item.save(update_fields=["quantity"])
+            response_status = status.HTTP_200_OK
 
          else:
             CartItem.objects.create(
@@ -92,7 +117,11 @@ class CartItemCreateView(APIView):
                product=product,
                quantity=new_quantity,
             )
+            response_status = status.HTTP_201_CREATED
 
+         cart_id = cart.pk
+
+      # Fetch Update Cart
       cart = (
          Cart.objects
          .prefetch_related('items__product')
@@ -101,7 +130,7 @@ class CartItemCreateView(APIView):
 
       return Response(
          CartSerializer(cart).data,
-         status=status.HTTP_201_CREATED,
+         status=response_status,
       )
 
 
@@ -114,19 +143,42 @@ class CartItemUpdateView(APIView):
 
       quantity = serializer.validated_data["quantity"]
 
+      initial_item = get_object_or_404(
+         CartItem.objects.only(
+            "id",
+            "cart_id",
+            "product_id",
+         ),
+         pk=pk,
+         cart__user=request.user,
+      )
+
       with transaction.atomic():
-         cart_item = get_object_or_404(
-            CartItem.objects
-            .select_related("cart", "product")
-            .select_for_update(),
-            pk=pk,
-            cart__user=request.user,
+
+         # 1. Lock Product
+         product = get_object_or_404(
+            Product.objects.select_for_update(),
+            pk=initial_item.product_id,
          )
 
-         self.check_object_permissions(request, cart_item)
+         # 2. Lock Cart 
+         cart = get_object_or_404(
+            Cart.objects.select_for_update(),
+            pk=initial_item.cart_id,
+            user=request.user,
+         )
 
-         product = Product.objects.select_for_update().get(
-            pk=cart_item.product_id
+         # 3. Lock CartItem
+         cart_item = get_object_or_404(
+            CartItem.objects.select_for_update(),
+            pk=pk,
+            cart=cart,
+            product=product,
+         )
+
+         self.check_object_permissions(
+            request, 
+            cart_item
          )
 
          if not product.is_active:
@@ -145,8 +197,9 @@ class CartItemUpdateView(APIView):
          cart_item.quantity = quantity
          cart_item.save(update_fields=["quantity"])
 
-         cart_id = cart_item.cart_id 
+         cart_id = cart.pk
 
+      # Fetch Updated Cart
       cart = (
          Cart.objects
          .prefetch_related("items__product")
@@ -163,19 +216,39 @@ class CartItemDeleteView(APIView):
    permission_classes = [IsAuthenticated, IsCartOwner]
 
    def delete(self, request, pk):
+
+      Initial_item = get_object_or_404(
+         CartItem.objects.only(
+            "id",
+            "cart_id",
+         ),
+         pk=pk,
+         cart__user=request.user,
+      )
+
       with transaction.atomic():
 
-         cart_item = get_object_or_404(
-            CartItem.objects
-            .select_related("cart")
-            .select_for_update(),
-            pk=pk,
-            cart__user=request.user,
+         # 1. Lock Cart
+         cart = get_object_or_404(
+            Cart.objects.select_for_update(),
+            pk=Initial_item.cart_id,
+            user=request.user,
          )
 
-         self.check_object_permissions(request, cart_item)
+         # 2. Lock CartItem
+         cart_item = get_object_or_404(
+            CartItem.objects
+            .select_for_update(),
+            pk=pk,
+            cart=cart,
+         )
 
-         cart_id = cart_item.cart_id 
+         self.check_object_permissions(
+            request, 
+            cart_item
+         )
+
+         cart_id = cart.pk
          cart_item.delete()
 
 
@@ -192,6 +265,7 @@ class CartItemDeleteView(APIView):
 
 
 class CartValidateView(APIView):
+   
    permission_classes = [IsAuthenticated]
 
    def get(self, request):

@@ -6,20 +6,24 @@ from products.models import Product
 
 
 class CartItemSerializer(serializers.ModelSerializer):
+
    product_id = serializers.IntegerField(
       source="product.id",
       read_only=True,
    )
+
    product_name = serializers.CharField(
       source="product.name",
       read_only=True,
    )
+
    unit_price = serializers.DecimalField(
       source="product.price",
       max_digits=12,
       decimal_places=2,
       read_only=True,
    )
+
    line_total = serializers.DecimalField(
       max_digits=12,
       decimal_places=2,
@@ -27,7 +31,9 @@ class CartItemSerializer(serializers.ModelSerializer):
    )
 
    class Meta:
+
       model = CartItem
+
       fields = [
          "id",
          "product_id",
@@ -42,6 +48,7 @@ class CartItemSerializer(serializers.ModelSerializer):
 
 
 class CartSerializer(serializers.ModelSerializer):
+
    items = CartItemSerializer(
       many=True,
       read_only=True,
@@ -58,7 +65,9 @@ class CartSerializer(serializers.ModelSerializer):
    stock_issues = serializers.SerializerMethodField()
 
    class Meta:
+
       model = Cart 
+
       fields = [
          "id",
          "items",
@@ -72,24 +81,32 @@ class CartSerializer(serializers.ModelSerializer):
       read_only_fields = fields
 
    def get_total_items(self, obj):
-      return sum(item.quantity for item in obj.items.all())
+
+      return sum(
+         item.quantity 
+         for item in obj.items.all()
+      )
 
    def get_stock_issues(self, obj):
       return obj.get_stock_issues()
 
 
 class AddCartItemSerializer(serializers.Serializer):
+
    product_id = serializers.IntegerField(
       min_value=1
    )
+
    quantity = serializers.IntegerField(
       min_value=1,
       default=1,
    )
 
    def validate_product_id(self, value):
+
       try:
          product = Product.objects.get(pk=value)
+
       except Product.DoesNotExist:
          raise serializers.ValidationError(
             "Product does not exist."
@@ -105,7 +122,7 @@ class AddCartItemSerializer(serializers.Serializer):
 
 class UpdateCartItemSerializer(serializers.Serializer):
    quantity = serializers.IntegerField(
-      min_value=1
+      min_value=1,
    )
 
 
