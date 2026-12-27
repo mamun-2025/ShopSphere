@@ -169,28 +169,60 @@ paths:
   /api/cart/:
     get:
       operationId: cart_retrieve
+      description: Retrieve the authenticated user's cart with all cart items.
+      summary: Retrieve user's cart
       tags:
-      - cart
+      - Carts
       security:
       - jwtAuth: []
       - cookieAuth: []
       responses:
         '200':
-          description: No response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+          description: ''
   /api/cart/items/:
     post:
       operationId: cart_items_create
+      description: Add a product to the authenticated user's cart.
+      summary: Add product to cart
       tags:
-      - cart
+      - Carts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddCartItem'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AddCartItem'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AddCartItem'
+        required: true
       security:
       - jwtAuth: []
       - cookieAuth: []
       responses:
         '200':
-          description: No response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+          description: ''
   /api/cart/items/{id}/:
     patch:
       operationId: cart_items_partial_update
+      description: Update the quantity of an existing cart item.
+      summary: Update cart item quantity
       parameters:
       - in: path
         name: id
@@ -198,16 +230,33 @@ paths:
           type: integer
         required: true
       tags:
-      - cart
+      - Carts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateCartItem'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateCartItem'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateCartItem'
       security:
       - jwtAuth: []
       - cookieAuth: []
       responses:
         '200':
-          description: No response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+          description: ''
   /api/cart/items/{id}/delete/:
     delete:
       operationId: cart_items_delete_destroy
+      description: Remove an item from the authenticated user's cart.
+      summary: Remove cart item
       parameters:
       - in: path
         name: id
@@ -215,24 +264,34 @@ paths:
           type: integer
         required: true
       tags:
-      - cart
-      security:
-      - jwtAuth: []
-      - cookieAuth: []
-      responses:
-        '204':
-          description: No response body
-  /api/cart/validate/:
-    get:
-      operationId: cart_validate_retrieve
-      tags:
-      - cart
+      - Carts
       security:
       - jwtAuth: []
       - cookieAuth: []
       responses:
         '200':
-          description: No response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+          description: ''
+  /api/cart/validate/:
+    get:
+      operationId: cart_validate_retrieve
+      description: Check whether cart items have sufficient stock.
+      summary: Validate cart
+      tags:
+      - Carts
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartValidationResponse'
+          description: ''
   /api/categories/:
     get:
       operationId: categories_list
@@ -1033,6 +1092,18 @@ paths:
           description: No response body
 components:
   schemas:
+    AddCartItem:
+      type: object
+      properties:
+        product_id:
+          type: integer
+          minimum: 1
+        quantity:
+          type: integer
+          minimum: 1
+          default: 1
+      required:
+      - product_id
     AdminOrder:
       type: object
       properties:
@@ -1323,6 +1394,95 @@ components:
       - status
       - updated_at
       - username
+    Cart:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartItem'
+          readOnly: true
+        subtotal:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        total_items:
+          type: string
+          readOnly: true
+        stock_issues:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - items
+      - stock_issues
+      - subtotal
+      - total_items
+      - updated_at
+    CartItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product_id:
+          type: integer
+          readOnly: true
+        product_name:
+          type: string
+          readOnly: true
+        unit_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        quantity:
+          type: integer
+          readOnly: true
+        line_total:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - line_total
+      - product_id
+      - product_name
+      - quantity
+      - unit_price
+    CartValidationResponse:
+      type: object
+      properties:
+        valid:
+          type: boolean
+        message:
+          type: string
+        issues:
+          type: array
+          items: {}
+      required:
+      - issues
+      - message
+      - valid
     Category:
       type: object
       properties:
@@ -2083,6 +2243,12 @@ components:
           type: string
           format: date-time
           readOnly: true
+    PatchedUpdateCartItem:
+      type: object
+      properties:
+        quantity:
+          type: integer
+          minimum: 1
     PatchedUserProfile:
       type: object
       properties:

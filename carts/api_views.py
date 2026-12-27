@@ -5,7 +5,11 @@ from django.shortcuts import get_object_or_404
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework import status
+from rest_framework import serializers, status
+from drf_spectacular.utils import (
+   extend_schema,
+   inline_serializer,
+)
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.exceptions import ValidationError
 
@@ -23,6 +27,15 @@ from .permissions import IsCartOwner
 class CartDetailView(APIView):
 
    permission_classes = [IsAuthenticated]
+
+   @extend_schema(
+      tags=["Carts"],
+      summary="Retrieve user's cart",
+      description="Retrieve the authenticated user's cart with all cart items.",
+      responses={
+         200: CartSerializer,
+      },
+   )
 
    def get(self, request):
       cart, _ = Cart.objects.get_or_create(
@@ -46,6 +59,17 @@ class CartDetailView(APIView):
 class CartItemCreateView(APIView):
 
    permission_classes = [IsAuthenticated]
+
+   @extend_schema(
+      tags=["Carts"],
+      summary="Add product to cart",
+      description="Add a product to the authenticated user's cart.",
+      request=AddCartItemSerializer,
+      responses={
+         200: CartSerializer,
+         201: CartSerializer,
+      },
+   )
 
    def post(self, request):
 
@@ -140,6 +164,16 @@ class CartItemUpdateView(APIView):
    
    permission_classes = [IsAuthenticated, IsCartOwner]
 
+   @extend_schema(
+      tags=["Carts"],
+      summary="Update cart item quantity",
+      description="Update the quantity of an existing cart item.",
+      request=UpdateCartItemSerializer,
+      responses={
+         200: CartSerializer,
+      },
+   )
+
    def patch(self, request, pk):
 
       serializer = UpdateCartItemSerializer(data=request.data)
@@ -222,6 +256,15 @@ class CartItemUpdateView(APIView):
 class CartItemDeleteView(APIView):
    permission_classes = [IsAuthenticated, IsCartOwner]
 
+   @extend_schema(
+      tags=["Carts"],
+      summary="Remove cart item",
+      description="Remove an item from the authenticated user's cart.",
+      responses={
+         200: CartSerializer,
+      },
+   )
+
    def delete(self, request, pk):
 
       Initial_item = get_object_or_404(
@@ -274,6 +317,24 @@ class CartItemDeleteView(APIView):
 class CartValidateView(APIView):
    
    permission_classes = [IsAuthenticated]
+
+   @extend_schema(
+      tags=["Carts"],
+      summary="Validate cart",
+      description="Check whether cart items have sufficient stock.",
+      responses={
+         200: inline_serializer(
+            name="CartValidationResponseSerializer",
+            fields={
+               "valid": serializers.BooleanField(),
+               "message": serializers.CharField(),
+               "issues": serializers.ListField(
+                  child=serializers.JSONField(),
+               ),
+            },
+         ),
+      },
+   )
 
    def get(self, request):
       try:
