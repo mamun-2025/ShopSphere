@@ -10,6 +10,8 @@ from .serializers import (
    UserProfileSerializer,
    PasswordChangeSerializer,
 )
+from drf_spectacular.utils import extend_schema
+
 
 # User Registration
 class RegistrationAPIView(generics.CreateAPIView):
@@ -34,6 +36,23 @@ class UserProfileAPIView(generics.RetrieveUpdateAPIView):
 
 
 # User Password Change
+@extend_schema(
+   tags=["Accounts"],
+   summary="Change user password",
+   description="Change password for authenticated users.",
+   request=PasswordChangeSerializer,
+   responses={
+      200: {
+         "description": "Password changed successfully."
+      },
+      400: {
+         "description": "Invalid password data."
+      },
+      401: {
+         "description": "Authentication required."
+      },
+   },
+)
 class UserPasswordChangeAPIView(APIView):
    permission_classes = [IsAuthenticated]
 

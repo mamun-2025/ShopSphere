@@ -4,8 +4,16 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
 
+from drf_spectacular.views import (
+   SpectacularAPIView,
+   SpectacularSwaggerView,
+   SpectacularRedocView,
+)
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+    # Application URLs 
     path('accounts/', include('accounts.urls')),
     path('categories/', include('categories.urls')),
     path('products/', include('products.urls')),
@@ -26,6 +34,23 @@ urlpatterns = [
     path("api/cart/", include("carts.api_urls")),
     path("api/orders/", include("orders.api_urls")),
     path("api/payments/", include("payments.api_urls")),
+
+    # Swagger/OpenAPI Documentation
+    path(
+       "api/schema/",
+       SpectacularAPIView.as_view(),
+       name="schema",
+    ),
+    path(
+       "api/docs/",
+       SpectacularSwaggerView.as_view(),
+       name="swagger-ui",
+    ),
+    path(
+       "api/redoc/",
+       SpectacularRedocView.as_view(),
+       name="redoc",
+    ),
     
 ]
 if settings.DEBUG:

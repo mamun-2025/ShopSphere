@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "django_filters",
     "rest_framework_simplejwt.token_blacklist",
+    "drf_spectacular",
 
     # Local App
     'accounts',
@@ -247,6 +248,8 @@ REST_FRAMEWORK = {
    ),
 
    "PAGE_SIZE": 10,
+
+   "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
    
 }
 
@@ -258,4 +261,40 @@ SIMPLE_JWT = {
    "BLACKLIST_AFTER_ROTATION": True,
 
    "AUTH_HEADER_TYPES": ("Bearer",),
+}
+
+SPECTACULAR_SETTINGS = {
+   "TITLE": "ShopSphere API",
+
+   "Description": 
+   """
+   ShopSphere is a comprehensive E-commerce REST API 
+   built with Python, Django, and Django REST Framework.
+
+   The API provides endpoints for managing users, products,
+   shopping carts, orders, payments, inventory, shipping,
+   and other e-commerce operations.
+
+   Features:
+   - User Registration, Authentication and JWT Authorization
+   - User Profile Management
+   - Product and Category Management
+   - Product Search, Filtering, Ordering, and Pagination
+   - Product Reviews and Ratings
+   - Shopping Cart Management
+   - Wishlist Management
+   - Inventory and Stock Management
+   - Order creation and Management
+   - Payment Integration and Transaction Management
+   - Shipping Address and Shipping Method Management
+   - Coupon and Discount Management
+   - Tax Calculation
+   - Invoice Generation
+   - Role-Based Access Control
+   """,
+
+   "VERSION": "1.0.0",
+
+   "SERVE_INCLUDE_SCHEMA": False,
+   
 }
