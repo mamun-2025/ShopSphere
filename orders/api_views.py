@@ -2,6 +2,7 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+from drf_spectacular.utils import extend_schema
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework.exceptions import (
@@ -26,7 +27,6 @@ from .models import Order, OrderCancellation
 from .serializers import (
    OrderSerializer,
    CustomerOrderDetailSerializer,
-   OrderItemSerializer,
    CheckoutSerializer,
    CustomerCancellationRequestSerializer,
    CancellationReviewSerializer,
@@ -76,6 +76,16 @@ class CustomerOrderDetailAPIView(generics.RetrieveAPIView):
 class CheckoutAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
+    @extend_schema(
+        tags=["Orders"],
+        summary="Checkout cart",
+        description="Create an order from the authenticated user's cart.",
+        request=CheckoutSerializer,
+        responses={
+            201: OrderSerializer,
+        },
+    )
+
     def post(self, request):
         serializer = CheckoutSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -107,6 +117,16 @@ class CheckoutAPIView(APIView):
 # Customer Order Cancellation API 
 class CustomerOrderCancellationAPIView(APIView):
     permission_classes = [IsAuthenticated]
+
+    @extend_schema(
+        tags=["Orders"],
+        summary="Request order cancellation",
+        description="Submit a cancellation request for an order.",
+        request=CustomerCancellationRequestSerializer,
+        responses={
+            201: OrderCancellationSerializer,
+        },
+    )
 
     def post(self, request, order_number):
         serializer = CustomerCancellationRequestSerializer(
@@ -200,6 +220,16 @@ class AdminOrderDetailAPIView(generics.RetrieveAPIView):
 class AdminOrderStatusUpdateAPIView(APIView):
     permission_classes = [IsAuthenticated, IsAdminUser]
 
+    @extend_schema(
+        tags=["Orders"],
+        summary="Update order status",
+        description="Update the status of an order as an administrator.",
+        request=AdminOrderStatusSerializer,
+        responses={
+            200: AdminOrderSerializer,
+        },
+    )
+
     def patch(self, request, order_number):
         serializer = AdminOrderStatusSerializer(
             data=request.data
@@ -257,6 +287,16 @@ class AdminCancellationListAPIView(generics.ListAPIView):
 class AdminCancellationApproveAPIView(APIView):
     permission_classes = [IsAuthenticated, IsAdminUser]
 
+    @extend_schema(
+        tags=["Orders"],
+        summary="Approve cancellation request",
+        description="Approve a customer's order cancellation request.",
+        request=CancellationReviewSerializer,
+        responses={
+            200: AdminOrderCancellationSerializer,
+        }
+    )
+
     def post(self, request, cancellation_id):
         serializer = CancellationReviewSerializer(
             data=request.data
@@ -291,6 +331,16 @@ class AdminCancellationApproveAPIView(APIView):
 # Admin Cancellation Reject API
 class AdminCancellationRejectAPIView(APIView):
     permission_classes = [IsAuthenticated, IsAdminUser]
+
+    @extend_schema(
+        tags=["Orders"],
+        summary="Reject cancellation request",
+        description="Reject a customer's order cancellation request.",
+        request=CancellationReviewSerializer,
+        responses={
+            200: AdminOrderCancellationSerializer,
+        },
+    )
 
     def post(self, request, cancellation_id):
         serializer = CancellationReviewSerializer(
@@ -327,6 +377,16 @@ class AdminCancellationRejectAPIView(APIView):
 # Admin Direct Cancellation API
 class AdminDirectCancellationAPIView(APIView):
     permission_classes = [IsAuthenticated, IsAdminUser]
+
+    @extend_schema(
+        tags=["Orders"],
+        summary="Directly cancel an order",
+        description="Allow an administrator to directly cancel an order.",
+        request=AdminDirectCancellationSerializer,
+        responses={
+            200: AdminOrderCancellationSerializer,
+        },
+    )
 
     def post(self, request, order_number):
         serializer = AdminDirectCancellationSerializer(
