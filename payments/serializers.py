@@ -46,22 +46,24 @@ class AdminPaymentSerializer(serializers.ModelSerializer):
       read_only=True,
    )
 
-   model = Payment
+   class Meta:
 
-   fields = [
-      "payment_reference",
-      "order_id",
-      "username",
-      "email",
-      "amount",
-      "currency",
-      "method",
-      "status",
-      "gateway_transaction_id",
-      "created_at",
-      "updated_at",
-   ]
+      model = Payment
 
-   read_only_fields = fields
+      fields = [
+         "payment_reference",
+         "order_id",
+         "username",
+         "email",
+         "amount",
+         "currency",
+         "method",
+         "status",
+         "gateway_transaction_id",
+         "created_at",
+         "updated_at",
+      ]
+
+      read_only_fields = fields
 
    
