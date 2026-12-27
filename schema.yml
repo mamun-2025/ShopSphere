@@ -530,6 +530,8 @@ paths:
   /api/orders/{order_number}/cancel/:
     post:
       operationId: orders_cancel_create
+      description: Submit a cancellation request for an order.
+      summary: Request order cancellation
       parameters:
       - in: path
         name: order_number
@@ -538,13 +540,29 @@ paths:
           format: uuid
         required: true
       tags:
-      - orders
+      - Orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerCancellationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomerCancellationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomerCancellationRequest'
+        required: true
       security:
       - jwtAuth: []
       - cookieAuth: []
       responses:
-        '200':
-          description: No response body
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderCancellation'
+          description: ''
   /api/orders/{order_number}/cancellation/:
     get:
       operationId: orders_cancellation_list
@@ -644,6 +662,8 @@ paths:
   /api/orders/admin/{order_number}/cancel/:
     post:
       operationId: orders_admin_cancel_create
+      description: Allow an administrator to directly cancel an order.
+      summary: Directly cancel an order
       parameters:
       - in: path
         name: order_number
@@ -652,16 +672,34 @@ paths:
           format: uuid
         required: true
       tags:
-      - orders
+      - Orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminDirectCancellation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminDirectCancellation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminDirectCancellation'
+        required: true
       security:
       - jwtAuth: []
       - cookieAuth: []
       responses:
         '200':
-          description: No response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminOrderCancellation'
+          description: ''
   /api/orders/admin/{order_number}/status/:
     patch:
       operationId: orders_admin_status_partial_update
+      description: Update the status of an order as an administrator.
+      summary: Update order status
       parameters:
       - in: path
         name: order_number
@@ -670,13 +708,28 @@ paths:
           format: uuid
         required: true
       tags:
-      - orders
+      - Orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminOrderStatus'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminOrderStatus'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminOrderStatus'
       security:
       - jwtAuth: []
       - cookieAuth: []
       responses:
         '200':
-          description: No response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminOrder'
+          description: ''
   /api/orders/admin/cancellations/:
     get:
       operationId: orders_admin_cancellations_list
@@ -714,6 +767,8 @@ paths:
   /api/orders/admin/cancellations/{cancellation_id}/approve/:
     post:
       operationId: orders_admin_cancellations_approve_create
+      description: Approve a customer's order cancellation request.
+      summary: Approve cancellation request
       parameters:
       - in: path
         name: cancellation_id
@@ -721,16 +776,34 @@ paths:
           type: integer
         required: true
       tags:
-      - orders
+      - Orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancellationReview'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CancellationReview'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CancellationReview'
+        required: true
       security:
       - jwtAuth: []
       - cookieAuth: []
       responses:
         '200':
-          description: No response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminOrderCancellation'
+          description: ''
   /api/orders/admin/cancellations/{cancellation_id}/reject/:
     post:
       operationId: orders_admin_cancellations_reject_create
+      description: Reject a customer's order cancellation request.
+      summary: Reject cancellation request
       parameters:
       - in: path
         name: cancellation_id
@@ -738,24 +811,58 @@ paths:
           type: integer
         required: true
       tags:
-      - orders
+      - Orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancellationReview'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CancellationReview'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CancellationReview'
+        required: true
       security:
       - jwtAuth: []
       - cookieAuth: []
       responses:
         '200':
-          description: No response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminOrderCancellation'
+          description: ''
   /api/orders/checkout/:
     post:
       operationId: orders_checkout_create
+      description: Create an order from the authenticated user's cart.
+      summary: Checkout cart
       tags:
-      - orders
+      - Orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Checkout'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Checkout'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Checkout'
+        required: true
       security:
       - jwtAuth: []
       - cookieAuth: []
       responses:
-        '200':
-          description: No response body
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          description: ''
   /api/payments/:
     get:
       operationId: payments_list
@@ -763,6 +870,20 @@ paths:
         Customers can view only their own payments.
         Supports pagination, status filter, method filter, search and ordering.
       parameters:
+      - in: query
+        name: method
+        schema:
+          type: string
+          enum:
+          - bkash
+          - cod
+          - nagad
+          - sslcommerz
+        description: |-
+          * `cod` - Cash on Delivery
+          * `sslcommerz` - SSLCommerz
+          * `bkash` - bkash
+          * `nagad` - Nagad
       - name: ordering
         required: false
         in: query
@@ -781,6 +902,24 @@ paths:
         description: A search term.
         schema:
           type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - cancelled
+          - failed
+          - pending
+          - processing
+          - refunded
+          - success
+        description: |-
+          * `pending` - Pending
+          * `processing` - Processing
+          * `success` - Success
+          * `failed` - Failed
+          * `cancelled` - Cancelled
+          * `refunded` - Refunded
       tags:
       - payments
       security:
@@ -1104,6 +1243,19 @@ components:
           default: 1
       required:
       - product_id
+    AdminDirectCancellation:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 1000
+          minLength: 5
+        admin_note:
+          type: string
+          nullable: true
+          maxLength: 1000
+      required:
+      - reason
     AdminOrder:
       type: object
       properties:
@@ -1130,7 +1282,7 @@ components:
           readOnly: true
         payment_method:
           allOf:
-          - $ref: '#/components/schemas/PaymentMethodEnum'
+          - $ref: '#/components/schemas/PaymentMethod940Enum'
           readOnly: true
         payment_method_display:
           type: string
@@ -1394,6 +1546,19 @@ components:
       - status
       - updated_at
       - username
+    CancellationReview:
+      type: object
+      properties:
+        admin_note:
+          type: string
+          nullable: true
+          maxLength: 1000
+        customer_message:
+          type: string
+          maxLength: 1000
+      required:
+      - admin_note
+      - customer_message
     Cart:
       type: object
       properties:
@@ -1411,10 +1576,12 @@ components:
           pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
           readOnly: true
         total_items:
-          type: string
+          type: integer
           readOnly: true
         stock_issues:
-          type: string
+          type: array
+          items:
+            type: string
           readOnly: true
         created_at:
           type: string
@@ -1509,6 +1676,42 @@ components:
       - id
       - name
       - updated_at
+    Checkout:
+      type: object
+      properties:
+        shipping_address_id:
+          type: integer
+          minimum: 1
+        shipping_method_id:
+          type: integer
+          minimum: 1
+        payment_method:
+          $ref: '#/components/schemas/CheckoutPaymentMethodEnum'
+        coupon_code:
+          type: string
+          nullable: true
+          maxLength: 50
+      required:
+      - payment_method
+      - shipping_address_id
+      - shipping_method_id
+    CheckoutPaymentMethodEnum:
+      enum:
+      - cod
+      - sslcommerz
+      type: string
+      description: |-
+        * `cod` - cod
+        * `sslcommerz` - sslcommerz
+    CustomerCancellationRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 1000
+          minLength: 5
+      required:
+      - reason
     CustomerOrderDetail:
       type: object
       properties:
@@ -1531,7 +1734,7 @@ components:
           readOnly: true
         payment_method:
           allOf:
-          - $ref: '#/components/schemas/PaymentMethodEnum'
+          - $ref: '#/components/schemas/PaymentMethod940Enum'
           readOnly: true
         payment_method_display:
           type: string
@@ -1736,7 +1939,7 @@ components:
           readOnly: true
         payment_method:
           allOf:
-          - $ref: '#/components/schemas/PaymentMethodEnum'
+          - $ref: '#/components/schemas/PaymentMethod940Enum'
           readOnly: true
         payment_method_display:
           type: string
@@ -2169,6 +2372,11 @@ components:
       - confirm_new_password
       - new_password
       - old_password
+    PatchedAdminOrderStatus:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status804Enum'
     PatchedCategory:
       type: object
       properties:
@@ -2287,7 +2495,7 @@ components:
           nullable: true
         address:
           type: string
-    PaymentMethodEnum:
+    PaymentMethod940Enum:
       enum:
       - cod
       - sslcommerz

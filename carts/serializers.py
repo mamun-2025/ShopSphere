@@ -80,14 +80,14 @@ class CartSerializer(serializers.ModelSerializer):
 
       read_only_fields = fields
 
-   def get_total_items(self, obj):
+   def get_total_items(self, obj) -> int:
 
       return sum(
          item.quantity 
          for item in obj.items.all()
       )
 
-   def get_stock_issues(self, obj):
+   def get_stock_issues(self, obj) -> list[str]:
       return obj.get_stock_issues()
 
 

@@ -44,6 +44,10 @@ class CustomerOrderListAPIView(generics.ListAPIView):
    permission_classes = [IsAuthenticated]
 
    def get_queryset(self):
+
+      if getattr(self, "swagger_fake_view", False):
+        return Order.objects.none()
+      
       return (
          Order.objects
          .filter(user=self.request.user)
@@ -163,6 +167,10 @@ class CustomerCancellationDetailAPIView(generics.ListAPIView):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
+
+        if getattr(self, "swagger_fake_view", False):
+            return OrderCancellation.objects.none()
+        
         return (
             OrderCancellation.objects
             .filter(
@@ -264,6 +272,10 @@ class AdminCancellationListAPIView(generics.ListAPIView):
     permission_classes = [IsAuthenticated, IsAdminUser]
 
     def get_queryset(self):
+
+        if getattr(self, "swagger_fake_view", False):
+            return OrderCancellation.objects.none()
+        
         if not self.request.user.has_perm(
             "orders.review_order_cancellation"
         ):
