@@ -71,7 +71,13 @@ class CartItemCreateView(APIView):
             user=request.user,
          )
 
-         # 3. Lock existing CartItem
+         # 3. Lock Product
+         product = get_object_or_404(
+            Product.objects.select_for_update(),
+            pk=product_id,
+         )
+
+         # 4. Lock existing CartItem
          cart_item = (
             CartItem.objects
             .select_for_update()
@@ -82,11 +88,6 @@ class CartItemCreateView(APIView):
             .first()
          )
 
-         # 4. Lock Product
-         product = get_object_or_404(
-            Product.objects.select_for_update(),
-            pk=product_id,
-         )
 
          if not product.is_active:
             raise ValidationError({
@@ -161,28 +162,30 @@ class CartItemUpdateView(APIView):
 
          # 1. Lock Cart
          cart = get_object_or_404(
-               Cart.objects.select_for_update(),
-               pk=initial_item.cart_id,
-               user=request.user,
+            Cart.objects.select_for_update(),
+            pk=initial_item.cart_id,
+            user=request.user,
          )
 
-         # 2. Lock CartItem
-         cart_item = get_object_or_404(
-               CartItem.objects.select_for_update(),
-               pk=pk,
-               cart=cart,
-         )
-
-         self.check_object_permissions(
-               request,
-               cart_item,
-         )
-
-         # 3. Lock Product
+         # 2. Lock Product
          product = get_object_or_404(
-               Product.objects.select_for_update(),
-               pk=cart_item.product_id,
+            Product.objects.select_for_update(),
+            pk=(
+               CartItem.objects
+               .only("product_id")
+               .get(pk=pk, cart=cart)
+               .product_id
+            ),
          )
+
+         # 3. Lock CartItem
+         cart_item = get_object_or_404(
+            CartItem.objects.select_for_update(),
+            pk=pk,
+            cart=cart,
+         )
+
+         self.check_object_permissions(request, cart_item)
 
          if not product.is_active:
                raise ValidationError({
