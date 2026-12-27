@@ -1275,14 +1275,14 @@ components:
           readOnly: true
         status:
           allOf:
-          - $ref: '#/components/schemas/Status804Enum'
+          - $ref: '#/components/schemas/OrderStatusEnum'
           readOnly: true
         status_display:
           type: string
           readOnly: true
         payment_method:
           allOf:
-          - $ref: '#/components/schemas/PaymentMethod940Enum'
+          - $ref: '#/components/schemas/OrderPaymentMethodEnum'
           readOnly: true
         payment_method_display:
           type: string
@@ -1433,7 +1433,7 @@ components:
           readOnly: true
         status:
           allOf:
-          - $ref: '#/components/schemas/Status0b7Enum'
+          - $ref: '#/components/schemas/OrderCancellationStatusEnum'
           readOnly: true
         status_display:
           type: string
@@ -1520,7 +1520,7 @@ components:
           readOnly: true
         status:
           allOf:
-          - $ref: '#/components/schemas/Status692Enum'
+          - $ref: '#/components/schemas/PaymentStatusEnum'
           readOnly: true
         gateway_transaction_id:
           type: string
@@ -1727,14 +1727,14 @@ components:
           readOnly: true
         status:
           allOf:
-          - $ref: '#/components/schemas/Status804Enum'
+          - $ref: '#/components/schemas/OrderStatusEnum'
           readOnly: true
         status_display:
           type: string
           readOnly: true
         payment_method:
           allOf:
-          - $ref: '#/components/schemas/PaymentMethod940Enum'
+          - $ref: '#/components/schemas/OrderPaymentMethodEnum'
           readOnly: true
         payment_method_display:
           type: string
@@ -1882,7 +1882,7 @@ components:
           readOnly: true
         status:
           allOf:
-          - $ref: '#/components/schemas/Status692Enum'
+          - $ref: '#/components/schemas/PaymentStatusEnum'
           readOnly: true
         gateway_transaction_id:
           type: string
@@ -1932,14 +1932,14 @@ components:
           readOnly: true
         status:
           allOf:
-          - $ref: '#/components/schemas/Status804Enum'
+          - $ref: '#/components/schemas/OrderStatusEnum'
           readOnly: true
         status_display:
           type: string
           readOnly: true
         payment_method:
           allOf:
-          - $ref: '#/components/schemas/PaymentMethod940Enum'
+          - $ref: '#/components/schemas/OrderPaymentMethodEnum'
           readOnly: true
         payment_method_display:
           type: string
@@ -2076,7 +2076,7 @@ components:
           readOnly: true
         status:
           allOf:
-          - $ref: '#/components/schemas/Status0b7Enum'
+          - $ref: '#/components/schemas/OrderCancellationStatusEnum'
           readOnly: true
         status_display:
           type: string
@@ -2123,6 +2123,18 @@ components:
       - status
       - status_display
       - updated_at
+    OrderCancellationStatusEnum:
+      enum:
+      - PENDING
+      - APPROVED
+      - REJECTED
+      - COMPLETED
+      type: string
+      description: |-
+        * `PENDING` - Pending
+        * `APPROVED` - Approved
+        * `REJECTED` - Rejected
+        * `COMPLETED` - Completed
     OrderItem:
       type: object
       properties:
@@ -2172,6 +2184,30 @@ components:
       - tax_amount
       - tax_rate
       - unit_price
+    OrderPaymentMethodEnum:
+      enum:
+      - cod
+      - sslcommerz
+      type: string
+      description: |-
+        * `cod` - Cash on Delivery
+        * `sslcommerz` - SSLCommerz
+    OrderStatusEnum:
+      enum:
+      - pending
+      - confirmed
+      - processing
+      - shipped
+      - delivered
+      - cancelled
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `confirmed` - Confirmed
+        * `processing` - Processing
+        * `shipped` - Shipped
+        * `delivered` - Delivered
+        * `cancelled` - Cancelled
     PaginatedAdminOrderCancellationList:
       type: object
       required:
@@ -2376,7 +2412,7 @@ components:
       type: object
       properties:
         status:
-          $ref: '#/components/schemas/Status804Enum'
+          $ref: '#/components/schemas/OrderStatusEnum'
     PatchedCategory:
       type: object
       properties:
@@ -2495,14 +2531,6 @@ components:
           nullable: true
         address:
           type: string
-    PaymentMethod940Enum:
-      enum:
-      - cod
-      - sslcommerz
-      type: string
-      description: |-
-        * `cod` - Cash on Delivery
-        * `sslcommerz` - SSLCommerz
     PaymentStatusEnum:
       enum:
       - unpaid
@@ -2619,50 +2647,6 @@ components:
       description: |-
         * `CUSTOMER_REQUEST` - Customer Request
         * `ADMIN_DIRECT` - Direct Admin Cancellation
-    Status0b7Enum:
-      enum:
-      - PENDING
-      - APPROVED
-      - REJECTED
-      - COMPLETED
-      type: string
-      description: |-
-        * `PENDING` - Pending
-        * `APPROVED` - Approved
-        * `REJECTED` - Rejected
-        * `COMPLETED` - Completed
-    Status692Enum:
-      enum:
-      - pending
-      - processing
-      - success
-      - failed
-      - cancelled
-      - refunded
-      type: string
-      description: |-
-        * `pending` - Pending
-        * `processing` - Processing
-        * `success` - Success
-        * `failed` - Failed
-        * `cancelled` - Cancelled
-        * `refunded` - Refunded
-    Status804Enum:
-      enum:
-      - pending
-      - confirmed
-      - processing
-      - shipped
-      - delivered
-      - cancelled
-      type: string
-      description: |-
-        * `pending` - Pending
-        * `confirmed` - Confirmed
-        * `processing` - Processing
-        * `shipped` - Shipped
-        * `delivered` - Delivered
-        * `cancelled` - Cancelled
     TokenObtainPair:
       type: object
       properties:

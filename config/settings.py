@@ -296,5 +296,12 @@ SPECTACULAR_SETTINGS = {
    "VERSION": "1.0.0",
 
    "SERVE_INCLUDE_SCHEMA": False,
+
+   "ENUM_NAME_OVERRIDES": {
+    "OrderStatusEnum": "orders.models.Order.Status",
+    "OrderCancellationStatusEnum": "orders.models.OrderCancellation.Status",
+    "PaymentStatusEnum": "payments.models.Payment.Status",
+    "OrderPaymentMethodEnum": "orders.models.Order.PaymentMethod",
+   },
    
 }
