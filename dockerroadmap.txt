@@ -241,3 +241,160 @@ media/	Local uploaded media
 ##############################################################################################################
 
 
+Dockerfile তৈরি করো
+VS Code-এর ShopSphere root directory-তে নতুন একটি ফাইল তৈরি করো:
+
+Dockerfile
+
+তারপর নিচের code লিখো:
+
+# 1. Python Base Image
+FROM python:3.14-slim
+
+# 2. Prevent Python from creating .pyc files
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# 3. Show Python output immediately
+ENV PYTHONUNBUFFERED=1
+
+# 4. Set container working directory
+WORKDIR /app
+
+# 5. Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libpq-dev \
+    libpango-1.0-0 \
+    libpangoft2-1.0-0 \
+    libharfbuzz0b \
+    libffi-dev \
+    libcairo2 \
+    libgdk-pixbuf-2.0-0 \
+    shared-mime-info \
+    fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/*
+
+# 6. Install Python dependencies
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt
+
+# 7. Copy ShopSphere project files
+COPY . .
+
+# 8. Expose Django application port
+EXPOSE 8000
+
+# 9. Start Django application
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+
+
+
+2.3 — প্রতিটি instruction-এর কাজ
+Instruction	কাজ
+FROM	Python-এর base image নির্বাচন
+ENV	Container-এর environment variables নির্ধারণ
+WORKDIR	Container-এর working directory
+RUN	Image build করার সময় command চালানো
+COPY	Host project files container-এ কপি
+EXPOSE	Application-এর port ঘোষণা
+CMD	Container চালু হলে default command
+কয়েকটি গুরুত্বপূর্ণ বিষয়
+১. python:3.14-slim
+
+তোমার বর্তমান Python version 3.14.4। তাই আমরা Python 3.14-এর slim image ব্যবহার করছি। তবে তোমার requirements.txt-এর সব dependency এই image-এ install হয় কি না, সেটি build করার সময় যাচাই করতে হবে।
+
+২. WeasyPrint dependencies
+
+তোমার ShopSphere-এ PDF invoice তৈরির জন্য WeasyPrint রয়েছে। তাই প্রয়োজনীয় কিছু Linux system libraries যুক্ত করেছি। এগুলো না থাকলে Docker-এর মধ্যে PDF generation-এ সমস্যা হতে পারে।
+
+৩. COPY requirements.txt .
+
+প্রথমে শুধু requirements কপি করছি। এতে Docker build cache কাজে লাগাতে পারে। পরবর্তীতে source code পরিবর্তন হলেও dependencies বারবার install করতে হবে না, যদি requirements পরিবর্তন না হয়।
+
+৪. CMD
+
+এখন development-এর জন্য Django development server ব্যবহার করছি। Production deployment-এর আগে Gunicorn ব্যবহার করব।
+
+Docker Image তৈরি
+ShopSphere project root directory-তে Terminal খুলে চালাও:
+docker build -t shopsphere:1.0 .
+
+
+এখানে:
+অংশ	অর্থ
+docker build	Docker image তৈরি করবে
+-t	Image-এর নাম ও tag নির্ধারণ করবে
+shopsphere	Image name
+1.0	Image version/tag
+.	বর্তমান directory-কে build context হিসেবে ব্যবহার করবে
+Docker এখন ধারাবাহিকভাবে:
+1. Python 3.14 base image download করবে।
+2. Linux system dependencies install করবে।
+3. requirements.txt থেকে Python packages install করবে।
+4. ShopSphere project files copy করবে।
+5. Docker image তৈরি করবে।
+মনে রাখবে: প্রথমবার build করতে কিছুটা সময় লাগতে পারে। কোনো error এলে পুরো error message পাঠাবে। নিজে থেকে package বাদ দেবে না।
+3.2 — Image তৈরি হয়েছে কি না যাচাই
+Build সফল হলে চালাবে:
+docker images
+
+
+এখানে shopsphere নামে image দেখতে পাবে।
+
+অভিনন্দন! তোমার ShopSphere Docker image সফলভাবে তৈরি হয়েছে। কোনো build error হয়নি।
+
+তোমার output থেকে নিশ্চিত হয়েছি:
+- Python 3.14 base image download হয়েছে।
+- Linux system dependencies install হয়েছে।
+- requirements.txt-এর Python packages install হয়েছে।
+- ShopSphere source code container image-এ copy হয়েছে।
+- Docker image shopsphere:1.0 নামে তৈরি হয়েছে।
+3.3 — Image সম্পর্কে বুঝে নাও
+ShopSphere Docker Image
+Available
+
+903 MB
+Docker image disk usage
+Property	Value
+Image name	shopsphere
+Tag	1.0
+Image ID	ea8fe9b91833
+Content size	211 MB
+Build status	Successful
+একটি গুরুত্বপূর্ণ পার্থক্য:
+- Docker Image = Application-এর packaged template।
+- Docker Container = সেই Image থেকে তৈরি চলমান instance।
+এখনো আমরা ShopSphere container চালু করিনি।
+Step 4 — Docker Container Run করার প্রস্তুতি
+এবার প্রথমে পরীক্ষা করব container-এর ভিতরে Django application ঠিকভাবে আছে কি না।
+
+Terminal-এ চালাও:
+docker run --rm --env-file .env shopsphere:1.0 python manage.py check
+
+
+এখানে:
+- docker run — Container চালু করবে।
+- --rm — command শেষ হলে temporary container মুছে ফেলবে।
+- shopsphere:1.0 — আমাদের তৈরি image।
+- python manage.py check — Django project configuration পরীক্ষা করবে।
+এখনো database connection পরীক্ষা করছি না। কারণ তোমার PostgreSQL আলাদা service হিসেবে Docker Compose-এ যুক্ত করার পর database integration পরীক্ষা করব।
+
+
+চমৎকার! এখন নিশ্চিত হয়েছি, Docker container-এর ভিতরে ShopSphere-এর Django configuration ঠিকভাবে load হচ্ছে।
+System check identified no issues (0 silenced).
+
+
+এর অর্থ:
+- Django settings load হয়েছে।
+- .env থেকে SECRET_KEY এবং অন্যান্য প্রয়োজনীয় variables পাওয়া গেছে।
+- Installed apps ও URL configuration-এর system checks সফল হয়েছে।
+এখন পরবর্তী কাজ হলো PostgreSQL-এর সঙ্গে Django container-এর যোগাযোগ স্থাপন করা। এজন্য আমরা Docker Compose ব্যবহার করব।
+
+
+########################################################################################################
+
+
+
+
