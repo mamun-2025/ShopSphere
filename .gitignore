@@ -21,3 +21,11 @@ dockerroadmap.txt
 
 
 
+
+# Database backups and exported data
+*.dump
+*.backup
+*.sqlite3
+*.sqlite3-journal
+data_pk_preserved.json
+reset_sequences.sql
