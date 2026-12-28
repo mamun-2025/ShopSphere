@@ -1,0 +1,243 @@
+
+
+
+ShopSphere — Complete Docker Setup Roadmap
+Docker implementation plan
+1. Docker Desktop ও Docker Engine verification
+2. Docker-এর basic concepts ও প্রয়োজনীয় commands
+3. ShopSphere project structure inspection
+4. .dockerignore তৈরি
+5. Dockerfile তৈরি
+6. docker-compose.yml তৈরি
+7. PostgreSQL container ও persistent volume
+8. Environment variables ও database connection
+9. Docker image build ও containers চালানো
+10. Migration, superuser ও static/media configuration
+11. Docker-এর ভিতরে API ও Swagger testing
+12. Container logs, restart, stop, rebuild ও cleanup শেখা
+
+Phase 01 — Docker Environment Preparation
+Step 01: Docker Desktop চালু রাখুন
+Windows Start Menu থেকে Docker Desktop খুলুন।
+
+Docker Engine running থাকা পর্যন্ত অপেক্ষা করুন। কাজের সময় Docker Desktop বন্ধ করবেন না।
+Step 02: VS Code Terminal প্রস্তুত করুন
+আপনার ShopSphere project directory-তে Ubuntu terminal খুলুন।
+cd /mnt/c/Users/HP/Desktop/ShopSphere
+
+Virtual environment Active করুন:
+source venv/bin/activate
+
+মনে রাখবেন, venv হচ্ছে আপনার local Python environment। Docker container-এর নিজস্ব Python environment থাকবে।
+Step 03: Docker installation verify করুন
+নিচের command-গুলো একে একে চালান:
+
+1. Docker version
+docker --version
+
+2. Docker Compose version
+docker compose version
+
+3. Docker Engine information
+docker info
+
+4. Docker test container
+docker run hello-world
+Hello from Docker! দেখালে Docker container runtime ঠিকমতো কাজ করছে।
+
+5. Docker images দেখুন
+docker images
+
+6. Running containers দেখুন
+docker ps
+
+7. সব containers দেখুন
+docker ps -a
+এই commands দিয়ে আমরা Docker-এর Client, Server, Image এবং Container সম্পর্কে প্রাথমিক ধারণা পাব।
+
+Phase 02 — ShopSphere Project Inspection
+Dockerfile লেখার আগে আমাদের জানতে হবে আপনার Django project কীভাবে configure করা হয়েছে। 
+কারণ ভুল Python version, dependency বা database configuration দিয়ে Dockerfile লিখলে build error হতে পারে।
+
+Step 04: Python version check
+python --version
+
+
+Step 05: Project structure দেখুন
+find . -maxdepth 2 -type f \
+! -path "./venv/*" \
+! -path "./.git/*" \
+! -path "./__pycache__/*" \
+| sort
+
+Step 06: Requirements পরীক্ষা করুন
+cat requirements.txt
+
+Step 07: Django project configuration শনাক্ত করুন
+find . -maxdepth 3 -name "settings.py" \
+! -path "./venv/*"
+এতে Django settings file-এর অবস্থান জানতে পারব।
+
+Step 08: Git status check করুন
+git status
+
+এতে Docker setup শুরু করার আগে আপনার existing project-এ কোনো uncommitted changes আছে কি না বুঝতে পারব।
+
+
+২. Docker চালু হলে কি docker compose up করতে হবে?
+এটি নির্ভর করবে আপনি কী কাজ করতে চান তার ওপর।
+
+docker info	Docker Engine connection check
+docker ps	Running containers দেখা
+docker compose up -d	ShopSphere-এর Compose services চালু
+docker compose down	Compose services বন্ধ ও containers সরানো
+docker compose stop	Containers বন্ধ, কিন্তু সরায় না
+docker compose start	আগে থেকে তৈরি stopped containers আবার চালু
+docker compose logs -f	Application logs দেখা
+docker compose restart	Services restart
+
+মনে রাখবেন: docker compose up -d চালানোর আগে ShopSphere-এর docker-compose.yml তৈরি থাকতে হবে।
+
+৩. প্রতিদিন Laptop চালু করার পর আপনার Workflow
+1. Laptop চালু করুন।
+2. Docker Desktop চালু করুন।
+   Start Menu → Docker Desktop।
+3. VS Code খুলুন।
+   ShopSphere project open করুন।
+4. Ubuntu Terminal খুলুন।
+   cd /mnt/c/Users/HP/Desktop/ShopSphere
+5. Virtual Environment Active করুন।
+   source venv/bin/activate
+6. Docker check করুন।
+   docker info
+7. ShopSphere Docker services চালু করুন।
+   docker compose up -d
+   এটি Docker configuration তৈরি হওয়ার পর করবেন।
+8. Container status দেখুন।
+   docker compose ps
+
+৪. কাজ শেষ হলে কী করবেন?
+ShopSphere-এর কাজ শেষ হলে:
+docker compose down
+
+এতে Compose containers এবং network সরবে, কিন্তু named volume সাধারণত থাকবে। 
+তাই PostgreSQL-এর persistent data মুছে যাবে না।
+
+তারপর চাইলে Docker Desktop বন্ধ করতে পারেন।
+সতর্কতা: docker compose down -v ব্যবহার করবেন না। এটি named volumes-ও মুছে ফেলতে পারে।
+
+৫. আপনার জন্য গুরুত্বপূর্ণ পার্থক্য
+Docker Desktop
+Docker-এর মূল Engine চালু রাখে।
+
+Docker Compose
+ShopSphere-এর Django ও PostgreSQL services পরিচালনা করে।
+
+Docker Containers
+Django API এবং PostgreSQL database চালায়।
+
+আমার পরামর্শ: Docker Desktop Start Menu থেকে চালু করবেন। 
+এরপর প্রতিদিন ShopSphere কাজ শুরু করার সময় docker compose up -d এবং কাজ শেষে docker compose down ব্যবহার করবেন।
+
+তবে এখনই docker compose up -d চালাবেন না। 
+আগে Dockerfile ও Compose configuration তৈরি করতে হবে। 
+এরপর আমরা এই Workflow বাস্তবে ব্যবহার করব।
+
+
+Phase 03 — Dockerfile লেখার আগে Configuration Inspection
+আপনার project-এ কিছু গুরুত্বপূর্ণ বিষয় পেয়েছি:
+- Django project configuration: config/settings.py
+- Python version: 3.14.4
+- PostgreSQL driver: psycopg
+- PDF generation-এর জন্য weasyprint আছে।
+- .env ফাইল আছে।
+- Media এবং static files configuration যাচাই করতে হবে।
+বিশেষ করে WeasyPrint-এর জন্য Docker image-এ কিছু Linux system libraries প্রয়োজন হতে পারে। তাই সরাসরি সাধারণ Dockerfile লিখব না।
+
+এরপর আমরা কী তৈরি করব?
+File	উদ্দেশ্য
+.dockerignore	অপ্রয়োজনীয় files Docker build context-এ না পাঠানো
+Dockerfile	Django application-এর Docker image তৈরি
+docker-compose.yml	Django ও PostgreSQL services পরিচালনা
+.env	Database ও application configuration
+
+#######################################################################################################
+
+
+ShopSphere/.dockerignore
+
+# Python Virtual Environment
+venv/
+.venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment Variables and Secrets
+.env
+.env.*
+!.env.example
+
+# Git
+.git/
+.gitignore
+
+# Local Database
+*.sqlite3
+*.sqlite3-journal
+
+# User Uploaded Media
+media/
+
+# Testing and Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE and Editor
+.vscode/
+.idea/
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Database Backup Files
+*.dump
+*.bak
+*.sql
+
+# Log Files
+*.log
+
+# Temporary Files
+*.tmp
+*.swp
+
+
+
+প্রতিটি অংশের কাজ
+Pattern	কেন বাদ দেওয়া হচ্ছে
+venv/	Local Python environment
+__pycache__/	Python cache
+.env	Secret credentials
+.git/	Git history
+*.sqlite3	Local SQLite database
+media/	Local uploaded media
+.vscode/	Editor configuration
+*.dump	Database backup
+*.log	Log files
+বিশেষ সতর্কতা:
+- requirements.txt বাদ দেবেন না।
+- config/ বাদ দেবেন না।
+- Django app folders বাদ দেবেন না।
+- static/ এবং templates/ বাদ দেবেন না।
+- media/ বাদ দেওয়া মানে আপনার original images delete হবে না। পরে Cloudinary-তে migrate করব।
+- Database backup files Docker build context থেকে বাদ থাকবে, কিন্তু আলাদাভাবে নিরাপদ স্থানে রাখবেন।
+
+
+##############################################################################################################
+
+
