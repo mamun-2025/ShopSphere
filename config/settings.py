@@ -2,7 +2,7 @@
 
 from django.contrib.messages import constants as messages
 from pathlib import Path
-from decouple import config 
+from decouple import config, Csv
 from datetime import timedelta
 
 
@@ -24,15 +24,17 @@ DEBUG = config(
    cast=bool,
 )
 
-ALLOWED_HOSTS = [
-   "127.0.0.1",
-   "localhost",
-   ".trycloudflare.com",
-]
+ALLOWED_HOSTS = config(
+   "ALLOWED_HOSTS",
+   default="127.0.0.1, localhost",
+   cast=Csv(),
+)
 
-CSRF_TRUSTED_ORIGINS = [
-    "https://therapist-pushing-excerpt-blake.trycloudflare.com",
-]
+CSRF_TRUSTED_ORIGINS = config(
+   "CSRF_TRUSTED_ORIGINS",
+   default="",
+   cast=Csv(),
+)
 
 SECURE_PROXY_SSL_HEADER = (
     "HTTP_X_FORWARDED_PROTO",
