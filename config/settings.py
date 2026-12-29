@@ -31,7 +31,7 @@ ALLOWED_HOSTS = [
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://racing-collectibles-flying-arrival.trycloudflare.com",
+    "https://therapist-pushing-excerpt-blake.trycloudflare.com",
 ]
 
 SECURE_PROXY_SSL_HEADER = (
