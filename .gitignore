@@ -29,3 +29,4 @@ Production_configuration.txt
 *.sqlite3-journal
 data_pk_preserved.json
 reset_sequences.sql
+staticfiles/
