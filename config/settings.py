@@ -41,6 +41,27 @@ SECURE_PROXY_SSL_HEADER = (
     "https",
 )
 
+# Production Security Settings
+if not DEBUG:
+
+   # HTTPS Configuration
+   SECURE_SSL_REDIRECT = True
+
+   # Secure Cookies
+   SESSION_COOKIE_SECURE = True
+   CSRF_COOKIE_SECURE = True
+
+   # HSTS Configuration
+   SECURE_HSTS_SECONDS = 31536000
+   SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+   SECURE_HSTS_PRELOAD = False
+
+   # Additional Security
+   SECURE_CONTENT_TYPE_NOSNIFF = True
+   SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+
+
+
 # Application definition
 
 INSTALLED_APPS = [
