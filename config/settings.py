@@ -92,7 +92,7 @@ INSTALLED_APPS = [
     'payments',
     'coupons',
     'invoices',
-    
+
 ]
 
 MIDDLEWARE = [
@@ -131,6 +131,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
+DB_SSLMODE = config("DB_SSLMODE", default="prefer")
 
 DATABASES = {
    'default': {
@@ -139,7 +140,11 @@ DATABASES = {
       'USER': config("DB_USER"),
       'PASSWORD': config("DB_PASSWORD"),
       'HOST': config("DB_HOST"),
-      'PORT': config("DB_PORT", default="5432"),      
+      'PORT': config("DB_PORT", default="5432"),
+
+      'OPTIONS': {
+         "sslmode": DB_SSLMODE,
+      },
    },
 
    # Temporary SQLite source database for testing purposes
@@ -210,7 +215,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 
 
-# Login and Logout Redirect URLs 
+# Login and Logout Redirect URLs
 LOGIN_REDIRECT_URL = "accounts:profile"
 LOGOUT_REDIRECT_URL = "accounts:login"
 LOGIN_URL = "accounts:login"
@@ -286,7 +291,7 @@ REST_FRAMEWORK = {
    "PAGE_SIZE": 10,
 
    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-   
+
 }
 
 SIMPLE_JWT = {
@@ -302,9 +307,9 @@ SIMPLE_JWT = {
 SPECTACULAR_SETTINGS = {
    "TITLE": "ShopSphere API",
 
-   "Description": 
+   "Description":
    """
-   ShopSphere is a comprehensive E-commerce REST API 
+   ShopSphere is a comprehensive E-commerce REST API
    built with Python, Django, and Django REST Framework.
 
    The API provides endpoints for managing users, products,
@@ -339,6 +344,6 @@ SPECTACULAR_SETTINGS = {
     "PaymentStatusEnum": "payments.models.Payment.Status",
     "OrderPaymentMethodEnum": "orders.models.Order.PaymentMethod",
    },
-   
+
 }
 
