@@ -24,12 +24,31 @@ DEBUG = config(
    cast=bool,
 )
 
+# Cloudinary Configuration
+CLOUDINARY_STORAGE = {
+    "CLOUD_NAME": config("CLOUDINARY_CLOUD_NAME"),
+    "API_KEY": config("CLOUDINARY_API_KEY"),
+    "API_SECRET": config("CLOUDINARY_API_SECRET"),
+}
+
+# Cloudinary SDK Configuration
+import cloudinary
+
+cloudinary.config(
+    cloud_name=CLOUDINARY_STORAGE["CLOUD_NAME"],
+    api_key=CLOUDINARY_STORAGE["API_KEY"],
+    api_secret=CLOUDINARY_STORAGE["API_SECRET"],
+    secure=True,
+)
+
+# Allowed Hosts
 ALLOWED_HOSTS = config(
    "ALLOWED_HOSTS",
    default="127.0.0.1, localhost",
    cast=Csv(),
 )
 
+# CSRF Tursted Origins
 CSRF_TRUSTED_ORIGINS = config(
    "CSRF_TRUSTED_ORIGINS",
    default="",
@@ -73,10 +92,14 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     # Thirt-Party apps
-    "rest_framework",
-    "django_filters",
-    "rest_framework_simplejwt.token_blacklist",
-    "drf_spectacular",
+    'rest_framework',
+    'django_filters',
+    'rest_framework_simplejwt.token_blacklist',
+    'drf_spectacular',
+
+    # Cloudinary 
+    'cloudinary_storage',
+    'cloudinary',
 
     # Local App
     'accounts',
@@ -200,7 +223,7 @@ STATICFILES_DIRS = [
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STORAGES = {
    "default": {
-      "BACKEND": "django.core.files.storage.FileSystemStorage",
+      "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
    },
    "staticfiles": {
       "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
