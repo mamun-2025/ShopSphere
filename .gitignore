@@ -2,7 +2,6 @@
 venv
 __pycache__/
 .env
-.env.production
 *.py[ocd]
 db.sqlite3
 media
