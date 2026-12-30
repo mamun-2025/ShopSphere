@@ -171,16 +171,16 @@ DATABASES = {
 
     # Neon PostgreSQL
     "neon": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": config("NEON_DB_NAME"),
-        "USER": config("NEON_DB_USER"),
-        "PASSWORD": config("NEON_DB_PASSWORD"),
-        "HOST": config("NEON_DB_HOST"),
-        "PORT": config("NEON_DB_PORT", default="5432"),
-        "OPTIONS": {
-            "sslmode": config("NEON_DB_SSLMODE", default="require"),
-        },
-    },
+         "ENGINE": "django.db.backends.postgresql",
+         "NAME": config("NEON_DB_NAME",default=config("DB_NAME"),),
+         "USER": config("NEON_DB_USER",default=config("DB_USER"),),
+         "PASSWORD": config("NEON_DB_PASSWORD",default=config("DB_PASSWORD"),),
+         "HOST": config("NEON_DB_HOST",default=config("DB_HOST"),),
+         "PORT": config("NEON_DB_PORT",default=config("DB_PORT", default="5432"),),
+         "OPTIONS": {
+            "sslmode": config("NEON_DB_SSLMODE",default=config("DB_SSLMODE", default="require"),),
+         },
+      },
 
     # Existing SQLite database
     "sqlite_source": {
