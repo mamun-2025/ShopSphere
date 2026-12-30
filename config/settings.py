@@ -341,7 +341,7 @@ SIMPLE_JWT = {
 SPECTACULAR_SETTINGS = {
    "TITLE": "ShopSphere API",
 
-   "Description":
+   "DESCRIPTION": 
    """
    ShopSphere is a comprehensive E-commerce REST API
    built with Python, Django, and Django REST Framework.
