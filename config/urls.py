@@ -1,4 +1,6 @@
 
+
+from django.http import JsonResponse
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
@@ -11,6 +13,12 @@ from drf_spectacular.views import (
 )
 
 urlpatterns = [
+    path(
+       "healthz/",
+       lambda request: JsonResponse({"status": "ok"}),
+       name="health-check",
+    ),
+
     path('admin/', admin.site.urls),
 
     # Application URLs 
