@@ -154,28 +154,39 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
-DB_SSLMODE = config("DB_SSLMODE", default="prefer")
 
 DATABASES = {
-   'default': {
-      'ENGINE': 'django.db.backends.postgresql',
-      'NAME': config("DB_NAME"),
-      'USER': config("DB_USER"),
-      'PASSWORD': config("DB_PASSWORD"),
-      'HOST': config("DB_HOST"),
-      'PORT': config("DB_PORT", default="5432"),
+    # Local PostgreSQL
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": config("DB_NAME"),
+        "USER": config("DB_USER"),
+        "PASSWORD": config("DB_PASSWORD"),
+        "HOST": config("DB_HOST"),
+        "PORT": config("DB_PORT", default="5432"),
+        "OPTIONS": {
+            "sslmode": config("DB_SSLMODE", default="prefer"),
+        },
+    },
 
-      'OPTIONS': {
-         "sslmode": DB_SSLMODE,
-      },
-   },
+    # Neon PostgreSQL
+    "neon": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": config("NEON_DB_NAME"),
+        "USER": config("NEON_DB_USER"),
+        "PASSWORD": config("NEON_DB_PASSWORD"),
+        "HOST": config("NEON_DB_HOST"),
+        "PORT": config("NEON_DB_PORT", default="5432"),
+        "OPTIONS": {
+            "sslmode": config("NEON_DB_SSLMODE", default="require"),
+        },
+    },
 
-   # Temporary SQLite source database for testing purposes
-   "sqlite_source": {
-      "ENGINE": "django.db.backends.sqlite3",
-      "NAME": BASE_DIR / "db.sqlite3",
-   },
-
+    # Existing SQLite database
+    "sqlite_source": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    },
 }
 
 
