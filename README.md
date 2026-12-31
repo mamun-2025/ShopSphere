@@ -1,46 +1,92 @@
 
-
 # 🛒 ShopSphere — E-commerce Backend
 
-**ShopSphere** is a Django-based e-commerce backend project designed to provide essential online shopping functionalities through a structured web application and RESTful APIs.
+**ShopSphere** is a Django-based e-commerce backend application developed to demonstrate practical backend engineering skills, REST API development, database management, authentication, business logic, and deployment.
 
-The project focuses on practical backend development, business logic, authentication, database management, payment integration, and production-oriented deployment.
+The project follows a modular Django architecture and provides essential e-commerce functionalities, including user management, product management, shopping cart, order processing, and sandbox payment integration.
 
-## 🚀 Technology Stack
+## 🌐 Live Demo & Documentation
 
-- **Language:** Python
-- **Backend:** Django, Django REST Framework
-- **Database:** PostgreSQL, Neon PostgreSQL
-- **Authentication:** Custom User Model, JWT, Session Authentication
-- **Payment Gateway:** SSLCommerz (Sandbox)
-- **API Documentation:** Swagger UI, ReDoc, OpenAPI
-- **Media Storage:** Cloudinary
-- **Static Files:** WhiteNoise
-- **PDF Generation:** WeasyPrint
-- **Server:** Gunicorn
-- **Deployment:** Docker, Render
-- **Version Control:** Git, GitHub
+| Resource | Link |
+|---|---|
+| Live Application | [ShopSphere](https://shopsphere-2nfj.onrender.com/products) |
+| Swagger API Documentation | [Swagger UI](https://shopsphere-2nfj.onrender.com/api/docs/) |
+| ReDoc Documentation | [ReDoc](https://shopsphere-2nfj.onrender.com/api/redoc/) |
+| Source Code | [GitHub Repository](https://github.com/mamun-2025/ShopSphere) |
+
+> **Payment Note:** SSLCommerz is currently configured in Sandbox mode for payment integration and verification.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend Framework | Django, Django REST Framework |
+| Database | PostgreSQL, Neon PostgreSQL |
+| ORM | Django ORM |
+| Authentication | Custom User Model, JWT, Session Authentication |
+| API Documentation | Swagger UI, ReDoc, OpenAPI |
+| Payment Gateway | SSLCommerz (Sandbox) |
+| Media Storage | Cloudinary |
+| Static Files | WhiteNoise |
+| PDF Generation | WeasyPrint |
+| Application Server | Gunicorn |
+| Containerization | Docker |
+| Deployment | Render |
+| Version Control | Git, GitHub |
+
+---
 
 ## ✨ Core Features
 
-- Custom User Registration, Login and Profile Management
-- Role-Based Access Control (RBAC)
-- Product and Category Management
+### 👤 Account Management
+- Custom User Model
+- User Registration and Login
+- Profile Management
+- JWT Authentication
+- Session Authentication
+
+### 📦 Product & Category Management
+- Product Management
+- Category Management
+- Product Details
 - Product Reviews and Ratings
+
+### 🛒 Shopping Experience
+- Shopping Cart
+- Wishlist
+- Product Quantity Management
+- Checkout Processing
+
+### 📋 Order Management
+- Order Creation
+- Order History
+- Order Details
+- Order Cancellation
+
+### 💳 Payment Integration
+- SSLCommerz Sandbox Integration
+- Payment Processing
+- Payment Status Management
+- Payment Verification Workflow
+
+### ⚙️ Additional Backend Features
 - Inventory and Stock Management
-- Shopping Cart and Wishlist
-- Tax and Shipping Management
-- Checkout and Order Processing
-- Order History and Cancellation
 - Coupon and Discount Management
-- SSLCommerz Sandbox Payment Integration
-- Payment Verification and IPN Handling
+- Shipping Management
+- Tax Management
 - PDF Invoice Generation
 - Django Admin Management
 
-## 🔌 REST API
+> Feature availability and access depend on the implemented application logic and configured environment.
 
-The project provides RESTful APIs for the main e-commerce operations.
+---
+
+## 🔌 REST API Endpoints
+
+The application exposes RESTful APIs for its main e-commerce modules.
 
 | Module | API Endpoint |
 |---|---|
@@ -57,113 +103,234 @@ The project provides RESTful APIs for the main e-commerce operations.
 - **ReDoc:** `/api/redoc/`
 - **OpenAPI Schema:** `/api/schema/`
 
-## 🏗️ Architecture & Configuration
+For complete request and response details, visit the live Swagger documentation.
 
-- Modular Django application structure.
-- Custom User Model for account management.
-- PostgreSQL database configuration.
-- JWT-based API authentication.
-- Centralized REST Framework configuration.
-- Environment-based configuration using `python-decouple`.
-- Cloudinary-based media storage configuration.
-- WhiteNoise for static file serving.
-- Production-oriented HTTPS and secure cookie settings.
+---
 
-## ⚙️ Installation & Setup
+## 🏗️ Project Architecture
 
-**1. Clone the repository**
+ShopSphere follows a modular Django application structure.
+
+Main application modules:
+
+- `accounts`
+- `products`
+- `categories`
+- `carts`
+- `orders`
+- `payments`
+- `shipping`
+- `coupons`
+- `inventory`
+- `invoices`
+- `reviews`
+- `wishlist`
+
+### Architecture Highlights
+
+- Modular application structure
+- Custom User Model
+- Django ORM for database operations
+- JWT-based API authentication
+- Centralized REST Framework configuration
+- Environment-based configuration using `python-decouple`
+- Cloudinary-based media storage
+- WhiteNoise for static file serving
+- Gunicorn application server
+- Docker configuration for containerization
+
+---
+
+## 📸 Project Screenshots
+
+<!-- Add your actual ShopSphere screenshots here -->
+
+### Product Management
+
+![ShopSphere Products](docs/images/Product_photo.png)
+
+### Order Management
+
+![ShopSphere Orders](docs/images/Order_photo.png)
+)
+
+### Payment Management
+
+![ShopSphere Payments](docs/images/Payment_photo.png)
+
+---
+
+## ⚙️ Installation & Local Setup
+
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/mamun-2025/ShopSphere.git
 cd ShopSphere
 ```
 
-**2. Create and activate a virtual environment**
+### 2. Create a Virtual Environment
 
 ```bash
-python -m venv .venv
+python -m venv venv
 ```
 
-**3. Install dependencies**
+### 3. Activate the Virtual Environment
+
+**Windows PowerShell:**
+
+```bash
+venv\Scripts\Activate
+```
+
+**Linux / macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**4. Configure environment variables**
+### 5. Configure Environment Variables
 
-Create a `.env` file and configure the required database, Django, Cloudinary and SSLCommerz credentials.
+Create a `.env` file in the project root and configure the required environment variables.
 
-Never commit `.env` or secret credentials to GitHub.
+Typical configuration includes:
 
-**5. Run migrations**
+- Django Secret Key
+- Database Configuration
+- Cloudinary Credentials
+- SSLCommerz Sandbox Credentials
+- Allowed Hosts and Security Settings
+
+Use your project's actual environment variable names and never commit secrets to GitHub.
+
+### 6. Apply Database Migrations
 
 ```bash
 python manage.py migrate
 ```
 
-**6. Create an admin user**
+### 7. Create a Superuser
 
 ```bash
 python manage.py createsuperuser
 ```
 
-**7. Start the development server**
+### 8. Start the Development Server
 
 ```bash
 python manage.py runserver
 ```
 
-Open:
+### 9. Open the Local Application
 
-```text
-http://127.0.0.1:8000/
-http://127.0.0.1:8000/admin/
-http://127.0.0.1:8000/api/docs/
-```
+After starting the development server:
+
+| Page | Local URL |
+|---|---|
+| Application | http://127.0.0.1:8000/ |
+| Django Admin | http://127.0.0.1:8000/admin/ |
+| Swagger UI | http://127.0.0.1:8000/api/docs/ |
+| ReDoc | http://127.0.0.1:8000/api/redoc/ |
+
+---
 
 ## 🧪 Testing & Verification
 
-The e-commerce workflow has undergone manual sandbox verification:
+The main e-commerce workflow has undergone manual sandbox verification.
+
+### Manually Verified Workflow
 
 ```text
 Anonymous User
-      ↓
+      |
+      v
 User Registration
-      ↓
-Login
-      ↓
+      |
+      v
+User Login
+      |
+      v
 Shopping Cart
-      ↓
+      |
+      v
 Checkout
-      ↓
+      |
+      v
 Order Creation
-      ↓
+      |
+      v
 SSLCommerz Sandbox Payment
-      ↓
+      |
+      v
 Payment Success
 ```
 
-Automated testing and expanded regression coverage are part of the ongoing development roadmap.
+Automated testing and expanded regression coverage are ongoing development priorities.
 
-## 🔮 Future Development
+---
 
-The following engineering improvements are planned:
+## 🚀 Deployment & Infrastructure
 
-- Transaction Management and Service Layer Architecture
-- Advanced PostgreSQL and ORM Optimization
-- Comprehensive DRF API and JWT Security
-- Unit, Integration and End-to-End Testing
-- Redis Caching and Celery Background Tasks
-- Advanced Payment, Refund and Reconciliation
+The project is deployed on Render and uses PostgreSQL for database management.
+
+Deployment-related technologies:
+
+- Render
+- PostgreSQL / Neon
+- Gunicorn
+- WhiteNoise
+- Docker
+- Cloudinary
+- Environment-based configuration
+
+**Live Application:**  
+https://shopsphere-2nfj.onrender.com/products
+
+---
+
+## 🔮 Future Improvements
+
+Planned engineering improvements include:
+
+- Comprehensive Unit and Integration Testing
+- Transaction Management and Database Concurrency Testing
+- Advanced PostgreSQL and Django ORM Optimization
+- API Security and Permission Testing
+- Advanced Payment Verification and Reconciliation
+- Redis Caching
+- Celery Background Tasks
 - GitHub Actions CI/CD Pipeline
 - Production Monitoring and Logging
-- OWASP-Based Backend Security Audit
+- OWASP-Based Backend Security Review
 - System Design and Scalability Improvements
-- Advanced Python and Code Refactoring
+
+---
 
 ## 🎯 Project Goal
 
-To develop ShopSphere into a secure, maintainable, well-tested and production-oriented e-commerce backend while strengthening practical backend engineering skills.
+The goal of ShopSphere is to strengthen practical backend engineering skills by building a modular, maintainable, and well-documented e-commerce backend application.
 
 **Career Focus:** Junior Backend Developer
+
+---
+
+## 👨‍💻 Developer
+
+**Mamun Bepari**  
+Junior Backend Developer | Python & Django
+
+- **Portfolio:** https://zingy-sfogliatella-37532b.netlify.app/
+- **GitHub:** https://github.com/mamun-2025
+- **LinkedIn:** https://www.linkedin.com/in/mamun-bepari-8b367a378/
+- **LeetCode:** https://leetcode.com/u/uGgw0N3xgQ/
+- **Email:** beparimamun708@gmail.com
+
+---
+
+*Built with Python, Django, and a passion for backend engineering.*
